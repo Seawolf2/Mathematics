@@ -1,0 +1,253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,array}
+\usepackage[margin=0.92in,headheight=14pt,headsep=16pt]{geometry}
+\definecolor{ink}{HTML}{143D53}
+\definecolor{teal}{HTML}{006B62}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Verification of the tridisc Bohr radius paper}]{hyperref}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{ink}MATHEMATICS\quad / \quad VERIFICATION \hfill 17 December 2026\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\re}{\operatorname{Re}}
+\begin{document}
+\raggedbottom
+\titleline{The Bohr radius of the tridisc}
+Review of \emph{An effective equation for the Bohr radius of the tridisc},
+manuscript dated 17 December 2026. Equation and section numbers refer to that version.
+
+\textbf{\color{teal}Verdict.} Theorems 1.1 and 1.2 hold under the stated hypotheses. The
+paper gives a computable limiting equation with a proved error bound. An independent
+calculation also confirms the separate strict interval
+\[
+  \boxed{0.270082958595 < K_3 < 0.284085564879757}.
+\]
+The upper endpoint comes from one function. Optimality of the symmetric three-state
+family remains a conjecture.
+
+\topic{What the equation determines}
+For a scalar holomorphic $f(z)=\sum_{\alpha\in\mathbb N_0^3}a_\alpha z^\alpha$ on $\D^3$,
+with $|f|\le1$ there, let $B_f(r)=\sum_\alpha |a_\alpha|r^{|\alpha|}$.
+The answer is the greatest $r\ge0$ for which all these sums converge and are at most
+one. As in the paper, the expansion is given and converges unconditionally at every
+interior point. Lean uses \code{HasSum} for this assumption. It also proves the result
+for all bounded convergent series. No operator contractivity assumption enters.
+The radius agrees with the strict open-polydisc convention of
+\href{https://arxiv.org/pdf/math/9606203}{Boas and Khavinson}. At a smaller
+radius a nonconstant majorant drops strictly, while a constant of modulus below one
+already satisfies the strict bound. Conversely, apply their strict inequality to
+$sf$ with $0<s<1$. Let both $s$ and the fraction of the radius used tend up to one
+in each finite sum to obtain the closed inequality.
+
+For $n\ge1$, write $M=12n^5$, $I=\{0,\ldots,n-1\}^3$ and
+$G_R=M^{-1}(\mathbb Z[i]\cap\{|z|\le RM\})$. Use $b\in G_2^I$ with $b_0=0$ and set
+\[
+ q_b(z)=\sum_{\alpha\in I}b_\alpha z^\alpha,\qquad
+ d_b=\max\bigl(1,\max_{G_1^3}\re q_b\bigr),\qquad
+ P_n(x)=\max_b\frac{\sum_{\alpha\in I}\lfloor M|b_\alpha|\rfloor x^{|\alpha|}}
+                          {M(d_b+1/n)}.
+\]
+The limit exists for $0\le x<1$ and equals one precisely at $x=K_3$.
+The inequality holds at $K_3$. Every larger radius admits a polynomial counterexample.
+
+\topic{Why the argument covers the full class}
+Let $\Phi(r)$ be the supremum of finite absolute sums for series $p$ with $p(0)=0$
+and $\re p\le1$. On each interior torus, $1-\re p$ has mass one and is nonnegative.
+Its nonconstant analytic Fourier coefficients are $-a_\alpha\rho^{|\alpha|}/2$.
+Letting $\rho\uparrow1$ gives $|a_\alpha|\le2$. After rotating $f(0)$ to $c\ge0$,
+$(f-c)/d$ is admissible for every $d>1-c$. Thus $\Phi(r)\le1$ bounds each finite sum
+of $f$ by one on taking $d\downarrow1-c$, even if $c=1$. Positivity gives summability.
+
+Rounding three coordinates toward zero costs at most $2/M$ per factor.
+The evaluation error is at most $n^3\cdot2\cdot3n\cdot2/M=1/n$, so
+$q_b/(d_b+1/n)$ is admissible and $P_n\le\Phi$. Conversely, dilate by $0\le t<1$
+before truncating. With $H(r)=2(1-r)^{-3}$ and $T=2(1-t)^{-3}[1-(1-t^n)^3]$,
+the omitted mass is at most $T$. Coefficient and modulus rounding together cost at
+most $3n^3/M\le1/n$. This gives the two-sided comparison in Proposition 5.1,
+\[
+ 0\le\Phi(r)-P_n(r)\le P_n(r)(T+2/n)+T+1/n+H(r)-H(tr).
+\]
+Take $n\to\infty$ with $t$ fixed, using $P_n(r)\le H(r)$, then let $t\uparrow1$.
+The same majorant controls increments of $\Phi$, hence continuity. Positive degrees
+give $\Phi(x)\le(x/y)\Phi(y)$ for $0\le x\le y<1$, $y>0$. The admissible
+$(4z_1-z_1^2)/3$ exceeds one in absolute sum at $9/10$, proving a unique crossing.
+
+\newpage
+\titleline{Enclosures and polynomial witnesses}
+\topic{From a finite test to a bracket}
+Write $j_n$ for the first $j=1,\ldots,n$ such that $P_n(j/n)>1$, with $j_n=n+1$
+if none fails. Put $U_n=j_n/n$, $p=U_n-1/n$, $A=1+2T+3/n$. The preceding
+point $p$ passes even in the two edge cases $p=0$ and $p=1$. The finite-sum
+estimate in the proof of Proposition 5.1 gives $\Phi(tp)\le A$ since
+the dilation keeps $tp<1$ even at $p=1$. Shrinking the argument by $A$ divides
+each positive-degree contribution by at least $A$. Thus $L_n(t)=tp/A$ is admissible.
+
+For a table failing at $U_n$ let $S$ be the rounded numerator in (2), $D=d_b+1/n$ and
+$c=(D+S)/2$. Then $D<c<S$. With $B=c+2n^3$ and $e=2(c-D)/(B^2+1)$,
+$f_b=1-e(c-q_b)$ satisfies
+\[
+ |f_b|^2\le1-2e(c-D)+e^2B^2=1-e^2,\qquad
+ B_{f_b}(U_n)\ge1+e(S-c)>1 .
+\]
+The strict norm bound also gives $B_{f_b}(K_3)<1$ by rescaling. In the fallback case,
+$f=z_1$ crosses at $1<U_n$. Any selection of a failing table works. For any $r>K_3$,
+choose $s$ strictly between $K_3$ and $\min(r,1)$ to obtain failure at $s$ for all
+large $n$. Monotonicity carries the polynomial violation to $r$, including $r\ge1$.
+
+Consequently $L_n(t)\le K_3<U_n$ and
+\[
+ U_n-L_n(t)=1/n+p(A-t)/A\le 1-t+2T+4/n.
+\]
+The upper endpoints converge from above by the same order of limits as on page 1.
+For $k=2^b$, $t=1-1/k$, $n=k(4b+6)$, Bernoulli's inequality gives $t^k\le1/2$.
+Thus $T\le6k^3t^n\le3/(32k)$ and the width is at most
+$(1+3/16+4/6)/k<2/k$, including $b=0$. The endpoints are rational for rational $t$.
+
+\topic{Correspondence with Lean}
+The original library uses the namespace \code{Tridisc}. The fresh build and kernel replay
+cover all ten original modules. The two original audits checked 232 declarations.
+
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+\textbf{Manuscript} & \textbf{Selected checked declarations}\\
+\midrule
+Lemmas 3.1 and 3.2 & \code{Pos.coeff}, \code{bohr\_iff}, \code{pos\_to\_bohr}, \code{env\_mod}, \code{env\_scale}, \code{env\_cts}, \code{root\_exists}\\
+Sections 4 and 5 & \code{grid\_bound}, \code{counterexample\_spec}, \code{test\_iff}, \code{panel\_upper}, \code{panel\_error}, \code{certified\_lower}\\
+Theorem 1.1 & \code{panel\_limit}, \code{exact\_radius}, \code{sharp}, \code{root\_greatest}\\
+Theorem 1.2 & \code{bracket}, \code{width}, \code{rate}, \code{upper\_limit}, \code{upper\_witness}\\
+\bottomrule
+\end{tabular}}
+
+The separate \code{Verify.lean} proves the integer square root identity
+(\code{integer\_score}) and that a \emph{single} finite family of rational polynomials of
+degree at most $3(n-1)$ realizes $P_n$ at all inputs (\code{panel\_as\_max}).
+The proofs \code{peakQ}, \code{panelQ}, \code{upperQ} and \code{lowerQ} verify rationality
+of the finite values and endpoints for rational inputs.
+Its \code{output\_exists} and \code{output\_spec} cover the fallback and all tie choices,
+including Gaussian rationality. Theorems \code{crossing} and \code{crossings\_converge}
+give a unique nonnegative crossing in $[K_3,U_n)$ and convergence to $K_3$.
+The strict lower endpoint for these crossings follows from the rescaling argument above.
+
+\newpage
+\titleline{Independent checks of the decimal bounds}
+Section 6 uses separate estimates. The new \code{check.py} uses Python integers,
+integer square roots and exact fractions. It reads the constants from its own source
+and imports neither the original code nor its certificate. The analytic steps on
+this page were checked by hand.
+
+\topic{Lower bound from the homogeneous parts}
+For fixed $\zeta\in\T^3$, apply the coefficient bound to $\lambda\mapsto p(\lambda\zeta)$
+to get $|p_k(\zeta)|\le2$. Choose $\zeta_j^k$ to align the pure terms. Averaging the
+squared modulus over independent $k$th roots of unity retains exactly the pairs
+congruent modulo $k$ in every component. A nonzero coordinate difference divisible by
+$k$ forces a pure power on one side and hence on the other. There are therefore
+$A_k=\binom{k+2}{2}-2$ groups, including one group when $k=1$. Their squared
+moduli sum to at most four. Cauchy--Schwarz gives $\Phi(r)\le 2\sum_{k\ge1}\sqrt{A_k}r^k$.
+
+At $r=0.270082958595$ the checker counts the residue classes through degree 40
+and bounds each root from above at precision $10^{-35}$. The tail before doubling
+is at most $\sum_{k\ge41}(k+2)r^k=r^{41}(43-42r)/(1-r)^2$. The final upper
+estimate lies below one by more than $63081124235773920531088/10^{35}$.
+The unique crossing is therefore strictly to the right of $r$.
+
+\topic{Upper bound by scalar series division}
+Let $v=(1,1,1)^{\mathsf T}/\sqrt3$, $U=\lambda I+(1-\lambda)vv^*$,
+$\lambda=(q+ip)/(q-ip)$ and $Z=\operatorname{diag}(z_1,z_2,z_3)$.
+The projection and its complement are orthogonal, so $U$ is unitary.
+For $w=(I-UZ)^{-1}v$, the paper's $h=v^*(I+UZ)w$ satisfies
+$\re h=\|w\|^2-\|UZw\|^2>0$ since $\|Z\|<1$. Its series converges on the
+tridisc and $h(0)=1$, making $1-h$ admissible for $\Phi$.
+
+To avoid the paper's vector recurrence, put
+$b=\frac13\sum_j z_j/(1-\lambda z_j)$. Solving
+$(I-\lambda Z)w=v(1+(1-\lambda)v^*Zw)$ for $v^*Zw$ gives
+\[
+ h=2v^*w-1=\frac{1+(1+\lambda)b}{1-(1-\lambda)b}.
+\]
+Multiply numerator and denominator by $\prod_j(1-\lambda z_j)$ and substitute $3xz_j$ for
+$z_j$, with $x=q-ip$, $y=q+ip$. The numerator and denominator both have
+constant one. For each square-free monomial of degree $m=1,2,3$ their respective
+coefficients are
+\[
+ (mx-(3-m)y)(-3y)^{m-1},\qquad (-mx-(3-m)y)(-3y)^{m-1}.
+\]
+Division now uses Gaussian integers. For a resulting coefficient $c_\alpha$,
+the original squared modulus is $|c_\alpha|^2/|3x|^{2|\alpha|}$.
+The code encloses each original modulus between successive multiples of $10^{-60}$.
+
+For $p/q=1.0883676$ and $r=0.284085564879757$ both ends of the enclosure give
+\[
+ \left\lfloor 10^{40}\left(\sum_{1\le|\alpha|\le34}|[z^\alpha]h|\,r^{|\alpha|}-1\right)
+ \right\rfloor=19148206139829064511333906 .
+\]
+All $7{,}769$ nonconstant terms are included. The positive excess proves $\Phi(r)>1$,
+hence $K_3<r$. The constant term is excluded, as required by the factor two in
+the paper's coefficient formula for positive degrees.
+
+\newpage
+\titleline{Further checks and reproduction}
+\topic{Search table and bidisc example}
+At each printed $\tau$ in Section 6.2 the exact computation bounds the truncated
+majorant strictly below and above one at the two endpoints of the rounding interval
+for the displayed radius. The crossings for degrees $4,8,16,32$ round respectively to
+$0.2867857195$, $0.2841124009$, $0.2840855667$ and $0.2840855649$.
+The original optimizer and six seeded general starts also reproduced the search log.
+These searches provide no proof of global optimality.
+
+For Section 6.3 direct inversion gives the stated $N/D$. The two-state matrix is
+unitary because $c^2+s^2=1$ and the off-diagonal entries are purely imaginary.
+The same norm identity gives $\re(N/D)>0$, so $f=(ED-N)/(ED+N)$ is Schur.
+Write $u=p/q$, $d=q^2+p^2$ and $Q=(E+1)d$. For $Qf(Qz,Qw)$ the denominator
+normalized to constant one is $1-A(z+w)+Bzw$, where
+$A=E(q^2-p^2)-2ipq$ and $B=(E-1)dQ$. Its reciprocal coefficient at $(i,j)$ is
+\[
+ \sum_{m=0}^{\min(i,j)}\binom{i+j-m}{m}\binom{i+j-2m}{i-m}
+    (-B)^m A^{i+j-2m}.
+\]
+This follows by expanding the geometric series. Multiplication by the scaled
+numerator and division by $Q^{i+j+1}$ recover each original coefficient.
+At $r=0.3028252794909875948219$ all $1{,}431$ terms through degree 52 give
+an excess of at least $69363932873117\cdot10^{-65}$ when the moduli are rounded
+down before weighting. Rounding the weighted terms down instead gives
+$69363932872400\cdot10^{-65}$, as in the
+\href{https://teorth.github.io/optimizationproblems/constants/59a.html}{bidisc register}.
+Both conventions certify a strict violation. Continuity of the finite sum gives a
+violation at a slightly smaller radius as well.
+
+\topic{Other dimensions and practical limits}
+Section 7 checks out for fixed $d\ge1$. With $M=4dn^{d+2}$ the two errors are
+$4dn^{d+1}/M=1/n$ and $3n^d/M\le1/n$. Character orthogonality and the product
+of $d$ geometric series give the same envelope argument. For $k=2^b$,
+$t=1-1/k$, $n=k((d+1)b+6+d)$, the tail satisfies
+$T_{n,d}\le2d k^d t^n\le 2d\,2^{-6-d-b}$, as claimed. This is a written check.
+
+The reference program exhausts level 1. At level 2, each of seven free slots has
+$1{,}852{,}925$ choices. We checked the grid sizes, visited all $3^7$ tables for a
+restricted alphabet in order, and tested the quadratic witness at level 3 with known
+peak one. The full level-2 enumeration was not run. Neither the Python execution
+nor the choice of a lexicographic representative is formalized.
+
+\topic{How to reproduce the checks}
+From the workspace root with the pinned dependencies installed, run
+\begin{verbatim}
+python3 -I -O tridisc-bohr-radius/verification/replay.py
+\end{verbatim}
+This rebuilds in a temporary directory using cached dependencies. The combined
+audit checked 279 declarations in 11 modules with only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. Kernel replay uses Lean's kernel and
+imported Mathlib. The build used Lean 4.37.0-rc1 and Mathlib
+\code{31ce06ea}. The exact checks ran on Python 3.15.2. The optional search used
+NumPy 2.5.5 and SciPy 1.18.1. The review covers the paper's own results.
+Priority and third-party proofs fall outside its scope.
+\end{document}

@@ -1,0 +1,12 @@
+name = "Mathematics"
+version = "0.1.0"
+defaultTargets = ["TridiscBohr"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "TridiscBohr"
+srcDir = "tridisc-bohr-radius/lean"

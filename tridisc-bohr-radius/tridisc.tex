@@ -1,0 +1,468 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164961}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={An effective equation for the Bohr radius of the tridisc}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\idx}{\alpha}
+\newcommand{\F}{\Phi}
+\newcommand{\G}{\mathcal G}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\allowdisplaybreaks
+\title[An effective equation for the tridisc]{An effective equation for the Bohr radius of the tridisc}
+\date{17 December 2026}
+\subjclass[2020]{Primary 32A05, 30B10. Secondary 03B35, 65G20}
+\keywords{Bohr radius, tridisc, rational approximation, positive real part, Lean 4}
+\begin{document}
+\begin{abstract}
+We give an exact, computable characterization of the Bohr radius of the tridisc.
+The equation is a limit of finite maxima of explicit polynomials with rational
+coefficients. Its construction involves only integers, square roots rounded down
+and rational arithmetic. A passing test implies a universal Bohr inequality at a
+slightly smaller radius. A failed test gives a Gaussian rational Schur polynomial.
+At side length $2^b(4b+6)$ the resulting interval has width at most $2^{1-b}$.
+We prove the equation, uniqueness, sharpness and error estimates in Lean~4.
+Enumeration is prohibitively expensive. Separate analytic estimates and
+integer computations give $0.270082958595<K_3<0.284085564879757$.
+\end{abstract}
+\maketitle
+
+\section{The equation}
+
+Let $\D=\{z\in\C:|z|<1\}$ and write $|\alpha|=\alpha_1+\alpha_2+\alpha_3$
+for $\alpha\in\N_0^3$. For $f(z)=\sum_\alpha a_\alpha z^\alpha$ holomorphic
+on $\D^3$, put
+\[
+ B_f(r)=\sum_{\alpha}|a_\alpha|r^{|\alpha|}.
+\]
+The problem is to find the largest $r\ge0$ for which $B_f(r)\le1$ whenever
+$|f|\le1$ on $\D^3$. Denote its value by $K_3$. We use the convention $0^0=1$.
+All series in the hypothesis are the given power series on the open polydisc,
+with unconditional convergence at each point. This is the usual Taylor
+series convention. In particular iterating Cauchy's formula on a larger
+interior polytorus of radius $\rho$ bounds $|a_\alpha|$ by $\rho^{-|\alpha|}$
+and gives absolute convergence on each smaller closed polydisc.
+
+Here are finite instructions for the equation. They do not use any
+holomorphic functions as inputs. For an integer $n\ge1$, set
+\[
+ I_n=\{0,\dots,n-1\}^3,\qquad M=12 n^5,\qquad
+ \G_R=\{(u+iv)/M:u,v\in\Z,\ u^2+v^2\le R^2 M^2\}.
+\]
+Form all tables $b\in\G_2^{I_n}$ with $b_0=0$. For each table compute
+\begin{align}
+ q_b(z)&=\sum_{\alpha\in I_n} b_\alpha z^\alpha,
+ & d_b&=\max\big(\{1\}\cup\{\Rea q_b(z):z\in\G_1^3\}\big),\label{eq:tables}\\
+ S_b(x)&=\sum_{\alpha\in I_n}\frac{\lfloor M|b_\alpha|\rfloor}{M}x^{|\alpha|},
+ & P_n(x)&=\max_b\frac{S_b(x)}{d_b+1/n}.\label{eq:panel}
+\end{align}
+In particular the numerator attached to $b_\alpha=(u+iv)/M$ uses the integer
+square root of $u^2+v^2$. Each $P_n$ is a finite maximum of rational polynomials
+of degree at most $3(n-1)$. All comparisons are rational at rational $x$.
+
+\begin{theorem}\label{thm:main}
+The exact value of $K_3$ is the unique $x\in[0,1)$ satisfying
+\begin{equation}\label{eq:root}
+ \boxed{\displaystyle\lim_{n\to\infty}P_n(x)=1.}
+\end{equation}
+The limit exists throughout the indicated interval. The universal inequality
+holds at the root itself. At every larger radius a polynomial violates it.
+\end{theorem}
+
+For an effective version define
+\begin{align*}
+ j_n&=\min\big(\{1\le j\le n:P_n(j/n)>1\}\cup\{n+1\}\big),
+ & U_n&=j_n/n,\\
+ T_n(t)&=2\left((1-t)^{-3}-\Big(\sum_{k=0}^{n-1}t^k\Big)^3\right),
+ & L_n(t)&=\frac{t(U_n-1/n)}{1+2T_n(t)+3/n}.
+\end{align*}
+Here and below $0\le t<1$.
+\begin{theorem}\label{thm:rate}
+For every $n\ge1$ we have
+\[
+ L_n(t)\le K_3<U_n,\qquad
+ U_n-L_n(t)\le 1-t+2T_n(t)+4/n .
+\]
+In particular, with $b\in\N_0$, $n=2^b(4b+6)$ and $t=1-2^{-b}$ the
+width is at most $2^{1-b}$. The sequence $U_n$ converges to $K_3$.
+For all sufficiently large $n$ the rule in Section~\ref{sec:witness}
+produces an explicit Schur polynomial violating the inequality at $U_n$.
+\end{theorem}
+
+Theorem~\ref{thm:rate} distinguishes the formula from a density argument
+that merely lists potential counterexamples. A single finite level gives
+both sides and a prescribed accuracy has an a priori stopping rule. The
+cost is high. Even $n=2$ has seven free complex coefficients with a lattice
+of mesh $1/384$ for each. We give a reference implementation for the formula
+and use different estimates for practical numbers in Section~\ref{sec:numeric}.
+We make no assertion of a low-dimensional family attaining the limit.
+
+\section{Context and choice of method}\label{sec:background}
+
+Bohr's one-variable theorem has sharp radius $1/3$ \cite{Bohr,BK}.
+Boas and Khavinson \cite{BK} posed the finite-dimensional question and
+proved a lower estimate of order $d^{-1/2}$. Bayart, Pellegrino and
+Seoane-Sep\'ulveda \cite{BPS} proved $K_d\sim\sqrt{\log d/d}$.
+The polynomial formulation in this literature suggests approximation.
+The obstacle for quantitative approximation is that a small additive error
+in the ordinary Bohr sum can be larger than the entire budget $1-|a_0|$.
+We first divide out this budget. We then approximate a one-sided real-part
+constraint on two finite lattices, one for the coefficients and one for
+evaluation. This gives a uniform error after normalization.
+
+Knese \cite{Knese} distinguishes three questions. The Schur--Agler class
+imposes contractivity also at tuples of commuting strict contractions.
+Its Bohr radius is at least the scalar Bohr radius. The Schur--Agler
+radius asks which dilations of the full Schur class belong to that subclass.
+The coincidence of the classes in two variables fails in three
+\cite{Knese}. Knese's bidisc bound $0.3006$ and the recent work of
+Allu, Manna and Pal \cite{AMP} on Bohr--Agler radii give useful context.
+A lower bound valid only on the smaller class would leave an unchecked
+quantifier here.
+
+The bidisc record \cite{ledger} includes finite Schur witnesses and
+computer-assisted Agler estimates. Two reported Lean results are the
+strict upper estimate $0.302825279490987594822$ \cite{Jac} and the
+degree-twelve lower estimate $2101/6938$ \cite{Du}. A later degree-fourteen
+submission \cite{Wright} reports $5202498353/2^{34}$ as a lower bound.
+An AI-generated manuscript \cite{Jiu} proposes an exact bidisc formula based
+on a one-parameter two-state model, localization of a unitary realization and
+a separate endpoint certificate. We checked its finite upper example by
+independent series division in Section~\ref{sec:replay}. We have not verified
+its localization and endpoint argument or the other projects' full Lean builds.
+No such result is used in the proof. The scalar real-part transformation,
+homogeneous estimates and construction of upper examples transfer directly.
+The assertion that a general scalar function admits the required contractive
+realization does not transfer. The survey reflects sources examined through
+17 December 2026 and makes no priority claim.
+
+\section{A scalar envelope}
+
+Let $\A$ consist of series $p(z)=\sum a_\alpha z^\alpha$ converging
+unconditionally throughout $\D^3$ with $a_0=0$ and $\Rea p\le1$ there.
+Equivalently $1-p$ has nonnegative real part and constant term $1$.
+Set $A_s(a,r)=\sum_{\alpha\in s}|a_\alpha|r^{|\alpha|}$ for finite
+$s\subset\N_0^3$ and define the auxiliary function
+\[
+ \F(r)=\sup_{p\in\A,\ s\text{ finite}} A_s(a,r),\qquad H(r)=2(1-r)^{-3}.
+\]
+Only the proof uses this envelope. Equation~\eqref{eq:root} uses the finite
+data in \eqref{eq:tables}--\eqref{eq:panel}.
+
+\begin{lemma}\label{lem:scalar}
+For $p\in\A$ one has $|a_\alpha|\le2$. If $\F(r)\le1$ and $0\le r<1$,
+the Bohr inequality holds at $r$.
+\end{lemma}
+\begin{proof}
+Fix $0<\rho<1$ and normalized Haar measure on $\T^3$. The series for
+$p(\rho\zeta)$ is absolutely and uniformly convergent, by absolute
+convergence at $(\rho,\rho,\rho)$. Haar invariance gives zero integral
+for each nontrivial character, by translation by a point at which the
+character differs from $1$. Consequently $1-\Rea p(\rho\zeta)$ is a
+nonnegative density of mass one. For $\alpha\ne0$ its integral against
+$\overline{\zeta^\alpha}$ is $-a_\alpha\rho^{|\alpha|}/2$. The conjugate
+series contributes zero because $\alpha+\beta\ne0$ for every $\beta$.
+The modulus of the integral is at most one. Let $\rho$ increase to $1$.
+
+Rotate $f$ by a scalar of modulus one so that $f(0)=c\ge0$.
+For every $d>1-c$ the series $p=(f-c)/d$ belongs to $\A$.
+All finite Bohr sums of $f$ are at most $c+d\F(r)$. Letting $d$ decrease
+to $1-c$ covers $c=1$ as well. Nonnegative partial sums bounded above
+by one give summability and the desired inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:mod}
+For $0\le x\le y<1$,
+\[
+ 0\le\F(y)-\F(x)\le H(y)-H(x),\qquad
+ \F(x)\le (x/y)\F(y)\quad(y>0).
+\]
+The equation $\F(x)=1$ has exactly one solution in $[0,1)$.
+\end{lemma}
+\begin{proof}
+The geometric product identity $\sum_\alpha 2r^{|\alpha|}=H(r)$
+and Lemma~\ref{lem:scalar} bound the envelope and the increments of each
+finite sum. Taking suprema preserves both bounds. All nonzero terms have
+positive degree, which gives the second inequality term by term.
+Thus $\F$ is continuous, $\F(0)=0$, and once positive it increases strictly.
+For existence use $p=(4z_1-z_1^2)/3$. Writing $z_1=u+iv$ gives
+$4u-u^2+v^2\le3-2(1-u)^2$. This $p$ belongs to $\A$ and its majorant
+at $9/10$ exceeds one.
+\end{proof}
+
+\section{From a failed test to a polynomial}\label{sec:witness}
+
+Round the real and imaginary parts of a complex number towards zero
+to multiples of $1/M$ and denote the result by $[w]$. Then $|[w]|\le|w|$
+and $|[w]-w|\le2/M$. For $z$ in the closed polydisc let $[z]$ denote
+coordinatewise rounding. Telescoping the products of at most $3n$
+factors of modulus at most one gives
+\[
+ |z^\alpha-[z]^\alpha|\le 2|\alpha|/M,\qquad
+ |q_b(z)-q_b([z])|\le n^3\cdot 2\cdot 3n\cdot 2/M=1/n.
+\]
+Put $D=d_b+1/n$. We have $\Rea q_b\le D$ throughout the polydisc, so
+$q_b/D\in\A$. Since $S_b(x)\le A_{I_n}(b,x)$, it follows that
+\begin{equation}\label{eq:upper}
+ P_n(x)\le\F(x)\qquad(0\le x<1).
+\end{equation}
+
+Suppose now that $S_b(x)>D$ at some $x\ge0$. Define
+\begin{equation}\label{eq:tangent}
+ c=\frac{D+S_b(x)}2,\quad B=c+2n^3,\quad e=\frac{2(c-D)}{B^2+1},
+ \qquad f_b(z)=1-e(c-q_b(z)).
+\end{equation}
+Then $e>0$, $|c-q_b|\le B$ and
+\[
+ |f_b|^2\le1-2e(c-D)+e^2 B^2\le1,\qquad
+ B_{f_b}(x)\ge1-ec+eS_b(x)>1.
+\]
+In particular a failed test yields an actual Schur polynomial. For rational
+$x$ its coefficients are Gaussian rational. At level $n$ with $j_n\le n$,
+choose the first failing table at $U_n$, ordering indices and integer pairs
+lexicographically. Use \eqref{eq:tangent} for this table. If $j_n=n+1$,
+use $f=z_1$, which fails at $1+1/n$. This specifies the sequence without
+knowing its limiting radius. Every member is nonconstant. Each individual
+Bohr sum crosses one between $K_3$ and $U_n$, so convergence of $U_n$
+will also prove extremality in terms of the individual radii.
+
+\section{From one finite level to all functions}
+
+\begin{proposition}\label{prop:reverse}
+For $0\le r<1$, $0\le t<1$, writing $T=T_n(t)$ and $\eta=1/n$, we have
+\begin{equation}\label{eq:error}
+ 0\le\F(r)-P_n(r)\le P_n(r)(T+2\eta)+T+\eta+H(r)-H(tr).
+\end{equation}
+If $0\le r\le1$ and $P_n(r)\le1$, the Bohr inequality holds at
+$tr/(1+2T+3\eta)$.
+\end{proposition}
+\begin{proof}
+Fix $p\in\A$. Truncate $p(tz)$ to $I_n$. The omitted coefficients
+have total modulus at most
+$\sum_{\alpha\notin I_n}2t^{|\alpha|}=T$ by the geometric product
+identity. This bound applies both to evaluation throughout the closed
+polydisc and to absolute sums at $0\le r\le1$.
+Take $b_\alpha=[a_\alpha t^{|\alpha|}]$ in the box.
+Rounding changes evaluation by at most $2n^3/M\le\eta$.
+In the majorant, rounding the modulus down costs at most another $1/M$
+per coefficient, giving a combined loss of at most $3n^3/M\le\eta$.
+We obtain
+\[
+ d_b\le 1+T+\eta,\qquad
+ A_s(a,tr)\le S_b(r)+T+\eta
+ \le P_n(r)(1+T+2\eta)+T+\eta
+\]
+for every finite $s$. Taking the supremum and applying
+Lemma~\ref{lem:mod} and \eqref{eq:upper} proves \eqref{eq:error}.
+The displayed estimate for finite $s$ also holds at $r=1$. When the
+test passes, divide the radius $tr$ by $1+2T+3\eta$.
+Each contributing term drops by at least this factor because its
+degree is positive. Apply Lemma~\ref{lem:scalar}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For fixed $t<1$, $T_n(t)\to0$ by the geometric series. In \eqref{eq:error}
+we have $P_n(r)\le H(r)$, so the upper limit of $\F(r)-P_n(r)$ is
+at most $H(r)-H(tr)$. Letting $t$ increase to one proves $P_n(r)\to\F(r)$.
+Lemma~\ref{lem:mod} gives a unique root $k$, and Lemma~\ref{lem:scalar}
+gives the universal inequality at $k$. For any $r>k$, choose
+$k<s<\min(r,1)$. Then $\F(s)>1$, so all sufficiently large $n$ give
+$P_n(s)>1$. Section~\ref{sec:witness} supplies polynomial witnesses at $s$
+and hence at $r$. Thus $K_3=k$. Both conclusions concern the full scalar
+class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+The point $(j_n-1)/n$ passes, including the endpoint zero. Apply
+Proposition~\ref{prop:reverse} there. The upper witness in
+Section~\ref{sec:witness} gives the strict upper bound.
+With $p=U_n-1/n\in[0,1]$ and $A=1+2T_n(t)+3/n$,
+\[
+ U_n-L_n(t)=1/n+p(A-t)/A\le 1-t+2T_n(t)+4/n .
+\]
+First take $n\to\infty$ for fixed $t$ and then $t\uparrow1$ to obtain
+$U_n\to K_3$. In particular $U_n<1$ eventually. For the explicit rate,
+\[
+ T_n(t)=2(1-t)^{-3}\big(1-(1-t^n)^3\big)\le6(1-t)^{-3}t^n .
+\]
+Set $k=2^b$ and $t=1-1/k$. Bernoulli's inequality gives
+$t^k\le(1+1/k)^{-k}\le1/2$. Thus $t^n\le1/(64k^4)$ and
+$T_n(t)\le3/(32k)$ at $n=k(4b+6)$. The width is at most
+$(1+3/16+4/6)/k < 2/k$.
+\end{proof}
+
+\section{Numerical estimates and a model family}\label{sec:numeric}
+
+This section is independent of the formal proof. Its rational estimates
+are checked with the accompanying Python programs. The decimal bounds
+do not identify a common decimal value.
+
+\subsection{A lower estimate}
+Let $p_k$ be the homogeneous part of $p\in\A$ of total degree $k\ge1$.
+The one-variable proof of Lemma~\ref{lem:scalar} on the slice
+$\lambda\mapsto p(\lambda\zeta)$ gives $|p_k(\zeta)|\le2$ on $\T^3$.
+Choose phases $\xi_j$ such that the three pure powers in $p_k(\xi)$
+have the same argument. Average $|p_k(\xi_1\omega_1,\xi_2\omega_2,
+\xi_3\omega_3)|^2$ over independent $k$th roots of unity. Two exponents
+of degree $k$ coincide modulo $k$ in every coordinate only if they are
+equal or both pure powers. Hence the sum of the squares of the mixed
+moduli, plus the square of the sum of the pure moduli, is at most four.
+This extends the bidisc averaging argument in \cite{Jiu}. By Cauchy--Schwarz,
+\[
+ \F(r)\le 2\sum_{k\ge1}\sqrt{\binom{k+2}{2}-2}\,r^k.
+\]
+At $r=270082958595/10^{12}$ take $m=40$ and replace each square root of
+$A$ by $(\lfloor\sqrt{10^{70}A}\rfloor+1)/10^{35}$ through $m$.
+The remaining sum before the factor of two is bounded by
+\[
+ \sum_{k>m}(k+2)r^k=r^{m+1}\left(\frac{m+3}{1-r}+\frac r{(1-r)^2}\right).
+\]
+The resulting upper bound is below one by more than $6.30\cdot10^{-13}$
+(\code{comparisons.py}). Continuity gives $K_3>0.270082958595$.
+
+\subsection{A three-state upper estimate}
+Let $v=(1,1,1)^{\mathsf T}/\sqrt3$, $P=vv^*$, $Z=\mathrm{diag}(z_1,z_2,z_3)$,
+and define
+\[
+ U=P+\frac{1+i\tau}{1-i\tau}(I-P),\qquad
+ h(z)=v^*(I+UZ)(I-UZ)^{-1}v .
+\]
+For real $\tau$, $U$ is unitary. With $w=(I-UZ)^{-1}v$ we have
+$\Rea h=\|w\|^2-\|UZw\|^2>0$. Hence $1-h\in\A$.
+The homogeneous terms of positive degree $k$ in $h$ are
+$2v^*(UZ)^kv$. A strict excess over one on any finite set therefore
+implies $K_3<r$ by Theorem~\ref{thm:main} and its proof.
+
+We minimized the truncated crossing radius in $\tau$ and in a larger
+class with free three-dimensional unitaries and real unit vectors.
+The Cayley parametrization of a Hermitian matrix supplies the unitaries
+in the latter search. Coordinate phases allow a nonnegative input vector
+after diagonal conjugation. The symmetric search gave the following
+floating-point results.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+Maximum degree & Parameter $\tau$ & Crossing radius\\\midrule
+4 & 1.13358844 & 0.2867857195\\
+8 & 1.08866116 & 0.2841124009\\
+16 & 1.08836759 & 0.2840855667\\
+32 & 1.08836760 & 0.2840855649\\\bottomrule
+\end{tabular}
+\end{center}
+The six general starts in \code{search.py} gave no better candidate.
+It is a conjecture that minimizing the infinite crossing radius in this
+symmetric family suffices. This conjecture plays no role in either theorem.
+
+For the exact check take $\tau=p/q=10883676/10^7$ and
+$r=284085564879757/10^{15}$. Put $D=3(q^2+p^2)$, $V=DU$.
+The entries of $V$ are Gaussian integers. Start with $w_0=(1,1,1)^{\mathsf T}$
+and form
+\[
+ w_\alpha=V\big((w_{\alpha-e_j})_j\big)_{j=1}^3
+\]
+for $|\alpha|>0$, taking out-of-range terms as zero.
+Induction gives $[z^\alpha]h=2\sum_j(w_\alpha)_j/(3D^{|\alpha|})$.
+The integer verifier checks $VV^*=D^2I$ and replaces each
+$|\sum_j(w_\alpha)_j|$ by its floor at scale $10^{40}$ using the
+integer square root. Through degree $34$ the $7769$ nonconstant terms
+give an excess of at least
+\[
+ 19148206139829064511333906/10^{40}.
+\]
+All omitted contributions are nonnegative. Thus $K_3<0.284085564879757$.
+The Gaussian integer computation in \code{verify.py} is independent of
+the floating-point arrays used during discovery.
+
+\subsection{Bidisc comparison}\label{sec:replay}
+For the example in \cite{Jiu}, set $u=35589544544644027/10^{17}$,
+$c=(1-u^2)/(1+u^2)$, $s=2u/(1+u^2)$ and
+\[
+ N=1+is(z+w)-zw,\qquad D=1-c(z+w)+zw .
+\]
+Direct inversion gives $N/D=v^*(I+UZ)(I-UZ)^{-1}v$ with
+$v=(1,1)^{\mathsf T}/\sqrt2$, $U=\left(\begin{smallmatrix}c&is\\is&c\end{smallmatrix}\right)$
+and $Z=\mathrm{diag}(z,w)$. The same positivity calculation applies.
+Consequently $(ED-N)/(ED+N)$ is Schur for $E=10^{30}$. Multiplication by
+the denominator determines its coefficients recursively. Using this
+recursion in Gaussian integers through total degree $52$ and rounding
+each modulus down at scale $10^{65}$, we obtain an excess of at least
+$69363932873117/10^{65}$ at $r=3028252794909875948219/10^{22}$
+over $1431$ terms including the constant. This independently checks the
+upper example. It does not settle the proposed bidisc lower estimate.
+
+\section{Other dimensions and formal scope}
+
+For each fixed $d\ge1$, replace $I_n$ by $\{0,\dots,n-1\}^d$ and take
+$M=4dn^{d+2}$. The evaluation error is at most
+$2n^d\cdot dn\cdot2/M=1/n$, and $3n^d/M\le1/n$ bounds joint coefficient
+and modulus rounding. Use $B=c+2n^d$ in \eqref{eq:tangent}.
+Haar extraction on $\T^d$ and the same geometric product give
+$H_d(r)=2(1-r)^{-d}$ and $T_{n,d}(t)=2(1-t)^{-d}(1-(1-t^n)^d)$.
+The one-coordinate quadratic still proves the crossing. Every step through
+Theorem~\ref{thm:main} and the width estimate therefore holds in dimension
+$d$. For instance $n=2^b((d+1)b+6+d)$ gives $T_{n,d}(1-2^{-b})
+\le 2d\,2^{-6-d-b}$ by $1-(1-x)^d\le dx$. This dimension extension is
+a written result.
+
+The Lean project treats $d=3$. Its principal theorem
+\code{Tridisc.exact\_radius} proves the unique equation, positivity, the
+universal infinite sum and the greatest admissible radius for
+\code{HolBohr}. This predicate quantifies over a complex differentiable
+function on the open tridisc and coefficients summing to it everywhere
+there, as in the question. The proof also works directly on all bounded
+convergent series. No derivation of a Taylor expansion from bare
+differentiability is required in this formulation. Upper witnesses are
+verified differentiable polynomials. The file \code{Equation.lean} proves
+finiteness of the two sets of values used in the maxima and convergence
+of the full sequence. The files \code{Bracket.lean} and \code{Rate.lean}
+give the enclosures, convergence and explicit precision bound.
+The code verifies any failing table via \code{counterexample\_spec}.
+No numerical certificate enters these results. The computations of
+Section~\ref{sec:numeric} and the Python implementations are external to
+Lean. The repository records the build, axiom audit and commands.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra generated the manuscript and its mathematical proof.
+
+\begin{thebibliography}{99}
+\bibitem{Bohr} H.~Bohr, \emph{A theorem concerning power series},
+Proc. London Math. Soc. (2) \textbf{13} (1914), 1--5.
+\bibitem{BK} H.~P.~Boas and D.~Khavinson,
+\link{https://arxiv.org/abs/math/9606203}{Bohr's power series theorem in several variables},
+Proc. Amer. Math. Soc. \textbf{125} (1997), 2975--2979.
+\bibitem{BPS} F.~Bayart, D.~Pellegrino and J.~B.~Seoane-Sep\'ulveda,
+\link{https://arxiv.org/abs/1310.2834}{The Bohr radius of the $n$-dimensional polydisk is equivalent to $\sqrt{(\log n)/n}$},
+Adv. Math. \textbf{264} (2014), 726--746.
+\bibitem{Knese} G.~Knese,
+\link{https://arxiv.org/abs/2410.21693}{Three radii associated to Schur functions on the polydisk},
+Proc. Amer. Math. Soc. Ser. B \textbf{12} (2025), 48--63.
+\bibitem{AMP} V.~Allu, R.~Manna and S.~Pal,
+\link{https://arxiv.org/abs/2612.13534}{Bohr radius for Schur--Agler class},
+arXiv:2612.13534 (2026).
+\bibitem{ledger} T.~Tao et al.,
+\link{https://teorth.github.io/optimizationproblems/constants/59a.html}{Optimization problems, constant 59a, Bohr radius for the bidisc},
+online register including unrefereed submissions.
+\bibitem{Jac} Jac0xb, \link{https://github.com/Jac0xb/c59a-bidisc-bohr-lean/tree/cc352bb1933f15db0ffee7ba0632c93d5b154bb2}{Certified Lean 4 upper bound for the bidisc Bohr radius},
+commit \code{cc352bb} (2026).
+\bibitem{Du} G.~Du, \link{https://github.com/math-optimization-problems/c59a-bidisc-bohr/tree/f471853a0a46d3bf26b132b6d80ce0d8521d6351/lower-bound-lean}{Degree-twelve Agler--SDP lower bound}, commit \code{f471853} (2026).
+\bibitem{Wright} D.~Wright, \link{https://github.com/d3lefts/d3lefts/tree/80b7e53512d28f46d536c2565ca1b516752b4fa1/research/optimization-constants/2026-12-17/59a}{A lower bound for the Bohr radius of the bidisc}, commit \code{80b7e53} (2026).
+\bibitem{Jiu} AI Manuscript, maintained by jiuxun9x,
+\link{https://github.com/jiuxun9x/exact-value-of-the-bohr-radius-of-the-bidisc/tree/72bf40432993cbde8103ddce4242b74c595eb015}{An exact characterization of the Bohr radius of the bidisc},
+preprint and computational files, commit \code{72bf404} (2026).
+\end{thebibliography}
+\end{document}

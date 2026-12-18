@@ -1,0 +1,28 @@
+✔ [18291/18311] Built TridiscBohr.Series (84s)
+✔ [18293/18311] Built TridiscBohr.Reduction (2.2s)
+✔ [18295/18311] Built TridiscBohr.Grid (1.5s)
+✔ [18297/18311] Built TridiscBohr.Bounds (1.8s)
+✔ [18299/18311] Built TridiscBohr.Envelope (1.5s)
+✔ [18301/18311] Built TridiscBohr.Equation (1.4s)
+✔ [18303/18311] Built TridiscBohr.Exact (1.0s)
+✔ [18305/18311] Built TridiscBohr.Bracket (1.6s)
+✔ [18307/18311] Built TridiscBohr.Rate (1.6s)
+ℹ [18309/18311] Built TridiscBohr (1.2s)
+info: lean/TridiscBohr.lean:4:0: Tridisc.exact_radius :
+  Tridisc.Equation Tridisc.radius ∧
+    0 < Tridisc.radius ∧
+      Tridisc.Bohr Tridisc.radius ∧
+        IsGreatest {r | 0 ≤ r ∧ Tridisc.HolBohr r} Tridisc.radius ∧ ∀ (r : ℝ), Tridisc.Equation r ↔ r = Tridisc.radius
+info: lean/TridiscBohr.lean:5:0: 'Tridisc.counterexample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:6:0: 'Tridisc.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:7:0: 'Tridisc.panel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:8:0: 'Tridisc.entries_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:9:0: 'Tridisc.samples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:10:0: 'Tridisc.panel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:11:0: 'Tridisc.extremizing_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:12:0: 'Tridisc.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:13:0: 'Tridisc.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:14:0: 'Tridisc.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TridiscBohr.lean:15:0: 'Tridisc.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18311 jobs).
+Checked 232 declarations in 10 TridiscBohr modules.

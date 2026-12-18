@@ -1,0 +1,16 @@
+Tridisc.exact_radius :
+  Tridisc.Equation Tridisc.radius ∧
+    0 < Tridisc.radius ∧
+      Tridisc.Bohr Tridisc.radius ∧
+        IsGreatest {r | 0 ≤ r ∧ Tridisc.HolBohr r} Tridisc.radius ∧ ∀ (r : ℝ), Tridisc.Equation r ↔ r = Tridisc.radius
+'Tridisc.counterexample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.panel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.entries_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.samples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.panel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.extremizing_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.rate' depends on axioms: [propext, Classical.choice, Quot.sound]

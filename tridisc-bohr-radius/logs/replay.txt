@@ -1,0 +1,11 @@
+replaying TridiscBohr.Bounds
+replaying TridiscBohr.Equation
+replaying TridiscBohr.Reduction
+replaying TridiscBohr.Series
+replaying TridiscBohr.Exact
+replaying TridiscBohr.Bracket
+replaying TridiscBohr.Grid
+replaying TridiscBohr.Rate
+replaying TridiscBohr.Envelope
+replaying TridiscBohr
+exit 0

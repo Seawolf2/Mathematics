@@ -1,0 +1,81 @@
++ /opt/homebrew/opt/python@3.15/bin/python3.15 -I -O code/equation.py
+PASS level 1 and level 2 component checks
+b = 4 side = 352 width <= 1/8 free coefficients = 43614207
+b = 8 side = 9728 width <= 1/128 free coefficients = 920599396351
+b = 16 side = 4587520 width <= 1/32768 free coefficients = 96545917011755007999
+b = 32 side = 575525617664 width <= 1/2147483648 free coefficients = 190631198738221479741176473079250943
++ /opt/homebrew/opt/python@3.15/bin/python3.15 -I -O code/verify.py
+7769 nonconstant coefficients
+excess lower bound 19148206139829064511333906 / 10^ 40
+PASS including 3 negative controls
++ /opt/homebrew/opt/python@3.15/bin/python3.15 -I -O code/comparisons.py
+tridisc lower 54016591719/200000000000 slack > 63081124235773920531088 / 100000000000000000000000000000000000
+bidisc Schur replay 1431 coefficients, excess >= 69363932873117 / 100000000000000000000000000000000000000000000000000000000000000000
+Level 2 lattice sizes, 2187 restricted tables and level 3 witness passed.
++ /opt/homebrew/opt/python@3.15/bin/python3.15 -I -O check.py
+lower bound, slack > 63081124235773920531088 / 10^35
+upper bound, floor of 10^40 times degree 34 excess = 19148206139829064511333906
+7769 nonconstant coefficients, 3 negative controls passed
+degree 4, tau = 1.13358844, crossing rounds to 0.2867857195
+degree 8, tau = 1.08866116, crossing rounds to 0.2841124009
+degree 16, tau = 1.08836759, crossing rounds to 0.2840855667
+degree 32, tau = 1.08836760, crossing rounds to 0.2840855649
+bidisc, 1431 terms, excess in units of 10^-65
+round coefficients first >= 69363932873117
+round weighted terms first = 69363932872400
++ lake build TridiscBohr
+✔ [18291/18311] Built TridiscBohr.Series (10s)
+✔ [18293/18311] Built TridiscBohr.Reduction (1.5s)
+✔ [18295/18311] Built TridiscBohr.Grid (1.4s)
+✔ [18297/18311] Built TridiscBohr.Bounds (1.8s)
+✔ [18299/18311] Built TridiscBohr.Envelope (1.5s)
+✔ [18301/18311] Built TridiscBohr.Equation (1.4s)
+✔ [18303/18311] Built TridiscBohr.Exact (1.3s)
+✔ [18305/18311] Built TridiscBohr.Bracket (1.4s)
+✔ [18307/18311] Built TridiscBohr.Rate (1.6s)
+ℹ [18309/18311] Built TridiscBohr (1.3s)
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:4:0: Tridisc.exact_radius :
+  Tridisc.Equation Tridisc.radius ∧
+    0 < Tridisc.radius ∧
+      Tridisc.Bohr Tridisc.radius ∧
+        IsGreatest {r | 0 ≤ r ∧ Tridisc.HolBohr r} Tridisc.radius ∧ ∀ (r : ℝ), Tridisc.Equation r ↔ r = Tridisc.radius
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:5:0: 'Tridisc.counterexample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:6:0: 'Tridisc.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:7:0: 'Tridisc.panel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:8:0: 'Tridisc.entries_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:9:0: 'Tridisc.samples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:10:0: 'Tridisc.panel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:11:0: 'Tridisc.extremizing_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:12:0: 'Tridisc.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:13:0: 'Tridisc.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:14:0: 'Tridisc.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:15:0: 'Tridisc.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18311 jobs).
++ lake env lean Audit.lean
+Checked 232 declarations in 10 project modules.
++ lake env lean tridisc-bohr-radius/lean/Check.lean
+Checked 232 declarations in 10 TridiscBohr modules.
++ lake env lean -o .lake/build/lib/lean/TridiscBohr/Verify.olean TridiscBohr/Verify.lean
+'Tridisc.Verification.integer_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.panel_as_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.panelQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.lowerQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.upperQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.output_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.output_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tridisc.Verification.crossings_converge' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean Combined.lean
+Checked 279 declarations in 11 project modules.
++ lake env leanchecker -v TridiscBohr
+replaying TridiscBohr.Bounds
+replaying TridiscBohr.Verify
+replaying TridiscBohr.Equation
+replaying TridiscBohr.Reduction
+replaying TridiscBohr.Series
+replaying TridiscBohr.Exact
+replaying TridiscBohr.Bracket
+replaying TridiscBohr.Grid
+replaying TridiscBohr.Rate
+replaying TridiscBohr.Envelope
+replaying TridiscBohr

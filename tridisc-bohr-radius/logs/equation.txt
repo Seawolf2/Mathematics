@@ -1,0 +1,5 @@
+PASS level 1 and level 2 component checks
+b = 4 side = 352 width <= 1/8 free coefficients = 43614207
+b = 8 side = 9728 width <= 1/128 free coefficients = 920599396351
+b = 16 side = 4587520 width <= 1/32768 free coefficients = 96545917011755007999
+b = 32 side = 575525617664 width <= 1/2147483648 free coefficients = 190631198738221479741176473079250943

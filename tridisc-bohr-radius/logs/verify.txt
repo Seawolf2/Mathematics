@@ -1,0 +1,3 @@
+7769 nonconstant coefficients
+excess lower bound 19148206139829064511333906 / 10^ 40
+PASS including 3 negative controls
