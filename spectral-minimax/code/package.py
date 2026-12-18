@@ -10,9 +10,12 @@ with ZipFile(dest,'w',compression=ZIP_DEFLATED,compresslevel=9) as f:
     for name in ['lean-toolchain','lake-manifest.json','.gitignore']:
         f.write(root/name,folder+name)
     lake=(root/'lakefile.toml').read_text()
+    lake=lake.replace(', "IE27"', '')
+    lake=re.sub(r'\n\[\[lean_lib\]\]\nname = "IE27"\nsrcDir = "[^"]+"\n','',lake)
     lake=lake.replace('"TridiscBohr", ','')
     lake=re.sub(r'\[\[lean_lib\]\]\nname = "TridiscBohr"\nsrcDir = "[^"]+"\n\n','',lake)
     audit=(root/'Audit.lean').read_text().replace('import TridiscBohr\n','')
+    audit=audit.replace('import IE27\n','').replace('(' + chr(96) + 'IE27).isPrefixOf mod || ','')
     audit=audit.replace('(' + chr(96) + 'TridiscBohr).isPrefixOf mod || ','')
     assert 'Tridisc' not in lake + audit
     f.writestr(folder+'lakefile.toml',lake)

@@ -1,0 +1,674 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{164961}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Positive transport in the Radau IIA stage factorization}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\low}{\mathsf L}
+\newcommand{\up}{\mathsf U}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\stages}{\{2,\ldots,160\}\cup\{192,224,256\}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\title[Positive transport in the Radau stage factorization]{Positive transport in the Radau IIA stage factorization\\
+and certificates for the spectral disk}
+\date{December 2026}
+\keywords{Radau IIA, triangular preconditioning, nonnormality, spectral radius,
+interval arithmetic, Lean 4}
+\begin{document}
+\begin{abstract}
+The strictly upper factor in the Radau IIA stage preconditioner becomes,
+up to sign and diagonal similarity, a matrix of transition probabilities
+whose last row is zero. We derive this representation from a mixed
+interpolation problem. We use it to prove that the Euclidean norm of the
+$m$th power is at least $1-Cm/\sqrt q$ for $q$ stages, despite nilpotence.
+Consequently the radius in the Axelsson--Dravins--Neytcheva conjecture
+approaches one along any unbounded sequence of admissible stages.
+We also give a coefficient test for the closed disk, sharpen the two
+shift cutoffs, and verify Holden's square-root test for $2\le q\le160$
+and $q=192,224,256$ using interval arithmetic. The spectral inequality
+for arbitrary admissible stage counts remains open. Lean~4 checks
+the elimination argument and several of the estimates used here.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+Write $0<c_1<\cdots<c_q=1$ for the zeros of
+$P_q(2t-1)-P_{q-1}(2t-1)$, with $P_k$ the Legendre polynomial
+normalized at one and $q\ge2$. For $\ell_j(t)=\prod_{k\ne j}(t-c_k)/(c_j-c_k)$
+let $A_{ij}=\int_0^{c_i}\ell_j(t)\,dt$. Use the unpivoted factorization
+\[
+ D=A^{-1}=LU,\qquad U_{ii}=1,\qquad N=U-I,\qquad B=L^{-1},\qquad r=\norm{N},
+\]
+where $L$ is lower and $U$ upper triangular. The norm is Euclidean operator
+norm. Problem IE-27 \cite{catalogue} asks whether, whenever $r<1$,
+\begin{equation}\label{disk}
+ \rho(T(\mu))\le r,\qquad
+ T(\mu)=(I+\mu B)^{-1}N=(L+\mu I)^{-1}LN,\qquad 0<\mu<\infty .
+\end{equation}
+The order of the stages, the normalization of $U$ and the real shift
+are significant here.
+
+Axelsson, Dravins and Neytcheva \cite[Conjecture 1 and Theorem 1]{adn}
+give the disk and the symmetric positive definite two-stage theorem.
+See also Dravins, Serra-Capizzano and Neytcheva \cite{dsn} and
+Outrata \cite[eq.~(23)]{out} for stage reductions. We use the radius in
+\cite{adn}. The accompanying discussion in \cite{out} uses the word
+diameter. Holden \cite{old,hold} gave common quadratic energy certificates
+at $q=2,\ldots,64,80,96,128$, two shift ranges at every stage, and a
+sufficient square-root inequality. The informal repository review
+\cite{review} describes the scope of those checks.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C_0$ such that, for all $q\ge2$ and
+integers $m\ge1$,
+\[
+                 \norm{N^m}\ge 1-C_0 m/\sqrt q .
+\]
+In particular $\liminf_{q\to\infty} r\ge1$. Along any unbounded sequence
+with $r<1$ we have $r\to1$ and $\norm{N^m}\to1$ whenever $m=o(\sqrt q)$.
+\end{theorem}
+
+This lower bound concerns the proposed radius. At zero shift all
+eigenvalues of $T$ vanish. In particular the theorem provides no lower
+bound near one for the spectral radius of $T$. It rules out a
+stage-independent upper bound below one for $\norm{N}$ over all stages,
+as suggested by small-stage data in the discussion after (18) in
+\cite{adn}. It leaves the strict inequality $r<1$ undecided in general.
+
+\begin{theorem}[Computer-assisted]\label{finite}
+For every $q\in\stages$ we have $0<r<1$ and
+$\norm{T(\mu)}<r$ for every real $\mu>0$.
+In each case the square-root inequality of \cite{hold} holds strictly.
+\end{theorem}
+
+Our other contributions are a sign and row-sum theorem, a sharpening of
+the shift estimates by retaining matrix products, and an exact test
+using univariate polynomials. We separate the analytic proofs, the
+finite arithmetic verification and the Lean results below.
+
+\section{From collocation to an ordered matrix}
+We recall the differentiation and pivot arguments of \cite{old,hold},
+including details needed for the normalization. Write $R(t)=\prod_j(t-c_j)$.
+Up to a nonzero factor the Legendre difference is $(t-1)J(t)$, where
+\[
+ J(t)=\sum_{k=0}^{q-1}(-1)^{q-1-k}\binom{q-1}{k}\binom{q+k}{k}t^k .
+\]
+Indeed the difference is $2(t-1)J(t)$ by the shifted Rodrigues
+formula $P_n(2t-1)=(d/dt)^n[t^n(t-1)^n]/n!$ and coefficient comparison.
+Orthogonality by integration by parts makes $J$ orthogonal to all
+degrees below $q-1$ with weight $1-t$. If its sign changes in $(0,1)$
+numbered fewer than $q-1$, multiplication by the product of the
+corresponding linear factors would contradict this orthogonality.
+Thus all the prescribed nodes exist and are simple. The successive
+coefficient ratio gives
+\[
+ t(1-t)J''+(1-3t)J'+(q^2-1)J=0,\qquad
+ (tR')'+q^2R/(1-t)=0\quad(0<t<1).
+\]
+Set $v_i=c_iR'(c_i)$, $V=\diag(v_i)$, $X=\diag(c_i)$ and $C=V^{-1}DV$.
+Integration maps polynomials of degree below $q$ bijectively to
+polynomials of degree at most $q$ vanishing at zero. Evaluation at
+the nodes is bijective on both spaces by counting roots. Differentiating
+the cardinal functions $t\ell_j(t)/c_j$ of the second space gives
+\begin{equation}\label{cauchy}
+ C_{ij}=1/(c_i-c_j)\quad(i\ne j),\qquad
+ C_{ii}=1/c_i+R''(c_i)/(2R'(c_i))
+ =\begin{cases}1/(2c_i)&i<q,\\(q^2+1)/2&i=q.\end{cases}
+\end{equation}
+At the endpoint use $J'(1)/J(1)=(q^2-1)/2$. With $e$ the vector of
+ones and $e_q$ the final coordinate vector, direct addition yields
+\begin{equation}\label{rank}
+ C+C\tr=X^{-1}+q^2e_qe_q\tr,\qquad
+ XC+C\tr X=ee\tr+q^2e_qe_q\tr .
+\end{equation}
+Every leading block has positive definite symmetric part. Its determinant
+is positive by continuity along the segment from its symmetric part to
+the block, since no point on the segment has a kernel. Leading minors
+are unchanged by the similarity. Their successive ratios give positive
+pivots, so both $L$ and $L+\mu I$ are invertible for $\mu\ge0$.
+
+For real symmetric positive definite $M,K_s$ of common order $n\ge1$,
+diagonalize $M^{-1/2}K_sM^{-1/2}$ orthogonally. This gives a real
+invertible $S$ with $S\tr MS=I$ and $S\tr K_sS=\diag(\theta_a)$,
+$\theta_a>0$. Apply the same congruence $I\otimes S$ to both members of
+\[
+ (D\otimes M+\tau I\otimes K_s,\ L\otimes M+\tau I\otimes K_s).
+\]
+Permuting the two indices separates the pairs
+$(D+\mu I,L+\mu I)$ for $\mu=\tau\theta_a$. The preconditioner is
+invertible, and each block has generalized eigenvalues $1+\lambda$
+for $\lambda\in\sigma(T(\mu))$. The first column of $N$ is zero, giving
+at least $n$ eigenvalues one. Conversely $M=K_s=[1]$, $\tau=\mu$
+realizes any desired shift. This proves equivalence in the SPD class.
+We make no assertion for nonsymmetric stiffness matrices. The complex
+shift obstruction of \cite{hold} underscores the distinction.
+
+\section{A positive kernel from elimination}
+Put $\low=V^{-1}LV$, $\up=V^{-1}UV$ and $P=I-\up$. Thus $C=\low\up$
+and $N=-VPV^{-1}$.
+
+\begin{theorem}\label{sign}
+For every $i<q$, $P_{ij}>0$ for $j>i$ and $\sum_jP_{ij}=1$.
+The final row is zero. In particular $N_{ij}$ has sign $(-1)^{j-i+1}$
+above the diagonal.
+\end{theorem}
+\begin{proof}
+Fix $i<q$. Let $b$ be row $i$ of $\low^{-1}$, supported on $1,\ldots,i$.
+Define
+\[
+ H(t)=\sum_{k\le i} b_k\frac{R(t)}{t-c_k},\qquad
+ \up_{ij}=(bC)_j=-H'(c_j)/R'(c_j).
+\]
+For $k\ne j$ this identity follows by differentiating at $c_j$.
+For $k=j\le i$ use $-R''(c_j)/(2R'(c_j))=1/(2c_j)$.
+The last diagonal entry of $C$ never enters this argument.
+We have $H'(c_k)=0$ for $k<i$, $H'(c_i)=-R'(c_i)$ and
+$H(c_k)=0$ for $k>i$. Rolle's theorem supplies a zero $z_k$ of
+$H'$ in each gap $(c_k,c_{k+1})$ for $i<k<q$.
+These $q-2$ distinct zeros including the prefix exhaust the degree of
+the nonzero polynomial $H'$. They are simple. Thus
+$H'(c_{i+1})$ has the same sign as $H'(c_i)$, and the signs alternate
+thereafter. Since $R'(c_j)$ alternates throughout, $H'(c_j)/R'(c_j)>0$
+for $j>i$. The coefficient of $t^{q-1}$ in the Lagrange interpolant of
+$H'$ is $\sum_jH'(c_j)/R'(c_j)=0$. This gives the row sums.
+\end{proof}
+
+This argument also identifies a restriction on extensions. For any
+collocation nodes ending at one, the diagonal of the scaled derivative
+is $1/c_i+R''(c_i)/(2R'(c_i))$. Agreement with the dual formula
+on all nonfinal rows forces $(tR')'$ to vanish at those $q-1$ nodes.
+Comparing leading terms gives $(t-1)(tR')'=q^2R$.
+There is at most one monic solution of degree $q$, since the
+difference of any two would have leading degree $k<q$ and hence
+$k^2=q^2$. Thus the Radau nodes are forced by this mechanism.
+The shift and Gram bounds below apply more generally.
+
+Set $W=(I-P)^{-1}=\sum_{k=0}^{q-1}P^k$, $s=W\tr e$.
+The entries of $W$ are nonnegative. They are hitting probabilities for
+a strictly increasing chain stopped at the last state, since no state
+can be visited twice. In particular $We_q=e$, $s_q=q$, and
+\begin{equation}\label{balance}
+ s\tr(I-P)=e\tr,\qquad s_j=1+\sum_{i<j}s_iP_{ij}.
+\end{equation}
+This representation immediately gives a strict contraction in a
+different norm. Jensen's inequality row by row gives
+$\sum_i s_i|(Pf)_i|^2\le\sum_i(s_i-1)|f_i|^2$.
+For the desired Euclidean contraction of $N$ the weights in these
+coordinates are $v_i^2$. For example it would suffice to prove
+$v_i^2/s_i$ nondecreasing, by \eqref{balance}. This monotonicity
+is an open step here.
+
+\begin{lemma}\label{product}
+For $j<q$, $s_j^2=2c_j\low_{jj}$. For $a>b$,
+$s_as_b\ge c_a/(c_a-c_b)$.
+\end{lemma}
+\begin{proof}
+Congruence of the second identity in \eqref{rank} by $W$ gives
+$W\tr X\low+\low\tr XW=ss\tr+q^2e_qe_q\tr$.
+The first summand is lower triangular. Its diagonal gives the first
+claim. For $a>b$,
+$\low_{ab}=(CW)_{ab}=\sum_{k\le b} W_{kb}/(c_a-c_k)\ge1/(c_a-c_b)$.
+Thus the $(a,b)$ entry of $W\tr X\low$ is at least $c_a\low_{ab}$.
+\end{proof}
+
+\section{Bulk estimates and powers}
+We give a proof of Theorem~\ref{main} using only interior estimates.
+Constants in $O(\cdot)$ and $\asymp$ below are uniform in the row
+index $i$ and $q$. A bulk interval is a fixed closed subinterval of
+$(0,1)$ of positive length. We can enlarge it by a fixed amount
+within $(0,1)$ to include finitely many neighboring gaps for large $q$.
+
+\begin{lemma}\label{bulk}
+Consecutive gaps in the bulk are comparable to $1/q$, and each fixed
+bulk interval contains $\asymp q$ nodes. The $v_j^2$ on such an
+interval are mutually comparable.
+\end{lemma}
+\begin{proof}
+Put $y=R$, $z=tR'/q$. Then $y'=qz/t$ and $z'=-qy/(1-t)$.
+The vector $(y,z)$ never vanishes in the open interval by uniqueness
+of this linear differential system. Its clockwise angular speed is
+$q(z^2/t+y^2/(1-t))/(y^2+z^2)$, bounded below by $q$ and above on
+each bulk interval by a fixed multiple of $q$. Successive zeros of
+$y$ correspond to half turns. Moreover
+$E=z^2+t y^2/(1-t)$ satisfies $E'=y^2/(1-t)^2$.
+Thus $0\le(\log E)'\le1/[t(1-t)]$, and $E(c_j)=v_j^2/q^2$.
+\end{proof}
+
+\begin{lemma}\label{compare}
+There is a constant $C_1$ for each fixed bulk interval such that for
+all sufficiently large $q$, $c_j$ in that interval and $i<j$,
+\[
+                 P_{i,j+1}\le C_1 P_{ij}.
+\]
+\end{lemma}
+\begin{proof}
+Fix row $i$ and keep the notation of Theorem~\ref{sign}.
+Write $a=c_j$, $b=c_{j+1}$, $d=b-a$ and $h(t)=H'(t)/(t-z_j)$.
+All roots of $h$ lie outside $[a,b]$. We first locate $z_j$
+uniformly away from both endpoints.
+
+For $a<t<b$ compare the logarithmic derivative of $|h|$ with
+\[
+ S(t)=\sum_{k\ne j,j+1}\frac1{t-c_k}.
+\]
+This decreasing function has endpoint values
+$S(a)=-1/(2a)+1/d$ and $S(b)=-1/(2b)-1/d$ by
+\eqref{cauchy}. Here $j+1<q$ for large $q$.
+It follows that $|S|=O(1/d)$. To obtain $h'/h$, delete the
+term at $c_i$, replace $c_k$ by $z_k$ for $i<k<j$, and replace
+$c_{k+1}$ by $z_k$ for $j+1\le k<q$. On the left the increases
+in $1/(t-c_k)$ sum to at most $1/(t-a)$ by telescoping between
+the original nodes. On the right the decreases have total magnitude
+at most $1/(b-t)$ by the same comparison. The deleted term is
+positive and at most $1/(t-a)$. Therefore
+\[
+             |(\log |h|)'|\le C_2/d
+       \qquad(a+d/4\le t\le b-d/4).
+\]
+On this middle half, $|h|$ is comparable to its midpoint value.
+On the entire gap it is bounded above by a constant times that
+value, by the tangent line bound at the midpoint for the concave
+function $\log|h|$ (a sum of logarithms of distances).
+Since $H(a)=H(b)=0$, we have
+\[
+             z_j=\frac{\int_a^b t |h(t)|\,dt}{\int_a^b |h(t)|\,dt}.
+\]
+The middle half carries a fixed positive fraction of this mass.
+Thus $z_j-a$ and $b-z_j$ are both $\asymp d$.
+
+We need an upper bound on $|h(b)/h(a)|$. In the preceding comparison
+at $t=a$ the only problematic left replacement is the last one,
+at $z_{j-1}$, if present. All earlier increases telescope to at most
+$1/(a-c_{j-1})$. When $j-1>i$ the just-proved localization applied
+on the preceding gap gives $a-z_{j-1}\asymp d$ by
+Lemma~\ref{bulk}. Otherwise there is no such replacement. Deletion
+and right replacements can only decrease the logarithmic derivative.
+Hence $h'(a)/h(a)\le C_3/d$. Concavity now gives
+$|h(b)/h(a)|\le\exp(C_3)$. Combining this with the bound for
+$(b-z_j)/(z_j-a)$ controls $|H'(b)/H'(a)|$. Finally
+$|R'(a)/R'(b)|$ is bounded by Lemma~\ref{bulk}. The formula
+for $\up_{ij}$ in Theorem~\ref{sign} proves the claim.
+\end{proof}
+
+\begin{corollary}\label{mass}
+In the bulk $s_j\ge c\sqrt q$ for a fixed $c>0$ and large $q$.
+\end{corollary}
+\begin{proof}
+By \eqref{balance} and Lemma~\ref{compare},
+$s_{j+1}\le1+s_j+C_1(s_j-1)\le(2+C_1)s_j$.
+Lemma~\ref{product} gives $s_js_{j+1}\ge c_{j+1}/(c_{j+1}-c_j)
+\gtrsim q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $g_i=1-c_i$. For any nonnegative nonincreasing vector $u$,
+$Pu\le u$ entrywise. By \eqref{balance}, for every $m$,
+\begin{equation}\label{drift}
+ s\tr(g-P^m g)=\sum_{k=0}^{m-1}e\tr P^k g\le mq.
+\end{equation}
+Let $f_i=\max(0,1-4|c_i-1/2|)$. Then $4g-f$ is nonnegative
+and nonincreasing, so $f-P^m f\le4(g-P^m g)$.
+Set $v_*^2=\max_{c_i\in[1/4,3/4]}v_i^2$ for large $q$.
+Lemma~\ref{bulk} gives $\norm{Vf}^2\gtrsim qv_*^2$ by using the
+middle half of the support. Corollary~\ref{mass} implies
+$v_i^2 f_i\lesssim v_*^2s_i/\sqrt q$ at every index.
+Thus
+\[
+ \norm{Vf}^2-(Vf)\tr V P^m f
+   \le4\sum_i v_i^2 f_i(g-P^m g)_i
+   \lesssim m\sqrt q\,v_*^2.
+\]
+Use $VP^m f=(-1)^m N^mVf$ and Cauchy--Schwarz, and divide
+by $\norm{Vf}^2$. Enlarging the constant covers the finitely many
+smaller $q$, since the right side of the claimed lower bound can be
+made nonpositive there for every $m\ge1$. The consequences follow
+from submultiplicativity.
+\end{proof}
+
+In particular Holden's refined sum
+$\eta=\sum_{k=0}^{q-1}\norm{N^k}/r^k$ is at least a constant times
+$\sqrt q$ on large admissible stages, by retaining $k\le\sqrt q/(2C_0)$.
+This motivates keeping $B$ inside the norms in the next estimate.
+
+\section{Shift bounds and the exact obstruction}
+\begin{proposition}\label{bounds}
+Every violation of \eqref{disk} must satisfy
+\[
+ \left(\sum_{k=0}^{q-1}\frac{\norm{N^kB}}{r^k}\right)^{-1}<\mu
+       <\norm{L}+\norm{LN}/r .
+\]
+\end{proposition}
+\begin{proof}
+Theorem~\ref{sign} gives $r>0$. Put $G=N/r$ and $u=r/z$ for
+an eigenvalue $z$ of modulus greater than $r$. For its eigenvector $x$,
+$x=uGx-\mu Bx$, so
+$x=-\mu\sum_{k=0}^{q-1}u^kG^kBx$ by nilpotence.
+Taking norms and using $|u|<1$ gives the first strict inequality
+since $GB\ne0$. Likewise $\mu x=uLGx-Lx$ gives the second.
+\end{proof}
+By submultiplicativity these intervals are contained in Holden's
+$(1/(q\norm B),2\norm L)$, independently verifying both endpoints.
+The new lower cutoff is at least $1/(\eta\norm B)$.
+One can replace each product norm in the sum by its Frobenius norm for
+a computable, potentially weaker version. We make no claim that this
+version improves the old cutoff in every dimension.
+
+\begin{corollary}\label{strict}
+For the Radau factors the two cutoffs in Proposition~\ref{bounds}
+strictly improve $1/(\eta\norm B)$ and $2\norm L$, respectively,
+at every $q\ge2$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{sign} implies $N^{q-1}$ is a nonzero multiple of
+$e_1e_q\tr$. Also $L_{q,q-1}\ne0$ by the positive strict lower
+entries of $\low$ in the proof of Lemma~\ref{product}.
+Consequently $B_{q,q-1}\ne0$. The first $q-1$ rows of $B$ span the
+first $q-1$ coordinates, so its last row cannot be orthogonal to
+all of them. Thus $e_q$ is not an eigenvector of $BB\tr$ and
+$\norm{B\tr e_q}<\norm B$. This gives strict submultiplicativity
+in the final summand of the lower-cutoff denominator.
+
+For the upper cutoff, conjugating $L$ by the diagonal signs of $V$
+produces a lower triangular matrix $L_+$ positive on and below the
+diagonal. Every entry of $L_+\tr L_+$ is positive. A maximizing
+right singular vector must have all coordinates nonzero. Indeed,
+taking absolute values preserves or increases its Rayleigh quotient,
+and a nonnegative maximizing vector with a zero coordinate contradicts
+the eigenvector equation. The same exclusion of zeros holds for $L$.
+Since the range of $N$ has last coordinate zero, compactness gives
+$\norm{LN}<\norm L r$.
+\end{proof}
+
+There is also a useful real-shift refinement. Write
+$\alpha(H)=\max(0,-\lambda_{\min}((H+H\tr)/2))$.
+In the geometric expansion in Proposition~\ref{bounds}, take the
+real part of the inner product with $x$ before estimating the
+$k=0$ term. This permits replacing $\norm B$ in that one term by
+$\alpha(B)$, because $-\Re(x^* Bx)\le\alpha(B)\norm x^2$.
+At the other end $\mu\ge2\alpha(L)$ suffices directly, since
+$(L+\mu I)(L+\mu I)\tr-LL\tr=\mu(L+L\tr+\mu I)\succeq0$.
+This last estimate already bounds the operator norm. The strict
+comparisons and these signed refinements are written arguments.
+
+\begin{theorem}\label{obs}
+Write $S=L+\mu I$, $F=LN$, $d=\det S$ and $p(z)=\det(zS-F)/z$.
+Let $\lambda_1,\ldots,\lambda_{q-1}$ be the roots of $p$ with
+multiplicity. For $b\ge0$ form
+\begin{equation}\label{sym}
+ H_b(h,\mu)=d^q\prod_{1\le i\le j\le q-1}
+                   (h+b^2-\lambda_i\lambda_j).
+\end{equation}
+This is a real polynomial in $h,\mu$ of respective degrees at most
+$q(q-1)/2$ and $q^2$. The bound $\rho(T(\mu))\le b$ for every
+$\mu>0$ holds if and only if every coefficient of $h$ in $H_b$
+is nonnegative on the positive real axis.
+\end{theorem}
+\begin{proof}
+The first column of $F$ vanishes. Thus $p$ is a polynomial with
+leading coefficient $d>0$ and its roots are the desired eigenvalues
+with one zero removed. Before multiplying by $d^q$, each coefficient
+is symmetric with individual degree at most $q$ in each root. It is
+therefore a polynomial of ordinary degree at most $q$ in the elementary
+symmetric functions. Indeed, elimination of a leading monomial with
+exponents $a_1\ge\cdots\ge a_{q-1}$ uses $a_1$ elementary factors
+with multiplicities $a_j-a_{j+1}$, taking $a_q=0$. This introduces
+no exponent exceeding $a_1$. Substituting the signed coefficients
+of $p$ divided by $d$ proves the polynomial and degree assertions.
+
+At fixed positive shift, conjugation permutes the factors. If every
+root has modulus at most $b$, real products give linear factors
+with nonnegative coefficients. Each nonreal pair $w,\bar w$ gives
+$(h+b^2-\Re w)^2+(\Im w)^2$ with the same property.
+Conversely if $|\lambda_i|>b$, the conjugate pair, or the repeated
+index for a real root, gives a positive zero
+$h=|\lambda_i|^2-b^2$. A polynomial with positive leading coefficient
+and nonnegative remaining coefficients cannot have such a zero.
+\end{proof}
+
+This gives a finite real-algebraic test at each fixed $q$ even when
+equality occurs. For instance, a nonzero real polynomial is nonnegative
+on $(0,\infty)$ exactly when its leading coefficient is positive and
+each positive real zero has even multiplicity. This follows by tracking
+signs from infinity. The test imposes no sign on individual coefficients
+in $\mu$. For $q=3$, $p=az^2+cz+e_0$ gives the particularly small
+expression $(ay-e_0)((ay+e_0)^2-c^2y)$ with $y=b^2+h$.
+The exact script checks all its nonzero bivariate coefficients are
+positive at $b=2/5$, and $r>b$ by a Rayleigh quotient. At $q=2$ direct
+integration gives the sole potentially nonzero eigenvalue
+$-3\mu/((\mu+4)(2\mu+3))$. Its maximum modulus is
+$3/(11+4\sqrt6)$ at $\mu=\sqrt6$, by minimizing
+$2\mu+12/\mu$. This agrees with \cite{old}.
+
+\section{A polynomial certificate for the square-root bound}
+Let $F=LN/r$ in this section, and set $K=LL\tr-FF\tr\succeq0$.
+This $K$ is singular since $r$ is an attained singular value.
+Holden's sufficient test \cite[Proposition 4.1]{hold} is
+\begin{equation}\label{root}
+                     L+L\tr+2K^{1/2}\succeq0.
+\end{equation}
+Indeed $\norm{T(\mu)}\le r$ is equivalent, by congruence using
+$L+\mu I$, to
+\begin{align*}
+ 0&\preceq (L+\mu I)(L+\mu I)\tr-FF\tr \\
+  &= (\mu I-K^{1/2})^2+\mu(L+L\tr+2K^{1/2}).
+\end{align*}
+The orientation of the Gram matrices matters. Directly enclosing
+the square root near its zero eigenvalue is inconvenient.
+
+\begin{proposition}\label{gram}
+Take a real matrix $R_0$, put $Y=KR_0$ and suppose
+\begin{equation}\label{tests}
+ I-R_0\tr K R_0\succeq0,\qquad L+L\tr+Y+Y\tr\succ0 .
+\end{equation}
+Then $\norm{T(\mu)}<r$ for $\mu>0$. If $Y$ is symmetric positive
+semidefinite, \eqref{root} also holds strictly.
+\end{proposition}
+\begin{proof}
+Putting $E=I-R_0R_0\tr K$ gives the exact identity
+\[
+ K-YY\tr=E\tr KE+Y(I-R_0\tr K R_0)Y\tr\succeq0.
+\]
+The Gram difference above equals
+\[
+ K-YY\tr+(\mu I-Y)(\mu I-Y)\tr+
+              \mu(L+L\tr+Y+Y\tr).
+\]
+This proves the first claim. For the second, $Y^2\preceq K$
+implies $Y\preceq K^{1/2}$ by square-root monotonicity. For completeness,
+$t/(t+s)$ is operator monotone in $t\ge0$ for each $s>0$, by writing
+it as $1-s/(t+s)$ and reversing order under positive definite inversion
+(by congruence and diagonalization). Integrate against
+$ds/(\pi\sqrt{s})$ and use scalar substitution $s=tu^2$ on each
+positive eigenvalue to obtain square-root monotonicity.
+\end{proof}
+
+For strict \eqref{root} these tests can always be met with
+$R_0=ZZ\tr K$. Indeed choose $ZZ\tr=\alpha(K^\dagger)^{3/2}$,
+where $K^\dagger$ inverts positive eigenvalues and vanishes on the
+kernel. Then $Y=\alpha K^{1/2}$ and $R_0\tr K R_0$ is $\alpha^2$
+times the range projection. Taking $\alpha<1$ sufficiently close to
+one gives strict margins, so a nearby dyadic $Z$ also works.
+This observation explains the numerical proposal. It does not
+establish \eqref{root} uniformly.
+
+\begin{proof}[Verification of Theorem~\ref{finite}]
+The accompanying \code{code/verify.py} implements the following
+finite proof, using Arb ball arithmetic \cite{arb} via python-flint.
+For the specified 162 stage counts the results are recorded in
+\code{logs/interval.txt}.
+\begin{enumerate}
+\item Use working precision $\max(384,4q+160)$ bits.
+At points $x$ near the interior roots in $(-1,1)$ use Newton
+iteration as a proposal only. Check strict opposite signs for the
+Legendre difference, evaluated by the three-term recurrence at
+$x\pm2^{-\max(160,2q+60)}$. Check the mapped intervals are disjoint,
+ordered and interior. Degree and the known root at one account for
+all roots. Evaluate $v_i$ as a product, use \eqref{cauchy} and perform
+unpivoted elimination, testing each pivot.
+\item Put $G=NN\tr$. The last row and column vanish.
+On the leading block check $(-1)^{i+j}G_{ij}>0$.
+For the entrywise absolute value $J_0$ of this block and a proposed
+positive column $w$, enclose all $(J_0 w)_i/w_i$ in one interval.
+It contains $r^2$ by the extremal row sum bounds after diagonal
+similarity. For example the lower estimate follows by iterating
+$J_0 w\ge a w$ and using symmetry to bound powers by $\rho(J_0)^k$.
+Check the entire interval lies in $(0,1)$.
+\item Use this enclosure in $K$. A floating eigendecomposition of
+the midpoint proposes the columns $\sqrt{0.85}\,d^{-3/4}u$ for $Z$
+from all but the lowest eigenpair $(d,u)$. Use the resulting binary
+entries as fixed data and form $R_0=ZZ\tr K$. Both exact matrices
+in \eqref{tests} are symmetric. For each matrix $Q$, propose a real
+matrix $J_1$ by a floating inverse Cholesky factor, and verify
+strict row diagonal dominance with positive diagonal of
+$J_1 Q J_1\tr$ by ball arithmetic. This implies positive definiteness
+by the quadratic form estimate $2|xy|\le x^2+y^2$. It also proves
+$J_1$ nonsingular, hence $Q\succ0$.
+\end{enumerate}
+All sign and dominance checks succeeded. No proposal is accepted on
+the basis of a floating-point tolerance. Here $Y=KZZ\tr K\succeq0$,
+so Proposition~\ref{gram} applies.
+\end{proof}
+
+This independently covers all of \cite{old,hold} at the level of
+stage counts, using a different certificate. The remaining admissible
+counts are $q\ge161$ other than $192,224,256$. Any counterexample
+must also lie strictly between the cutoffs in Proposition~\ref{bounds}.
+
+\section{Numerical investigation and verification boundary}
+\begin{table}[t]
+\caption{Floating exploration. The final two columns are the old lower
+cutoff and the product version evaluated with Frobenius norms. Peak
+values are local optimization results.}\label{exper}
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$q$& $r$ & $\mu$ & $\rho(T)/r$ & $1/(q\norm B)$ & product cutoff\\
+\midrule
+8&.62051&19.52&.59750&.12791&.43296\\
+32&.80344&53.61&.79389&.03250&.55016\\
+65&.86014&99.83&.85788&.01608&.58772\\
+128&.89922&184.76&.90083&.00820&.61228\\
+256&.92808&352.50&.93135&.00411&.62914\\
+512&.94878&681.02&.95236&.00206&.64027\\
+\bottomrule
+\end{tabular}
+\end{table}
+We sampled 57 points in $\log\mu$ on $[-8,2\log q+4]$ and used
+bounded scalar minimization of the negative ratio in the neighborhoods
+of sampled interior maxima. The floating search evaluates $v_i$ up to
+a common factor as $P_{q-1}(2c_i-1)$, using
+$(1+x)(P_q'-P_{q-1}')=q(P_q+P_{q-1})$ from the Legendre recurrence.
+An independent implementation isolated roots of the integer polynomial
+$J$, formed the Butcher matrix by integrating monomials, and used
+Crout recurrences and 160-bit approximate eigensolutions. This check
+included every $q$ from 65 to 79 and $q=128$ at the proposed shifts.
+Selected values appear in Table~\ref{exper}. No violation was observed.
+The ratios appear to increase toward one. Neither this trend nor global
+optimality of the reported shifts has been proved.
+
+\subsection*{What Lean checks}
+The library \code{IE27} proves the coupled derivative identities from
+the shifted Legendre recurrence. Given ordered positive nodes via a
+complete factorization of the Legendre difference, the nonfinal
+nodes below one, the entries in \eqref{cauchy} on nonfinal rows and
+the triangular elimination equations, it verifies the mixed
+interpolation sign theorem and row sums.
+It proves \eqref{drift} and the abstract correlation estimate with
+explicit balance, monotonicity and weight hypotheses. It verifies both
+cutoffs for the normalized eigenvector equations, the Gram certificate
+and the resulting non-strict spectral bound in the complex Euclidean
+operator norm. It also proves a version of the coefficient test for
+an arbitrary finite list $v$ of complex numbers using
+\[
+ \prod_{i,j}\big((h+b^2-\Re(v_i\overline{v_j}))^2+
+                              (\Im(v_i\overline{v_j}))^2\big).
+\]
+The diagonal pair detects a strict violation. This larger polynomial
+avoids the need for conjugate closure. The smaller symmetric product
+and its degree bound are proved here on paper.
+
+Node existence, the integral collocation derivation of the scaled
+array, pivot and spatial arguments, analytic bulk estimates, and
+application of the transport inequality to Theorem~\ref{main} are
+conventional mathematics. The finite proof uses an external arithmetic
+library. These steps have not been checked in Lean. In particular,
+no assertion about an arbitrary-stage disk is imported into Lean.
+
+\subsection*{Reproducibility and disclosure}
+Use \code{lake build IE27} and \code{lake env lean Audit.lean}
+after building the workspace. The project README records the pinned
+toolchain, replay commands, interval checker, search, logs and source
+audit. The work is a research draft without
+external peer review. The literature search through 18 December 2026
+was bounded. Priority for the new arguments is not claimed beyond
+the comparison with the cited work.
+
+\section{Conclusions and remaining gap}
+The sign theorem gives a mechanism for slow decay of powers in the
+original coordinates. It also explains why long geometric sums of
+separately estimated norms can be expensive. The actual products
+behave quite differently in our computations. For example at $q=256$
+the estimates for the small-shift endpoint are approximately $0.03144$
+using $\eta$, $0.68462$ retaining $B$ in the operator norms, and
+$1.67495$ after the real-part refinement. The corresponding
+large-shift sufficient threshold $2\alpha(L)$ is approximately
+$10128.31$, well above the sampled peak near $352.50$. These are
+floating diagnostics from \code{code/windows.py}. The interval method
+covers that peak and all other shifts at this stage.
+
+An all-stage result must control intermediate shifts in the remaining
+dimensions. The weights in \eqref{balance} alone do not give the
+required Euclidean estimate for the shifted operator. An analytic
+construction satisfying \eqref{tests} would suffice. Alternatively,
+one could prove the coefficient signs in Theorem~\ref{obs} directly.
+The latter approach also allows equality cases where strict Gram
+certificates would be impossible.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. No
+independent human peer review is claimed. The accompanying research
+log describes the searches and their limitations.
+
+\begin{thebibliography}{9}
+\bibitem{adn}
+O. Axelsson, I. Dravins and M. Neytcheva,
+\emph{Stage-parallel preconditioners for implicit Runge--Kutta methods of
+arbitrarily high order, linear problems}, Numer. Linear Algebra Appl.
+\textbf{31} (2024), e2532. \href{https://doi.org/10.1002/nla.2532}{doi:10.1002/nla.2532}.
+\bibitem{dsn}
+I. Dravins, S. Serra-Capizzano and M. Neytcheva,
+\emph{Fine spectral analysis of preconditioned matrices and matrix-sequences
+arising from stage-parallel implicit Runge--Kutta methods of arbitrarily high
+order}, \href{https://arxiv.org/abs/2302.04657}{arXiv:2302.04657}.
+\bibitem{out}
+M. Outrata, \emph{On the recent advances of spectral analysis for systems
+arising from fully-implicit RK methods},
+\href{https://arxiv.org/abs/2510.21241}{arXiv:2510.21241}.
+\bibitem{catalogue}
+OpenProblemsInNLA, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-27/README.md}{IE-27, Spectral disk for a Radau stage preconditioner}, status dated 13 September 2026.
+\bibitem{old}
+S. Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ie-extensions-2026-09-13/submitted/IE-27_research_update/prior_results/report.pdf}{IE-27, retained certificate report}, September 2026.
+\bibitem{hold}
+S. Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ie-extensions-2026-09-13/manuscripts/IE-27/report.pdf}{IE-27, Continued analysis and verified extensions}, 12 September 2026.
+\bibitem{review}
+OpenProblemsInNLA, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ie-extensions-2026-09-13/verification/review-ie27.md}{Independent review of the IE-27 research update}, informal automated review, 13 September 2026.
+\bibitem{arb}
+F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius
+interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\end{thebibliography}
+\end{document}

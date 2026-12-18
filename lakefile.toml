@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27"]
 
 [[require]]
 name = "TauCeti"
@@ -18,3 +18,7 @@ srcDir = "spectral-minimax/lean"
 [[lean_lib]]
 name = "TR03"
 srcDir = "spectral-minimax/lean"
+
+[[lean_lib]]
+name = "IE27"
+srcDir = "radau-disk/lean"

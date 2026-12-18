@@ -1,0 +1,11 @@
+Matched search.csv
+Matched precision.txt
+Matched structure.csv
+Matched windows.csv
+Matched exact.txt
+Matched interval.txt
+Matched witnesses.txt
+Matched axioms.txt
+Output written on build/radau.pdf (9 pages, 409887 bytes).
+Output written on build/radau.pdf (9 pages, 409987 bytes).
+Checked the compiled manuscript.

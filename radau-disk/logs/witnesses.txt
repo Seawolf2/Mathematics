@@ -1,0 +1,6 @@
+certificates/q003.npy [0.40983063451267 +/- 6.69e-16] PASS
+certificates/q065.npy [0.86013805109723 +/- 2.56e-15] PASS
+certificates/q079.npy [0.87269828949150 +/- 5.48e-16] PASS
+certificates/q128.npy [0.89921592412233 +/- 2.02e-15] PASS
+certificates/q160.npy [0.90956748808970 +/- 3.55e-16] PASS
+certificates/q256.npy [0.92807659759254 +/- 4.92e-15] PASS

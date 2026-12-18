@@ -1,0 +1,23 @@
+✔ [6435/6453] Built IE27.Transport (3.1s)
+✔ [6437/6453] Built IE27.Obstruction (4.2s)
+✔ [6439/6453] Built IE27.Windows (3.3s)
+✔ [6441/6453] Built IE27.Certificate (3.1s)
+✔ [6443/6453] Built IE27.Rows (3.5s)
+✔ [6445/6453] Built IE27.Elimination (784ms)
+✔ [6447/6453] Built IE27.Radau (705ms)
+✔ [6449/6453] Built IE27.Legendre (868ms)
+ℹ [6451/6453] Built IE27 (631ms)
+info: radau-disk/lean/IE27.lean:7:0: 'IE27.rowSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:8:0: 'IE27.stochasticRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:9:0: 'IE27.normRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:10:0: 'IE27.rootCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:11:0: 'IE27.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:12:0: 'IE27.powerCorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:13:0: 'IE27.smallWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:14:0: 'IE27.largeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:15:0: 'IE27.spectralRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:16:0: 'IE27.diskPoly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:17:0: 'IE27.radauRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:18:0: 'IE27.legendreEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:19:0: 'IE27.legendreRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6453 jobs).
