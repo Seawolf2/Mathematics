@@ -1,0 +1,402 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs,mathtools,xcolor}
+\usepackage[letterpaper,margin=1.12in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{19,67,95}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Positive semidefinite rank near the symmetric dimension bound},pdfauthor={AI-assisted research draft}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\psd}{rank_{psd}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bI}{\one_I}
+\newcommand{\slc}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ps}{\succeq 0}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\GH}{https://github.com/ajt60gaibb/OpenProblemsInNLA}
+\title[PSD rank near the dimension bound]{Positive semidefinite rank near the symmetric dimension bound for subset-intersection matrices}
+\date{18 December 2026}
+\subjclass[2020]{15A23, 15B48, 90C22}
+\keywords{Positive semidefinite rank, hypersimplex, matrix factorization, local linear dependence, Lean}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The order-nine subset-intersection matrix has real positive semidefinite rank at least five and at most six. We give a Lean~4 proof of both inequalities. Our lower bound exploits an identity between complementary sums of factors. A linear map on the balanced Boolean slice that is pointwise proportional to a sufficiently large second map has a single proportionality constant. This allows one to replace a varying sum by a fixed positive semidefinite matrix, forcing an impossible family of projections. We also exclude three ordered span pairs at each of orders seven and eight and bound the number of rank-one factors as a function of the span dimension. For $T_r=r(r+1)/2$ we prove that size $r$ is impossible at order $T_r-1$ for all $r\ge4$. A higher-degree argument excludes a growing interval of orders below $T_r$. These results leave the exact ranks from order seven onwards undetermined.
+\end{abstract}
+\maketitle
+
+\section{The problem and results}
+Let $k=\lfloor n/2\rfloor$, let $\slc_{n,j}=\binom{[n]}j$, and put
+\[
+ M^{(n)}_{I,J}=|I\cap J|,\qquad
+ I\in\slc_{n,k},\quad J\in\slc_{n,n-k}.
+\]
+We write $\rho(n)=\psd M^{(n)}$ for the least positive $r$ for which
+$M^{(n)}_{I,J}=\tr(A_I B_J)$ with $A_I,B_J$ real symmetric positive semidefinite matrices of order $r$. Denote the dimensions of the two linear spans in $\Sym^r$ by $(a,b)$, in that order. The factor ranks can vary freely.
+
+Fawzi, Gouveia, Parrilo, Robinson and Thomas~\cite[Problems 9.1--9.2]{fgprt} posed the problem in connection with tangent slacks of inscribed polytopes. Their bounds are $\min\{r:T_r\ge n\}$ and $2\lceil\sqrt n\rceil$. Here $T_r=\dim\Sym^r=r(r+1)/2$. Vandaele, Glineur and Gillis~\cite[Section 4.2]{vgg} used sizes $4,6,6$ for orders $5,6,7$ in numerical tests of alternating methods. The catalog entry PF-01~\cite{catalog} records two subsequent partial results. Colbrook~\cite{colbrook} proved $\rho(5)=\rho(6)=4$ by a determinant obstruction at five and graph factors, obtaining the upper bound $\lceil 2\sqrt{2\lfloor(n-1)/2\rfloor}\rceil$. Holden~\cite{holden} bounded the number of rank-one factors and studied projections, covering constraints and the first derivatives of a quartic determinant. His accompanying earlier archive~\cite{prior} describes the bound $\lceil2\sqrt{n-2}\rceil$ and the exclusion of size $r$ at $T_r$. The catalog review expressly left this earlier manuscript outside its scope. We give proofs here of the upper construction and of the lower bounds we use for $n\ge7$.
+
+\begin{theorem}\label{main}
+The following statements concern unrestricted real PSD rank.
+\begin{enumerate}
+\item $5\le \rho(9)\le6$ and $\rho(n)\ge5$ for $n\ge9$.
+\item $4\le \rho(7)\le \rho(8)\le5$. If a size-four factorization exists, its span pair must lie in the indicated list.
+\[
+\begin{array}{cl}
+\toprule
+ n&\text{remaining ordered pairs}\\
+\midrule
+7 &(7,9),(9,7),(7,10),(10,7),(8,8),(8,9),(9,8)\\
+8 &(8,10),(10,8),(9,9)\\
+\bottomrule
+\end{array}
+\]
+\item For every $r\ge4$, $\rho(T_r-1)\ge r+1$.
+More generally, for integers $D\ge2$ and
+$r\ge\lfloor 9D^2/4\rfloor+4D+6$, we have
+\[
+ \rho(T_r-D)\ge r+1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+Thus the elementary condition $T_r\ge n$ improves to $T_r\ge n+2$ for feasible sizes $r\ge4$ and $n\ge5$. For large $r$ the third assertion rules out a further interval of length of order $\sqrt r$ near $T_r$. It does not improve the asymptotic lower coefficient $\sqrt 2$ in front of $\sqrt n$. Lean verifies parts (1) and (2) except the list at seven. Section~\ref{sec:verification} specifies the boundary of formal verification. The statements in part (3) and the rank-one counts of Proposition~\ref{pure} have conventional proofs.
+
+\section{Trace pairings and balanced restrictions}\label{sec:reduction}
+For a fixed cardinality $j$ let $E_j$ have rows $\one_I^\top$ for $I\in\slc_{n,j}$. When $0<j<n$, exchanging $i$ for $h$ shows that the row span contains every $e_i-e_h$. A row has nonzero sum, so the span is $\R^n$. It follows from $M=E_k E_{n-k}^\top$ that $\rk M=n$. Diagonal matrices of the incidence vectors give a feasible size $n$. Complementing the columns gives the symmetric matrix
+\begin{equation}\label{distance}
+ M_{I,[n]\setminus K}=k-|I\cap K|=\tfrac12\|\bI-\one_K\|^2 .
+\end{equation}
+In particular these are Johnson distances. The centered vectors form an orbit in $\one^\perp$ under permutations, and the distance matrix acts only on the constant and standard incidence components. We impose no group action on the factors.
+
+For $A,B\ps$, $\tr(AB)=\|A^{1/2}B^{1/2}\|_F^2$, so zero trace forces $AB=0$ and orthogonal images. The sum of the two ranks is then at most $r$. The changes $A\mapsto SAS^\top$, $B\mapsto S^{-\top}BS^{-1}$ preserve positivity and trace products for invertible $S$. Restricting rows and columns preserves any feasible size. To embed order $n$ in order $n+1$, adjoin $n+1$ on the side whose set size grows and leave the other side unchanged. Hence $\rho(n)\le \rho(n+1)$.
+
+\begin{lemma}\label{reduction}
+Write $\A=\spn\{A_I\}$ and $\B=\spn\{B_J\}$. Then
+\[
+ a,b\ge n,\qquad a+b\le T_r+n .
+\]
+There exist linear maps $X,Y:\R^n\to\Sym^r$ such that
+\begin{equation}\label{extra}
+ A_I=X(\bI)+P_I,\qquad B_J=Y(\one_J)+Q_J ,
+\end{equation}
+where $P_I\in K=\A\cap\B^\perp$, $Q_J\in L=\B\cap\A^\perp$ for the trace inner product. Here $\dim K=a-n$, $\dim L=b-n$, the images of $X,Y$ lie in the respective spans, and $\tr(X(u)Y(v))=u^\top v$.
+\end{lemma}
+\begin{proof}
+The evaluation map $A\mapsto (\tr(AB_J))_J$ on $\A$ has image $\im E_{n-k}$ and kernel $K$. This gives the first dimension formula. Also $\dim K+b\le T_r$, giving the inequality. Use a linear section of the evaluation map on its image and compose with $E_{n-k}$ to get $X$. Apply the same argument on the other side. Bilinearity and spanning by incidence vectors prove the last identity.
+\end{proof}
+
+Put $m=2\lfloor n/2\rfloor$. For $n$ odd delete one ground element, using rows avoiding it and columns containing it. The original column vector on this restriction is obtained by appending $\sum x_i/(m/2)$ to the shortened one, a linear operation. Thus the two restricted spans have dimensions at most $m+a-n$ and $m+b-n$. For even $n$ take the whole matrix. On a balanced ground set of size $m$ we use the \emph{original intersection indexing} on both sides. Write $I'$ for the complement of $I$ there. Define
+\[
+ S_I=A_I+A_{I'},\qquad H_I=B_I+B_{I'} .
+\]
+Since $A_I B_{I'}=A_{I'} B_I=0$, we have the matrix identity
+\begin{equation}\label{pair}
+                    A_I H_I=S_I B_I .
+\end{equation}
+This identity, including all off-diagonal entries, is central to the proof.
+
+\section{A single extra direction}\label{sec:single}
+Set $U=\one^\perp\subset\R^m$, $x_I=\bI-\one/2$. We first isolate the linear fact behind the reduction.
+
+\begin{lemma}[Parallel evaluations]\label{parallel}
+Let $m\ge6$ be even. Let $F,L_0:U\to E$ be real linear maps into a finite-dimensional vector space. Assume
+$F(x_I)\in\R L_0(x_I)$ on the balanced slice and $\rk L_0\ge3$. Then $F=c L_0$ for one scalar $c$.
+\end{lemma}
+\begin{proof}
+Fix $p=e_i-e_j$. Suppose $F(p)\notin\R L_0(p)$. For a point $x$ with $x_i=-1/2$, $x_j=1/2$, the point $x+p$ is also on the slice. Subtracting the two proportionality equations gives
+\[
+ F(p)=c_{x+p} L_0(p)+(c_{x+p}-c_x)L_0(x).
+\]
+The second coefficient is nonzero. Hence $L_0(x),F(x)$ lie in $W=\spn\{L_0(p),F(p)\}$. The opposite-sign points span the hyperplane $U_- =\{x\in U:x_i+x_j=0\}$, by taking differences on the remaining coordinates and including $p$. Thus $L_0(U_-),F(U_-)\subset W$. This already contradicts rank at least four, which is the version used by Lean.
+
+At rank three, $W$ must have dimension two. Modulo $W$, both maps factor through $x_i+x_j$, and $L_0$ induces a nonzero map. On the equal-sign points the proportionality constant is therefore unique and the same, say $c$. Those points span $U_+=\{x\in U:x_i=x_j\}$ by exchanges on the remaining coordinates and any one equal-sign point. Consequently $F-cL_0$ vanishes on $U_+$. At opposite-sign points its values are nonzero multiples of $F(p)-cL_0(p)$, since $p\notin U_+$. Hence both maps take all opposite-sign points into this one line, contradicting $\dim W=2$.
+
+We have $F(p)\in\R L_0(p)$ for all differences, including those with zero image. Choose a basis of differences $p_i=e_i-e_m$. For independent $L_0(p_i),L_0(p_j)$, apply the conclusion to $p_i-p_j$ to see that the two scalars agree. Two proportional nonzero images can be compared with a third independent image. The basis gives the result.
+\end{proof}
+
+\begin{proposition}\label{fixed}
+Suppose on a balanced slice that $A_I=X(\bI)$ and
+$B_I=Y(\bI)+t_I V$, where $\tr(A_I V)=0$ for all $I$. Assume $S=X(\one)$ is positive definite and $m>T_{r-1}$. If $V\ne0$, suppose also that the map
+\[
+ U\longrightarrow \Mat_r(\R)/\R V,\qquad x\longmapsto [S^{-1} X(x)V]
+\]
+has rank at least three. After normalizing $S$ to $I_r$, all $A_I$ are projections.
+\end{proposition}
+\begin{proof}
+Normalize by the congruence with $S^{-1/2}$, changing $V$ by the opposite congruence. The quotient rank is unchanged, since $S^{-1}X(x)V$ transforms to $S^{1/2}(S^{-1}X(x)V)S^{1/2}$. Reuse the letters for normalized matrices. Now $H_I=H_0+w_I V$ with $H_0=Y(\one)$, $w_I=t_I+t_{I'}$. By~\eqref{pair},
+\[
+ [Y(\bI)-X(\bI)H_0]=w_I[X(\bI)V]\quad\text{modulo }\R V .
+\]
+Both linear maps vanish on $\one$ in the quotient. If $V\ne0$, Lemma~\ref{parallel} gives a common multiplier $c$. It equals $w_I$ at any point with nonzero right-hand direction, which exists by spanning. Thus $H=H_0+cV\ps$ is an actual complementary sum. If $V=0$, take $H=H_0$. In either case
+\[
+                       B_I-A_I H\in\R V\quad\text{for all }I .
+\]
+Since $A_IH$ is symmetric, $A_I$ commutes with $H$ and $C_I=A_IH\ps$. Replacing $B_I$ by $C_I$ preserves the trace equations. In this replacement $C_I+C_{I'}=H$. A singular $H$ would confine all $C_I$ to a common proper support of symmetric dimension at most $T_{r-1}<m$, impossible. Therefore $A_{I'} A_I H=0$ gives $(I_r-A_I)A_I=0$.
+\end{proof}
+
+\begin{remark}\label{ranktest}
+When $m>T_{r-1}$, the matrix $S$ in Proposition~\ref{fixed} is automatically positive definite by the same support argument. A nonzero $V$ is indefinite since $\tr(S V)=0$. Thus the kernel of $Z\mapsto ZV$ on symmetric matrices has dimension at most $T_{r-2}$, being supported on $\ker V$. The map in the proposition has rank at least $m-T_{r-2}-1$. Indeed $X$ is injective, the quotient loses at most one dimension, and the all-ones direction maps to zero in the quotient.
+\end{remark}
+
+\section{Projection obstructions and small orders}
+\begin{lemma}\label{anti}
+Suppose a balanced factorization has $A_I=X(\bI)$ projection-valued. If $m\ge 6$ and $r\ge3$, then
+\begin{equation}\label{ac}
+ m-3\le\max\{T_{r-2}+1,\lfloor r^2/4\rfloor\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $P=X(e_1-e_2)$. For $a,b\notin\{1,2\}$ and $Q=X(e_a-e_b)$,
+\[
+                         PQ+QP=0 .
+\]
+For distinct $a,b$, choose a subset containing $2,b$ and avoiding $1,a$. The four possible exchanges give $Z,Z+P,Z+Q,Z+P+Q$. Take the mixed difference of $Z^2-Z=0$. Also $P$ is indefinite, since its trace against a column is the difference of the two corresponding bits and can have either sign. As $X$ is injective, the $Q$ span a space of dimension $m-3$.
+
+In an eigenbasis of $P$ the only allowed entries of $Q$ join eigenvalues adding to zero. With $z$ zero eigenvalues and $p,q$ positive and negative eigenvalues, at most $T_z+pq$ independent symmetric entries remain. Here $p,q\ge1$ and $0\le z\le r-2$. The convex function $T_z+(r-z)^2/4$ attains its maximum at an endpoint. Taking integer parts proves~\eqref{ac}.
+\end{proof}
+
+\begin{proof}[Proof at orders eight, nine and $T_r-1$]
+At eight, suppose $r=4$, $a=8$, $b\le9$. Lemma~\ref{reduction} gives exactly the form in Proposition~\ref{fixed}. The rank test gives $8-3-1=4$, so the factors are projections after congruence. But~\eqref{ac} gives $5\le4$. The same argument with sides reversed and $a+b\le18$ gives the stated list at eight. At nine the bound $a+b\le19$ forces one span of dimension nine. Restricting to eight gives precisely the excluded situation, up to transposition. Thus $\rho(9)\ge5$, since smaller sizes could be padded with zeros.
+
+More generally take $n=T_r-1$, $r\ge4$, and suppose size $r$ is feasible. After restriction $m\ge T_r-2>T_{r-1}$, and the two span dimensions are $m$ and at most $m+1$ in some order. The rank test gives at least $2r-4\ge4$. The projections forced by Proposition~\ref{fixed} violate~\eqref{ac}, as
+$T_r-5>\max\{T_{r-2}+1,\lfloor r^2/4\rfloor\}$ for $r\ge4$. Monotonicity proves the lower bounds at larger orders.
+\end{proof}
+
+At seven the six-coordinate restriction requires more care. We record the special projection bound from Holden~\cite[Section 6]{holden}, including its proof to make the dependence explicit.
+
+\begin{lemma}[Holden, special case]\label{six}
+If $V_1,\ldots,V_6\in\Sym^4$ have all triple sums projections, they span at most five dimensions.
+\end{lemma}
+\begin{proof}
+For $Z=\sum x_iV_i$, the homogeneous quadratic $Z^2-(\sum x_i)Z/3$ vanishes at all triple vectors. In such a quadratic with square coefficients $d_i$ and cross coefficients $b_{ij}$, one has $b_{ij}=-(d_i+d_j)/2$. Indeed, subtract the quadratic defined by this formula with the same square coefficients. The remaining edge weights sum to zero on each triangle. Comparing triangles with two common vertices shows that for fixed $i,j$ the four differences $b_{iu}-b_{ju}$ of the remaining weights sum to zero in every pair. They vanish, so all weights are equal and hence zero. Consequently
+\[
+ 2(V_iV_j+V_jV_i)+V_i^2+V_j^2-V_i-V_j=0\quad(i\ne j).
+\]
+Commuting this identity with $V_i$ and $V_j$ yields
+$[V_i^2,V_j]=[V_i,V_j^2]=[V_i,V_j]/3$. Thus $V_i^2-V_i/3$ commute with all generators and with one another. On each simultaneous eigenspace, the shifted generators $W_i=V_i-I/6$ have scalar squares and scalar anticommutators, and so does their span $\mathcal W$.
+
+On a block of dimension $d$, an orthonormal basis for $\mathcal W$ under $\tr(UV)/d$ consists of pairwise anticommuting involutions. With at least two, each interchanges the two eigenspaces of another, so the dimension is even and every generator is traceless. In dimension two this gives at most two generators. In dimension four put the first two in the forms $\operatorname{diag}(I_2,-I_2)$ and $\left(\begin{smallmatrix}0&I_2\\ I_2&0\end{smallmatrix}\right)$ by choosing a basis on the positive eigenspace of the first and transporting it by the second. The simultaneous symmetric anticommutant has off-diagonal blocks $J,J^\top$ with $J^\top=-J$, hence dimension one. This gives at most three generators. Blocks with at most one generator can be diagonalized. A four-dimensional block therefore contributes at most four dimensions including the scalar part. Two noncommuting two-dimensional blocks share the same scalar shift, giving at most $1+2+2=5$. One such block and two scalar coordinates give at most $3+2=5$. The diagonal case gives at most four.
+\end{proof}
+
+\begin{proof}[Proof of the seven-coordinate exclusions]
+Assume $a=7$, $b\le8$, $r=4$. Write $A_I=X(\bI)$ and $B_J=Y(\one_J)+t_J V$ as in Lemma~\ref{reduction}, with $V=0$ if $b=7$. The total row sum is positive definite since $7>T_3$. Thus any nonzero $V$ is indefinite. The kernel of $u\mapsto X(u)V$ on $\R^7$ then has dimension at most three. If its dimension is three, choose a coordinate on which this kernel is nonzero and delete that coordinate. Otherwise delete any coordinate. The resulting map on the six remaining coordinates has kernel of dimension at most two. When $V=0$ any deletion suffices.
+
+On the balanced restriction, $S=A_I+A_{I'}$ is positive definite. Indeed, if it were singular, all restricted rows would have common support of dimension at most three. Compressing both sides to this support preserves the pairing. Rank six forces support dimension three and both compressed spans of dimension six. In this size-three factorization both families are linear in the incidence vectors. Proposition~\ref{fixed} with $V=0$ applies since $6>T_2$, and~\eqref{ac} would give $3\le2$.
+
+For the original size-four restriction the quotient map in Proposition~\ref{fixed}, when needed, has rank at least $6-2-1=3$. Left multiplication by $S^{-1}$ is invertible, and the all-ones direction disappears in the quotient. We obtain six independent coefficients with all triple sums projections, contradicting Lemma~\ref{six}. Transpose for the reverse orientation. Since $a,b\ge7$ and $a+b\le17$, the remaining pairs are exactly those listed as candidates. The lower bound four also follows from ordinary rank.
+\end{proof}
+
+\subsection{How many factors can be rank one?}
+The following refinement uses span information even when neither side is affine. It strengthens the binary-pattern approach of~\cite{holden} for the smaller spans.
+
+\begin{proposition}\label{pure}
+At order seven or eight in a size-four factorization, a side of span dimension $a$ contains at most the following number of rank-one factors, also bounded of course by the side's cardinality.
+\[
+\begin{array}{c|rrrr}
+ a&7&8&9&10\\ \hline
+ \text{rank-one count at most}&17&20&32&64
+\end{array}
+\]
+At seven, an entirely rank-one side would therefore require the opposite side to be affine. At eight, a span pair $(9,9)$ requires at least 38 factors of rank at least two on each side.
+\end{proposition}
+\begin{proof}
+By the evaluation map in Lemma~\ref{reduction}, a linear map on the given factor span recovers its incidence vectors. Extend it linearly to $\Sym^4$ and apply its coordinates to $uu^\top$ to obtain quadrics $q_j(u)$. Let $p$ be their sum divided by the common subset size. For rank-one factors $uu^\top$ we have $p(u)=1$, and the $q_j(u)/p(u)$ are distinct binary patterns as the subset varies. In addition, the $10-a$ independent linear equations defining the factor span give $10-a$ independent homogeneous quadrics vanishing at these points. Work over the complex numbers for the counting argument.
+
+On an irreducible projective variety of dimension $d$ and degree $e$, at most $e4^d$ binary patterns occur on the chart $p\ne0$. Indeed if at most one occurs the claim holds. Otherwise choose a coordinate distinguishing two patterns. Neither $q_j$ nor $q_j-p$ vanishes identically on this variety. The two quadric sections cover all the points under consideration, and each has components of dimension $d-1$ and total degree at most $2e$ by the projective hypersurface intersection theorem~\cite[Chapter I, Theorem 7.7]{hartshorne}, applied to irreducible factors if needed. Induct on $d$, summing the bounds over components. This argument counts outputs even when a fiber has positive dimension.
+
+The same argument on the whole $\mathbb P^{r-1}$ gives $4^{r-1}$ in arbitrary size. In size four the whole $\mathbb P^3$ gives 64 and one nonzero quadric gives $2\cdot4^2=32$. If two independent defining quadrics are coprime, their common zero set is a union of curves of total degree at most four, giving 16. Otherwise they share a linear form and their common zero set is a plane together with a line, giving $16+4=20$. For three independent quadrics, either their span contains a coprime pair or they all share a linear factor. To see this, fix one nonzero member and take the union of the subspaces of multiples of each of its irreducible factors. If there is no coprime pair these subspaces cover the span, so one contains it since the field is infinite. The common factor must be linear. The remaining three linear forms are independent, giving at most a plane and a point, or $16+1=17$ patterns. Finally, the span inequality implies that at seven a span-ten side forces the opposite span to be seven.
+\end{proof}
+
+\section{Several extra directions}\label{sec:many}
+We next prove the growing exclusion interval in Theorem~\ref{main}. The argument has two parts. The first shows that enough of a balanced slice survives a linear independence test to determine quadratic functions. The second uses the matrix identity~\eqref{pair} to make the two complementary sums constant on precisely that part of the slice.
+
+\subsection{A linear independence test on the slice}
+Work in $U=\one^\perp\subset\R^m$ and put $\Omega=\{x_I:|I|=m/2\}$. Let $L_1,\ldots,L_s:U\to E$ be linear maps, $s\ge1$. Call a point $x$ regular if $L_1x,\ldots,L_sx$ are linearly independent.
+\begin{lemma}\label{pencil}
+Suppose $m$ is even, $m\ge2s+4$, and every nontrivial linear combination of the $L_i$ has rank at least
+\[
+                         R_s=2s^2+2s+3.
+\]
+Then the following hold.
+\begin{enumerate}
+\item If a linear map $F:U\to E$ satisfies $F(x)\in\spn\{L_i x\}$ on $\Omega$, then $F=\sum_i c_i L_i$ with constant coefficients.
+\item Every scalar polynomial of degree at most two vanishing at all regular points of $\Omega$ vanishes throughout $\Omega$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use the elementary local linear dependence bound, cf.~\cite{ms}. If every nontrivial combination of $s$ maps has rank at least $s$, some evaluation is independent. Otherwise choose a point $u$ of maximal evaluation rank $h<s$. Change basis in the list of maps to make the first $h$ evaluations independent there and the last one zero. In the wedge of these $h+1$ evaluations at $u+t v$, the linear coefficient in $t$ vanishes. This places the entire image of the last map in the fixed $h$-space, a contradiction.
+
+The same argument applies after forbidding $b$ coordinate positions in $U$ and taking a quotient by a $c$-dimensional space in $E$, provided $R_s-b-c\ge s$. Indeed these operations lower rank by at most $b+c$. We may choose the new point supported on at most $s+1$ available coordinates. In a basis of differences to one available anchor, a nonzero $s$-rowed minor is a polynomial of degree $s$. Keep the variables of a nonzero monomial and set the others to zero. Over $\R$ the resulting polynomial has a nonzero value.
+
+For clarity, if a polynomial of degree at most $h\le m/2$ vanishes on $\Omega$, its leading degree-$h$ mixed coefficient in any $h$ zero-sum directions with pairwise disjoint supports vanishes. First take disjoint differences $e_i-e_j$. Start on the slice with each $j$ selected and $i$ unselected, then take the alternating sum at the $2^h$ exchanged vertices. Only the coefficient of $t_1\cdots t_h$ survives in the polynomial along these directions. The coefficient is independent of the starting point and multilinear in the directions. Expand each zero-sum direction in differences within its own support. This works componentwise for vector-valued polynomials as well.
+
+For (1), set $W(x)=L_1x\wedge\cdots\wedge L_sx$. Suppose $F(x)\wedge W(x)$ were a nonzero polynomial. Choose $u$ supported on at most $s+2$ coordinates where it is nonzero, by the monomial argument. We can successively choose $s$ vectors $v_1,\ldots,v_s$ with pairwise disjoint supports also avoiding $u$, each of support at most $s+1$, such that all $L_jv_i$ are independent modulo $\spn\{F(u),L_j u:1\le j\le s\}$. At the last step the forbidden positions number at most $s+2+(s-1)(s+1)$ and the quotient removes at most $s+1+(s-1)s$ dimensions. Their sum is $2s^2+s+2$. The mixed coefficient in directions $u,v_1,\ldots,v_s$ must vanish. Project the exterior product to the quotient by the $L_j u$ alone. Only terms with $F(u)$ survive. These are distinct exterior basis monomials up to signs, one for each permutation assigning the $v_i$ to the $s$ maps. They cannot sum to zero. Thus $F\wedge W$ vanishes identically.
+
+Choose a regular $u$ and subtract a fixed combination of the maps from $F$ to get $G(u)=0$. The coefficient of $t$ in $G(u+t v)\wedge W(u+t v)$ places $G(v)$ in $\spn\{L_i u\}$ for every $v$. There is a nonempty open set of $v$ with the $L_i v$ independent modulo this span, by the local dependence bound and continuity of a nonzero minor. On it $G(v)$ lies in both spans and is zero. Linearity gives $G=0$.
+
+For (2), let $f$ be the polynomial. The product $fW$ vanishes everywhere on $\Omega$. If any second difference of $f$ in two disjoint exchange directions $p,q$ is nonzero, choose $s$ vectors $v_i$ as before, avoiding these four positions and with evaluations independent modulo all $L_jp,L_jq$. The total cost at the last step is at most
+\[
+                 4+(s-1)(s+1)+2s+(s-1)s=2s^2+s+3.
+\]
+Take the mixed coefficient of $fW$ in $p,q,v_1,\ldots,v_s$ in this quotient. The only surviving terms assign $p,q$ to $f$, giving the nonzero second difference times a nonzero exterior sum, again impossible.
+
+Thus each single exchange difference is constant over choices of the remaining $m/2-1$ elements, since such choices are connected by exchanges avoiding the two specified positions. These constants $d_{ij}$ satisfy $d_{ij}+d_{jh}=d_{ih}$ by using a common remainder avoiding three positions. Therefore $d_{ij}=a_i-a_j$ for some $a_i$, and $f$ agrees with an affine polynomial on the slice by connectivity. Replace $f$ by this polynomial. If a first difference in direction $p$ is nonzero, apply the same argument to $fW$ with just $p$ and the $v_i$, projecting away the $L_jp$. The costs only decrease. Finally a nonzero constant is excluded by the mixed coefficient in the $v_i$ alone. This proves (2).
+\end{proof}
+
+\subsection{Rank of the maps arising from complementary sums}
+\begin{lemma}\label{pencilrank}
+For symmetric $P,Q$ of size $r$ with $\tr(PQ)=0$, not both zero, suppose $X,Y:U\to\Sym^r$ are injective. Put $g=T_r-\dim U$. Then the map
+\[
+                    x\longmapsto X(x)Q-PY(x)
+\]
+has rank at least $r-1-g$.
+\end{lemma}
+\begin{proof}
+On its kernel, $Z=X(x)$ satisfies $ZQP=PQZ$ since $P Y(x)P$ is symmetric. If $QP\ne0$, then $QP$ is nonscalar by the trace condition. Choose $v$ for which $v,QPv$ are independent. The map $Z\mapsto ZQPv-PQZv$ on symmetric matrices has rank at least $r-1$. Already on $Zv=0$ its image contains all of $v^\perp$, since a symmetric operator there can send the nonzero projection of $QPv$ to any specified vector. Restriction to $\im X$ costs at most $g$ dimensions.
+
+If $QP=0$, the two images are orthogonal. By transposition and interchange assume $q=\rk Q\ge p=\rk P$, $q\ge1$. On the kernel $Z(\im Q)\subseteq\im P$. This kills the symmetric $q$-block and the rectangular block from $\im Q$ to the common orthogonal complement, imposing $T_q+q(r-p-q)$ independent conditions. Since $T_q\ge 2q-1\ge p+q-1$, this is at least $r-1$. Restrict again to $\im X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part (3) for $D\ge2$]
+Take $n=T_r-D$ and suppose size $r$ works. Restrict to $m=2\lfloor n/2\rfloor$ and reapply Lemma~\ref{reduction} there. Put $s=\dim K+\dim L$. By the restriction argument $s\le D$. We have $m\ge T_r-D-1>T_{r-1}$ and $m\ge2s+4$ under the stated size condition. When $s=0$, Proposition~\ref{fixed} and Lemma~\ref{anti} give the contradiction directly. For $s\ge1$, write
+\[
+ S_I=S_0+P_I^*,\quad H_I=H_0+Q_I^*,\quad
+ S_0=X(\one),\quad H_0=Y(\one),
+\]
+where $P_I^*\in K$ and $Q_I^*\in L$. In the space of all real $r$-square matrices take the quotient by
+\[
+ \mathcal D=K H_0+S_0 L+\spn\{P Q:P\in K,\ Q\in L\}.
+\]
+Its dimension cost is at most $s+\lfloor s^2/4\rfloor$. Brackets denote quotient classes. Expanding~\eqref{pair} gives
+\begin{equation}\label{manyid}
+ [S_0Y(x_I)-X(x_I)H_0]=[X(x_I)Q_I^*-P_I^*Y(x_I)] .
+\end{equation}
+Indeed the terms involving the individual residuals in~\eqref{extra} disappear, and the shift by $\one/2$ makes no change to the classes. Use a basis of $K\oplus L$ for the maps on the right. Each pair satisfies $\tr(PQ)=0$. Lemma~\ref{pencilrank} on $U$ gives the following lower bound for the rank of any nontrivial combination after quotienting:
+\[
+ r-1-(T_r-m+1)-s-\lfloor s^2/4\rfloor
+ \ \ge\ r-3-2D-\lfloor D^2/4\rfloor
+ \ \ge\ 2s^2+2s+3 .
+\]
+By Lemma~\ref{pencil}(1), a constant pair $(P^*,Q^*)$ works in~\eqref{manyid}. At every regular point it must be the actual pair by independence. Thus $S_I,H_I$ are both fixed on the regular set, which is closed under complementation.
+
+The regular incidence vectors span $\R^m$ by Lemma~\ref{pencil}(2) applied to linear forms in $x+\one/2$. Hence the regular principal submatrix has rank $m$. Both fixed sums are positive definite by the common support argument. Normalize the row sum to $I_r$ and denote the opposite sum by $H$. By~\eqref{pair}, $B_I=A_I H$ on the regular set, and $A_I$ is a projection commuting with $H$. Every linear relation among the regular incidence vectors holds among the corresponding $A_I$. Indeed the weighted squared Frobenius norm $\tr(Z^2H)$ of the corresponding linear combination $Z$ equals the squared Euclidean norm of the incidence combination, and $H$ is positive definite. Thus a unique injective linear map $Z:\R^m\to\Sym^r$ interpolates these projections. By Lemma~\ref{pencil}(2), $Z(\bI)^2=Z(\bI)$ everywhere on the slice. Commutation with $H$ and the pairing $\tr(Z(u)Z(v)H)=u^\top v$ extend by linearity and spanning. This gives a projection factorization on the whole slice. But $m-3\ge T_r-D-4$ exceeds both bounds in~\eqref{ac} (use $r\ge4D+6$), a contradiction.
+\end{proof}
+
+\section{Constructive bounds and computation}
+\subsection{Scaled graphs}
+We include Holden's earlier upper construction~\cite{prior} in a form applicable to any finite spherical configuration. For $w_I=\bI-k\one/n$, let $R^2=k-k^2/n$, so that~\eqref{distance} equals $R^2-w_I^\top w_K$. More generally take points of radius $R$ in a Euclidean space of dimension $d+1$. Choose a unit vector $v$ with $t_I=v^\top w_I<R$ for all points. Set $\lambda_I=R-t_I$ and isometrically place the transverse components $w_I-t_I v$ into $a_0\times b_0$ matrices $Y_I$ where $a_0 b_0\ge d$. Define $Z_I=Y_I/\lambda_I$. Then
+\begin{equation}\label{graph}
+ A_I=\lambda_I\binom{Z_I}{I_{b_0}}\binom{Z_I}{I_{b_0}}^{\!\top},
+ \qquad
+ B_{[n]\setminus K}=\frac{\lambda_K}{2}
+ \binom{I_{a_0}}{-Z_K^\top}\binom{I_{a_0}}{-Z_K^\top}^{\!\top}.
+\end{equation}
+The trace product is $\lambda_I\lambda_K\|Z_I-Z_K\|_F^2/2$. Since $\|Y_I\|_F^2=\lambda_I(R+t_I)$, expansion gives $R^2-w_I^\top w_K$. This proves the assertion for any such distance matrix with the columns relabeled accordingly.
+
+For the subset problem use $d=n-2$ and $v=(e_1-e_2)/\sqrt2$. For $0<k<n$, $n\ge3$, we have $R^2\ge(n-1)/n>1/2$. Packing as evenly as possible gives
+\[
+ \rho(n)\le\min_{a_0 b_0\ge n-2}(a_0+b_0)=\lceil2\sqrt{n-2}\rceil ,
+\]
+since the largest product with fixed integer sum $u$ is $\lfloor u^2/4\rfloor$. In particular sizes five and six work at $7,8$ and $9$, respectively. This completes Theorem~\ref{main}. In the scaled graph class the construction is optimal, since a squared-distance matrix in $a_0 b_0$ coordinates has rank at most $a_0 b_0+2$ by expansion, unchanged by positive row and column scaling. There is no reason to assume an arbitrary optimal factorization belongs to this class.
+
+\subsection{Exact certificates}
+The graph files store one integer row $(u,x_2,\ldots,x_{n-1})$ per subset in lexicographic order, where $u=\bI(1)-\bI(2)$ and $x_j=|I\cap [j]|-j\bI(j+1)$. The transverse coordinates in~\eqref{graph} are $x_j/\sqrt{j(j+1)}$ in row-major order with trailing zeros. Indeed the contrast vectors $(\sum_{i\le j}e_i-j e_{j+1})/\sqrt{j(j+1)}$ have unit length and zero sum, and earlier contrasts are orthogonal to the constant initial segment of each later one. The first contrast is $v$. Put $s=\sqrt{2k(n-k)/n}$, so $\lambda=(s-u)/\sqrt2$. With $(v_0,y)$ denoting another certificate row, the verifier checks the two coefficients of the remainder of
+\[
+ \sum_{j=2}^{n-1}\frac{((s-v_0)x_j-(s-u)y_j)^2}{j(j+1)}
+ -2|I\setminus K|(s-u)(s-v_0)
+\]
+modulo $ns^2-2k(n-k)$ after clearing denominators. The positivity tests justify every division. This checks all $22{,}501$ ordered entries for $n=5,\ldots,9$. A separate check enumerates the possible eigenvalue signs in dimension four to confirm the support bounds $6,3,4$ used in the lower bound. Neither computation needs numerical optimization.
+
+\subsection{Compactness and local searches}
+Let $N=\binom nk$. Write the factors as $U_IU_I^\top,V_JV_J^\top$ with $r$ columns in each root. The equations become $\|U_I^\top V_J\|_F^2=M_{I,J}$. For fixed size, the minimal squared error is attained. In fact restrict to the support of the sum of the row factors, compress the column factors there, and use congruence to make that sum the identity there. On unused coordinates add $I/N$ to each row factor and zero to the columns, which also works for empty support. Now $0\preceq A_I\preceq I$ and the trace of each $B_J$ equals the sum of its fitted column. On the sublevel of squared residual at most $\|M\|_F^2$, every such trace is at most $2\sqrt{N}\|M\|_F$ by Cauchy--Schwarz. These closed constraints bound all entries and contain a zero fit. Compactness and continuity give attainment. Thus the order-nine size-four minimum is strictly positive, without a quantitative estimate.
+
+For comparison we ran L-BFGS-B on the unconstrained roots, as in the exploration accompanying~\cite{holden}. With $E$ the fitted matrix minus the target, the row-root derivative of squared error is $4\sum_J E_{IJ}B_J U_I$, and similarly on the other side. The code checks a directional derivative at each start. For each $(n,r)$ it uses three independent seeds at each of two column counts $r$ and $\lceil r/2\rceil$, and a perturbed graph initialization at full width, truncated when necessary. Each run has a limit of 2,500 iterations. The experimental values in Table~\ref{runs} are upper estimates of the normalized minimum. Even the known feasible size-five case at eight illustrates why random starts alone give no reliable decision.
+\clearpage
+\begin{table}[!ht]
+\centering
+\caption{Best normalized loss $\|E\|_F^2/\|M\|_F^2$ among six random starts and among all seven starts. The last column uses the best overall run.}\label{runs}
+\begin{tabular}{ccrrr}
+\toprule
+$n$&$r$&Random&All&$\max |E_{IJ}|$\\
+\midrule
+5&4&$2.70\cdot10^{-10}$&$1.76\cdot10^{-11}$&$2.56\cdot10^{-5}$\\
+6&4&$3.78\cdot10^{-11}$&$2.92\cdot10^{-12}$&$2.81\cdot10^{-5}$\\
+7&4&$6.42\cdot10^{-4}$&$6.42\cdot10^{-4}$&$0.250$\\
+7&5&$3.05\cdot10^{-8}$&$3.78\cdot10^{-12}$&$2.65\cdot10^{-5}$\\
+8&4&$3.88\cdot10^{-3}$&$3.88\cdot10^{-3}$&$0.798$\\
+8&5&$1.24\cdot10^{-4}$&$1.65\cdot10^{-12}$&$3.78\cdot10^{-5}$\\
+9&4&$6.54\cdot10^{-3}$&$6.54\cdot10^{-3}$&$1.035$\\
+9&5&$7.14\cdot10^{-4}$&$7.14\cdot10^{-4}$&$0.330$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal verification and scope}\label{sec:verification}
+The companion library \texttt{PF01} uses Lean 4.37.0-rc1 and the Mathlib revision fixed by the workspace manifest. Its slice type uses finite subsets of \texttt{Fin n}, with cardinality carried by a proof. Real factors have type \texttt{Matrix (Fin r) (Fin r) $\mathbb R$} and satisfy Mathlib's \texttt{PosSemidef}. The minimum is over positive sizes and is defined as zero only for infeasible inputs. A diagonal construction proves feasibility on the whole family.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in \texttt{PF01}&Checked conclusion\\
+\midrule
+\texttt{rank\_problem}, \texttt{monotone\_step}&ordinary rank for $n\ge2$ and adjacent monotonicity\\
+\texttt{Factors.pair\_bound}&span inequality for arbitrary real factors\\
+\texttt{parallel}&centered maps, $m=8$, rank at least four\\
+\texttt{noModel}&exclusion on eight with one extra direction\\
+\texttt{eight\_exclusions}&three remaining span pairs at eight\\
+\texttt{no\_four\_nine}&no real PSD factors of size four at nine\\
+\texttt{upper\_problem}&size at most $a_0+b_0$ if $a_0b_0\ge n-2$, $n\ge3$\\
+\texttt{seven\_eight}, \texttt{interval\_nine}&both numerical intervals in Theorem~\ref{main}\\
+\texttt{lower\_from\_nine}&lower bound five for all $n\ge9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The upper proof uses a pole on the last two coordinates. If $z$ consists of the first $d$ centered coordinates, the transverse vector is represented as
+$z+\beta(\sum z_i)\one$, with $2\beta+d\beta^2=1/2$. This preserves the transverse inner product since the last two coordinates sum to $-\sum z_i$. The proof is uniform in $d$ and does not import the graph data. The lower proof checks the sign counts by kernel computation and derives their application to arbitrary real matrices by the spectral theorem. The build and audit permit only propositional extensionality, classical choice and quotient soundness as axiom dependencies. The files of numerical data, the separate integer verifier, the order-seven span restriction, Proposition~\ref{pure}, the general exclusion intervals, compactness, and the earlier order-five lower bound are outside the Lean proof. No numerical data, review verdict, or result of an external solver is assumed in the formal theorems.
+
+The most immediate questions are whether any of the remaining seven-coordinate span pairs can occur, and whether a size-five factorization exists at nine. The many-direction argument loses dimension both in taking quotients and in finding disjoint supports. It gives no exclusion at seven or eight with two or more free directions. The leading coefficient of $\rho(n)$ remains undetermined.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. No
+independent human peer review is claimed. The accompanying research
+log describes the searches and their limitations.
+
+\begin{thebibliography}{9}
+\bibitem{fgprt} H. Fawzi, J. Gouveia, P. A. Parrilo, R. Z. Robinson and R. R. Thomas,
+\emph{Positive semidefinite rank}, Math. Program. \textbf{153} (2015), 133--177.
+\href{https://arxiv.org/abs/1407.4095}{arXiv:1407.4095}.
+\bibitem{vgg} A. Vandaele, F. Glineur and N. Gillis,
+\emph{Algorithms for positive semidefinite factorization}, Comput. Optim. Appl. \textbf{71} (2018), 193--219.
+\href{https://arxiv.org/abs/1707.07953}{arXiv:1707.07953}.
+\bibitem{catalog} OpenProblemsInNLA,
+\href{\GH/blob/main/nonnegative-and-positive-factorizations/PF-01/README.md}{PF-01, exact positive semidefinite rank of subset-intersection matrices}, entry and review links, consulted December 2026.
+\bibitem{colbrook} M. J. Colbrook,
+\href{\GH/blob/main/references/colbrook-factorization-2026-09-11/manuscripts/PF-01_subset_intersection.tex}{\emph{Positive semidefinite ranks of the five- and six-element subset-intersection matrices}}, repository manuscript, 11 September 2026.
+\bibitem{holden} S. Holden, \href{\GH/blob/main/references/holden-pf01-2026-09-13/paper/pf01_structural_obstructions.tex}{\emph{Structural obstructions for PF-01}}, PF-01 second-round submission, 13 September 2026.
+\bibitem{prior} S. Holden, \href{\GH/tree/main/references/holden-pf01-2026-09-13/submitted/prior}{prior PF-01 research archive}, included with \cite{holden}, manuscript \texttt{pf01\_bounds.tex}, September 2026.
+\bibitem{ms} R. Meshulam and P. \v Semrl, \href{https://msp.org/pjm/2002/203-2/pjm-v203-n2-p10-s.pdf}{\emph{Locally linearly dependent operators}}, Pacific J. Math. \textbf{203} (2002), 441--459.
+\bibitem{hartshorne} R. Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics, vol. 52, Springer, New York, 1977.
+\end{thebibliography}
+\end{document}

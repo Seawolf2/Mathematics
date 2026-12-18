@@ -1,3 +1,4 @@
+import PF01
 import IE27
 import TR03
 import TridiscBohr
@@ -12,7 +13,7 @@ run_cmd do
   let mut modules : Nat := 0
   let mut declarations : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if (`IE27).isPrefixOf mod || (`TridiscBohr).isPrefixOf mod || (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then
+    if (`PF01).isPrefixOf mod || (`IE27).isPrefixOf mod || (`TridiscBohr).isPrefixOf mod || (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then
       modules := modules + 1
       for name in data.constNames do
         declarations := declarations + 1

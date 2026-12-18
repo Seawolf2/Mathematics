@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01"]
 
 [[require]]
 name = "TauCeti"
@@ -22,3 +22,7 @@ srcDir = "spectral-minimax/lean"
 [[lean_lib]]
 name = "IE27"
 srcDir = "radau-disk/lean"
+
+[[lean_lib]]
+name = "PF01"
+srcDir = "subset-intersection/lean"

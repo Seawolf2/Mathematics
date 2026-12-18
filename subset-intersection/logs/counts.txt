@@ -1,0 +1,3 @@
+n=7 rank=21 diagonal=3/5 limits from leverage alone for evaluation dimensions 16,25: [26, 35]
+105 matchings with 7 fixed triples each; at most 7+28/2=21 hyperplane triples
+n=8 rank=28 diagonal=2/5 limits from leverage alone for evaluation dimensions 16,25: [40, 62]

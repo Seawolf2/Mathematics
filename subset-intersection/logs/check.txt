@@ -1,0 +1,615 @@
+ℹ [18309/18399] Replayed Nystrom
+info: spectral-minimax/lean/Nystrom.lean:49:0: Nystrom.exact_result {t : ℝ} (ht : 1 < t) :
+  IsGreatest {v | ∃ K, Nystrom.SPD K ∧ Nystrom.Prescribed t K ∧ v = Nystrom.best K} (Nystrom.sharp t) ∧
+    Nystrom.F t = Nystrom.sharp t ∧
+      (∀ (K : Nystrom.Mat),
+          Nystrom.Prescribed t K → Nystrom.expected K = Nystrom.volume t ∧ Nystrom.best K < Nystrom.expected K) ∧
+        Nystrom.F t / Nystrom.volume t = Nystrom.ratio t ∧ Nystrom.ratio t < 1
+info: spectral-minimax/lean/Nystrom.lean:50:0: 'Nystrom.exact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:51:0: 'Nystrom.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:52:0: 'Nystrom.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:53:0: 'Nystrom.witness_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:54:0: 'Nystrom.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:55:0: 'Nystrom.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:56:0: 'Nystrom.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:57:0: 'Nystrom.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:58:0: 'Nystrom.limit_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:59:0: 'Nystrom.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:60:0: 'Nystrom.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:61:0: 'Nystrom.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:62:0: 'Nystrom.five_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18363/18425] Replayed TR03
+info: spectral-minimax/lean/TR03.lean:5:0: TR03.sharp42 : TR03.R42 = 6 / (3 + √5)
+info: spectral-minimax/lean/TR03.lean:6:0: TR03.arbitrary {v : TR03.Vec} (hv : TR03.pos v) :
+  ∃ Q,
+    Nystrom.Orthogonal Q ∧
+      0 < Nystrom.best (TR03.orbit v Q) ∧ TR03.bench v < 3 * TR03.rootP * Nystrom.best (TR03.orbit v Q)
+info: spectral-minimax/lean/TR03.lean:7:0: TR03.ratio_bound {v : TR03.Vec} (hv : TR03.pos v) : TR03.bench v / TR03.value v < 3 * TR03.rootP
+info: spectral-minimax/lean/TR03.lean:8:0: TR03.rankThree {ι : Type} [Fintype ι] [DecidableEq ι] (A : TR03.Sq ι) (ha : Matrix.IsHermitian A)
+  (tz : Matrix.trace A = 0) (r : Matrix.rank A ≤ 3) :
+  3 * ∑ i, (∑ j, A i j) ^ 2 ≤ 2 * ↑(Fintype.card ι) * ∑ i, ∑ j, A i j ^ 2
+info: spectral-minimax/lean/TR03.lean:9:0: TR03.linkBound {ι : Type} [Fintype ι] [DecidableEq ι] (p : ι → ι → ℝ)
+  (f : ∃ c x y, ∀ (i j : ι), p i j = c * (x i * y j - y i * x j) ^ 2) :
+  3 * ∑ i, (∑ j, p i j) ^ 2 ≤ 2 * ↑(Fintype.card ι) * ∑ i, ∑ j, p i j ^ 2
+info: spectral-minimax/lean/TR03.lean:10:0: TR03.exchange {s : Finset ℕ} {r : ℕ} {p : TR03.Weight} (h : TR03.links s r p)
+  (hp : ∀ I ∈ Finset.powersetCard (r + 2) s, 0 ≤ p I) (nz : ∃ I ∈ Finset.powersetCard (r + 2) s, 0 < p I) :
+  ∃ I ∈ Finset.powersetCard (r + 2) s,
+    0 < p I ∧ 3 * ∑ i ∈ I, TR03.up s p (I.erase i) ≤ 2 * (↑s.card - ↑r) * (↑r + 2) * p I
+info: spectral-minimax/lean/TR03.lean:11:0: TR03.general_schur {k m : ℕ} {A : TR03.Sq (Fin (k + m))} (hk : Matrix.PosDef A) (e : TR03.Indexing k m) :
+  TR03.loss A e = (Matrix.submatrix A⁻¹ (TR03.rest e) (TR03.rest e))⁻¹.trace
+info: spectral-minimax/lean/TR03.lean:12:0: TR03.maximumX {k m : ℕ} {v : Fin (k + m) → ℝ} (hv : ∀ (i : Fin (k + m)), 0 < v i) :
+  IsGreatest {x | ∃ Q, Q * Matrix.transpose Q = 1 ∧ x = TR03.optimum k m (TR03.gram v Q)} (TR03.X k m v)
+info: spectral-minimax/lean/TR03.lean:13:0: TR03.constantDiagonal {n : ℕ} {v : Fin n → ℝ} {z : ℝ} (hz : ∑ i, v i = ↑n * z) :
+  ∃ Q, Q * Matrix.transpose Q = 1 ∧ ∀ (i : Fin n), TR03.gram v Q i i = z
+info: spectral-minimax/lean/TR03.lean:14:0: TR03.harmonic_all {v : ℕ → ℝ} {m : ℕ} (mp : 0 < m) (hv : ∀ (i : ℕ), 0 < v i) (k : ℕ) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing k m), TR03.Y k m v ≤ ↑m * TR03.loss (TR03.gram (TR03.pre v (k + m)) Q) e
+info: spectral-minimax/lean/TR03.lean:15:0: TR03.bounded {m : ℕ} (mp : 0 < m) (k : ℕ) : IsLUB (TR03.quotients k m) (TR03.R k m) ∧ 1 ≤ TR03.R k m ∧ TR03.R k m ≤ ↑m
+info: spectral-minimax/lean/TR03.lean:16:0: TR03.oneWitness {v : ℕ → ℝ} (hv : ∀ (i : ℕ), 0 < v i) (m : ℕ) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing 1 m), TR03.loss (TR03.gram (TR03.pre v (1 + m)) Q) e = TR03.Y 1 m v
+info: spectral-minimax/lean/TR03.lean:17:0: TR03.oneColumn {m : ℕ} (mp : 0 < m) : TR03.R 1 m = 1
+info: spectral-minimax/lean/TR03.lean:18:0: TR03.omit_one (k : ℕ) : TR03.R k 1 = 1
+info: spectral-minimax/lean/TR03.lean:19:0: TR03.dyadic {m n : ℕ} {μ : ℕ → ℝ} {C : ℝ} (hp : ∀ (i : ℕ), 0 < μ i) (hm : Antitone μ) (hm0 : 0 < m) (hn : 4 * m ≤ n)
+  (base : ∀ (N : ℕ), 4 * m ≤ N → N < 8 * m → N ≤ n → TR03.hasBound μ m N C) :
+  TR03.hasBound μ m n (C + 6 * ∑ i ∈ Finset.Ico (2 * m) (n / 2), μ i)
+info: spectral-minimax/lean/TR03.lean:20:0: TR03.complement {m n : ℕ} {μ : ℕ → ℝ} {C : ℝ} (c : 0 ≤ C) (hp : ∀ (i : ℕ), 0 < μ i) (hm : Antitone μ) (mp : 0 < m)
+  (mn : 4 * m ≤ n) (norm : TR03.es μ (Finset.range n) m ≤ TR03.es μ (Finset.range n) (m - 1))
+  (balanced :
+    ∀ (N : ℕ),
+      4 * m ≤ N →
+        N < 8 * m →
+          N ≤ n → TR03.es μ (Finset.range N) m ≤ TR03.es μ (Finset.range N) (m - 1) → TR03.hasBound μ m N (C * √↑m)) :
+  TR03.hasBound μ m n ((C + 24) * √↑m)
+info: spectral-minimax/lean/TR03.lean:21:0: TR03.transfer_all {v : ℕ → ℝ} {m k : ℕ} {C : ℝ} (cw : TR03.window m C) (cp : 0 ≤ C) (mp : 0 < m) (km : 3 * m ≤ k)
+  (hv : ∀ (i : ℕ), 0 < v i) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing k m), TR03.Y k m v ≤ (2 * C + 24) * √↑m * TR03.loss (TR03.gram (TR03.pre v (k + m)) Q) e
+info: spectral-minimax/lean/TR03.lean:22:0: TR03.transfer_R {m k : ℕ} {C : ℝ} (cw : TR03.window m C) (cp : 0 ≤ C) (mp : 0 < m) (km : 3 * m ≤ k) :
+  TR03.R k m ≤ (2 * C + 24) * √↑m
+info: spectral-minimax/lean/TR03.lean:23:0: 'TR03.sharp42' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:24:0: 'TR03.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:25:0: 'TR03.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:26:0: 'TR03.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:27:0: 'TR03.linkBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:28:0: 'TR03.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:29:0: 'TR03.general_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:30:0: 'TR03.maximumX' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:31:0: 'TR03.constantDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:32:0: 'TR03.harmonic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:33:0: 'TR03.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:34:0: 'TR03.oneWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:35:0: 'TR03.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:36:0: 'TR03.omit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:37:0: 'TR03.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:38:0: 'TR03.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:39:0: 'TR03.transfer_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:40:0: 'TR03.transfer_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18374/18425] Replayed IE27
+info: radau-disk/lean/IE27.lean:7:0: 'IE27.rowSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:8:0: 'IE27.stochasticRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:9:0: 'IE27.normRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:10:0: 'IE27.rootCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:11:0: 'IE27.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:12:0: 'IE27.powerCorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:13:0: 'IE27.smallWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:14:0: 'IE27.largeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:15:0: 'IE27.spectralRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:16:0: 'IE27.diskPoly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:17:0: 'IE27.radauRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:18:0: 'IE27.legendreEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:19:0: 'IE27.legendreRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18400/18425] Replayed PF01
+info: subset-intersection/lean/PF01.lean:4:0: 'PF01.rank_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:5:0: 'PF01.monotone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:6:0: 'PF01.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:7:0: 'PF01.rank_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:8:0: 'PF01.Factors.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:9:0: 'PF01.Factors.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:10:0: 'PF01.Factors.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:11:0: 'PF01.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:12:0: 'PF01.noModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:13:0: 'PF01.eight_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:14:0: 'PF01.no_four_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:15:0: 'PF01.lower_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:16:0: 'PF01.lower_from_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:17:0: 'PF01.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:18:0: 'PF01.upper_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:19:0: 'PF01.upper_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:20:0: 'PF01.seven_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:21:0: 'PF01.interval_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18423/18425] Replayed TridiscBohr
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:4:0: Tridisc.exact_radius :
+  Tridisc.Equation Tridisc.radius ∧
+    0 < Tridisc.radius ∧
+      Tridisc.Bohr Tridisc.radius ∧
+        IsGreatest {r | 0 ≤ r ∧ Tridisc.HolBohr r} Tridisc.radius ∧ ∀ (r : ℝ), Tridisc.Equation r ↔ r = Tridisc.radius
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:5:0: 'Tridisc.counterexample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:6:0: 'Tridisc.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:7:0: 'Tridisc.panel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:8:0: 'Tridisc.entries_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:9:0: 'Tridisc.samples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:10:0: 'Tridisc.panel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:11:0: 'Tridisc.extremizing_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:12:0: 'Tridisc.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:13:0: 'Tridisc.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:14:0: 'Tridisc.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:15:0: 'Tridisc.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18425 jobs).
+Checked 1026 declarations in 63 project modules.
+Checked 263 declarations across 12 PF01 modules.
+replaying PF01
+replaying PF01.Sphere
+replaying PF01.Normal
+replaying PF01.Bound
+replaying PF01.Basic
+replaying PF01.Slice
+replaying PF01.Reduce
+replaying PF01.Graph
+replaying PF01.Dimension
+replaying PF01.Results
+replaying PF01.Spectral
+replaying PF01.Projection
+n=5 size=4 positive scales, 100 exact trace equations passed
+n=6 size=4 positive scales, 400 exact trace equations passed
+n=7 size=5 positive scales, 1225 exact trace equations passed
+n=8 size=5 positive scales, 4900 exact trace equations passed
+n=9 size=6 positive scales, 15876 exact trace equations passed
+80 nonzero sign patterns passed; support bounds 6, 3 and 4
+The implication for all real factors is proved by PF01.no_four_nine in Lean.
+Symbolic checks passed for the rectangle, complementary sum, graph scaling and Gram identities.
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "subset-intersection-psd-rank.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./subset-intersection-psd-rank.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (build/subset-intersection-psd-rank.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Citation `fgprt' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Citation `vgg' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Citation `catalog' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Citation `colbrook' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Citation `holden' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Citation `prior' on page 1 undefined on input line 55.
+
+[1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local
+/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texl
+ive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2026b
+asic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2026basic/
+texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+LaTeX Warning: Reference `sec:verification' on page 2 undefined on input line 8
+1.
+
+
+LaTeX Warning: Reference `pure' on page 2 undefined on input line 81.
+
+[2]
+
+LaTeX Warning: Reference `pair' on page 3 undefined on input line 145.
+
+
+LaTeX Warning: Reference `parallel' on page 3 undefined on input line 149.
+
+
+LaTeX Warning: Reference `fixed' on page 3 undefined on input line 157.
+
+[3]
+
+LaTeX Warning: Reference `ac' on page 4 undefined on input line 174.
+
+
+LaTeX Warning: Reference `reduction' on page 4 undefined on input line 178.
+
+
+LaTeX Warning: Reference `fixed' on page 4 undefined on input line 178.
+
+
+LaTeX Warning: Reference `ac' on page 4 undefined on input line 178.
+
+
+LaTeX Warning: Reference `fixed' on page 4 undefined on input line 180.
+
+
+LaTeX Warning: Reference `ac' on page 4 undefined on input line 180.
+
+
+LaTeX Warning: Citation `holden' on page 4 undefined on input line 184.
+
+[4]
+
+LaTeX Warning: Reference `reduction' on page 5 undefined on input line 201.
+
+
+LaTeX Warning: Reference `fixed' on page 5 undefined on input line 203.
+
+
+LaTeX Warning: Reference `ac' on page 5 undefined on input line 203.
+
+
+LaTeX Warning: Reference `fixed' on page 5 undefined on input line 205.
+
+
+LaTeX Warning: Reference `six' on page 5 undefined on input line 205.
+
+
+LaTeX Warning: Citation `holden' on page 5 undefined on input line 209.
+
+
+LaTeX Warning: Reference `reduction' on page 5 undefined on input line 222.
+
+
+LaTeX Warning: Citation `hartshorne' on page 5 undefined on input line 224.
+
+[5]
+
+LaTeX Warning: Reference `main' on page 6 undefined on input line 230.
+
+
+LaTeX Warning: Reference `pair' on page 6 undefined on input line 230.
+
+
+LaTeX Warning: Citation `ms' on page 6 undefined on input line 246.
+
+[6] [7]
+
+LaTeX Warning: Reference `main' on page 8 undefined on input line 279.
+
+
+LaTeX Warning: Reference `reduction' on page 8 undefined on input line 280.
+
+
+LaTeX Warning: Reference `fixed' on page 8 undefined on input line 280.
+
+
+LaTeX Warning: Reference `anti' on page 8 undefined on input line 280.
+
+
+LaTeX Warning: Reference `pair' on page 8 undefined on input line 289.
+
+
+LaTeX Warning: Reference `extra' on page 8 undefined on input line 293.
+
+
+LaTeX Warning: Reference `pencilrank' on page 8 undefined on input line 293.
+
+
+LaTeX Warning: Reference `pencil' on page 8 undefined on input line 299.
+
+
+LaTeX Warning: Reference `manyid' on page 8 undefined on input line 299.
+
+
+LaTeX Warning: Reference `pencil' on page 8 undefined on input line 301.
+
+
+LaTeX Warning: Reference `pair' on page 8 undefined on input line 301.
+
+
+LaTeX Warning: Reference `pencil' on page 8 undefined on input line 301.
+
+
+LaTeX Warning: Reference `ac' on page 8 undefined on input line 301.
+
+
+LaTeX Warning: Citation `prior' on page 8 undefined on input line 306.
+
+
+LaTeX Warning: Reference `distance' on page 8 undefined on input line 306.
+
+[8]
+
+LaTeX Warning: Reference `main' on page 9 undefined on input line 319.
+
+
+LaTeX Warning: Reference `graph' on page 9 undefined on input line 322.
+
+
+LaTeX Warning: Citation `holden' on page 9 undefined on input line 332.
+
+
+LaTeX Warning: Reference `runs' on page 9 undefined on input line 332.
+
+[9] (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Reference `main' on page 10 undefined on input line 368.
+
+
+LaTeX Warning: Reference `pure' on page 10 undefined on input line 375.
+
+[10]
+
+LaTeX Warning: Citation `holden' on page 11 undefined on input line 394.
+
+[11] (build/subset-intersection-psd-rank.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `subset-intersection-psd-rank.out' has cha
+nged.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )</usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/loc
+al/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/t
+exlive/2026basic/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texliv
+e/2026basic/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></usr/local/texlive/2026basic
+/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2026basic/texmf
+-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texlive/2026basic/texmf-dist/
+fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmr6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/p
+ublic/lm/lmr7.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/l
+m/lmr8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr9.
+pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmri10.pfb><
+/usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/l
+ocal/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/
+texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmsy6.pfb></usr/local/texliv
+e/2026basic/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2026
+basic/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></usr/local/texlive/2026basic/
+texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026basic/texmf
+-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2026basic/texmf-dist/
+fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on build/subset-intersection-psd-rank.pdf (11 pages, 439383 byte
+s).
+Transcript written on build/subset-intersection-psd-rank.log.
+Latexmk: Getting log file 'build/subset-intersection-psd-rank.log'
+Latexmk: Examining 'build/subset-intersection-psd-rank.fls'
+Latexmk: Examining 'build/subset-intersection-psd-rank.log'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/subset-intersection-psd-rank.pdf'
+Latexmk: Log file says output to 'build/subset-intersection-psd-rank.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/subset-intersection-psd-rank.aux
+  build/subset-intersection-psd-rank.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "subset-intersection-psd-rank.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./subset-intersection-psd-rank.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype-pdftex.d
+ef) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/microtype.cfg)
+) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty))) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (build/subset-intersection-psd-rank.aux)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(build/subset-intersection-psd-rank.out)
+(build/subset-intersection-psd-rank.out)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+[1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local
+/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texl
+ive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2026b
+asic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2026basic/
+texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [2] [3] [4] [5] [6] [7] [8]
+[9] (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd) [10]
+[11] (build/subset-intersection-psd-rank.aux) )</usr/local/texlive/2026basic/te
+xmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026basic/texmf-d
+ist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2026basic/texmf-dist/fo
+nts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/
+type1/public/lm/lmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmmi10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publ
+ic/lm/lmmi6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/
+lmmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmmi9.
+pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr10.pfb></
+usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/loc
+al/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texl
+ive/2026basic/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026basic/
+texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026basic/texmf
+-dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2026basic/texmf-dist/
+fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts
+/type1/public/lm/lmsy6.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
+/public/lm/lmsy8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/publi
+c/lm/lmsy9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/l
+mtt10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt9.
+pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/symbol
+s/msam10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfon
+ts/symbols/msbm10.pfb>
+Output written on build/subset-intersection-psd-rank.pdf (11 pages, 442712 byte
+s).
+Transcript written on build/subset-intersection-psd-rank.log.
+Latexmk: Getting log file 'build/subset-intersection-psd-rank.log'
+Latexmk: Examining 'build/subset-intersection-psd-rank.fls'
+Latexmk: Examining 'build/subset-intersection-psd-rank.log'
+Latexmk: Log file says output to 'build/subset-intersection-psd-rank.pdf'
+Latexmk: Log file says output to 'build/subset-intersection-psd-rank.pdf'
+Latexmk: All targets (build/subset-intersection-psd-rank.pdf) are up-to-date

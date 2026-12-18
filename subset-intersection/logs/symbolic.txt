@@ -1,0 +1,2 @@
+Symbolic checks passed for the rectangle, complementary sum, graph scaling and Gram identities.
+7 4 1225 quartic equations, 313600 terms

@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import re
+from tomllib import loads
 
 root=Path(__file__).resolve().parents[2]
 dest=root/'spectral-minimax/tr03-source.zip'
@@ -10,14 +11,18 @@ with ZipFile(dest,'w',compression=ZIP_DEFLATED,compresslevel=9) as f:
     for name in ['lean-toolchain','lake-manifest.json','.gitignore']:
         f.write(root/name,folder+name)
     lake=(root/'lakefile.toml').read_text()
-    lake=lake.replace(', "IE27"', '')
-    lake=re.sub(r'\n\[\[lean_lib\]\]\nname = "IE27"\nsrcDir = "[^"]+"\n','',lake)
-    lake=lake.replace('"TridiscBohr", ','')
-    lake=re.sub(r'\[\[lean_lib\]\]\nname = "TridiscBohr"\nsrcDir = "[^"]+"\n\n','',lake)
-    audit=(root/'Audit.lean').read_text().replace('import TridiscBohr\n','')
-    audit=audit.replace('import IE27\n','').replace('(' + chr(96) + 'IE27).isPrefixOf mod || ','')
-    audit=audit.replace('(' + chr(96) + 'TridiscBohr).isPrefixOf mod || ','')
-    assert 'Tridisc' not in lake + audit
+    lake=re.sub(r'defaultTargets = .*', 'defaultTargets = ["Nystrom", "TR03"]', lake)
+    header, *libraries = lake.split('[[lean_lib]]')
+    lake = header + ''.join(
+        '[[lean_lib]]' + block for block in libraries
+        if loads(block)['name'] in {'Nystrom', 'TR03'}
+    )
+    assert {library['name'] for library in loads(lake)['lean_lib']} == {'Nystrom', 'TR03'}
+    audit = (root/'Audit.lean').read_text()
+    audit = re.sub(r'^import (?!(?:Nystrom|TR03)$).*\n', '', audit, flags=re.M)
+    audit = re.sub(r'^    if .*\.isPrefixOf mod then$',
+                   '    if (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then',
+                   audit, flags=re.M)
     f.writestr(folder+'lakefile.toml',lake)
     f.writestr(folder+'Audit.lean',audit)
     f.writestr(folder+'README.md',"""# Spectral minimax bounds for Nyström selection

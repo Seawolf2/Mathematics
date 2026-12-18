@@ -1,0 +1,144 @@
+ℹ [18311/18425] Replayed Nystrom
+info: spectral-minimax/lean/Nystrom.lean:49:0: Nystrom.exact_result {t : ℝ} (ht : 1 < t) :
+  IsGreatest {v | ∃ K, Nystrom.SPD K ∧ Nystrom.Prescribed t K ∧ v = Nystrom.best K} (Nystrom.sharp t) ∧
+    Nystrom.F t = Nystrom.sharp t ∧
+      (∀ (K : Nystrom.Mat),
+          Nystrom.Prescribed t K → Nystrom.expected K = Nystrom.volume t ∧ Nystrom.best K < Nystrom.expected K) ∧
+        Nystrom.F t / Nystrom.volume t = Nystrom.ratio t ∧ Nystrom.ratio t < 1
+info: spectral-minimax/lean/Nystrom.lean:50:0: 'Nystrom.exact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:51:0: 'Nystrom.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:52:0: 'Nystrom.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:53:0: 'Nystrom.witness_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:54:0: 'Nystrom.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:55:0: 'Nystrom.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:56:0: 'Nystrom.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:57:0: 'Nystrom.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:58:0: 'Nystrom.limit_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:59:0: 'Nystrom.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:60:0: 'Nystrom.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:61:0: 'Nystrom.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/Nystrom.lean:62:0: 'Nystrom.five_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18354/18425] Replayed TR03
+info: spectral-minimax/lean/TR03.lean:5:0: TR03.sharp42 : TR03.R42 = 6 / (3 + √5)
+info: spectral-minimax/lean/TR03.lean:6:0: TR03.arbitrary {v : TR03.Vec} (hv : TR03.pos v) :
+  ∃ Q,
+    Nystrom.Orthogonal Q ∧
+      0 < Nystrom.best (TR03.orbit v Q) ∧ TR03.bench v < 3 * TR03.rootP * Nystrom.best (TR03.orbit v Q)
+info: spectral-minimax/lean/TR03.lean:7:0: TR03.ratio_bound {v : TR03.Vec} (hv : TR03.pos v) : TR03.bench v / TR03.value v < 3 * TR03.rootP
+info: spectral-minimax/lean/TR03.lean:8:0: TR03.rankThree {ι : Type} [Fintype ι] [DecidableEq ι] (A : TR03.Sq ι) (ha : Matrix.IsHermitian A)
+  (tz : Matrix.trace A = 0) (r : Matrix.rank A ≤ 3) :
+  3 * ∑ i, (∑ j, A i j) ^ 2 ≤ 2 * ↑(Fintype.card ι) * ∑ i, ∑ j, A i j ^ 2
+info: spectral-minimax/lean/TR03.lean:9:0: TR03.linkBound {ι : Type} [Fintype ι] [DecidableEq ι] (p : ι → ι → ℝ)
+  (f : ∃ c x y, ∀ (i j : ι), p i j = c * (x i * y j - y i * x j) ^ 2) :
+  3 * ∑ i, (∑ j, p i j) ^ 2 ≤ 2 * ↑(Fintype.card ι) * ∑ i, ∑ j, p i j ^ 2
+info: spectral-minimax/lean/TR03.lean:10:0: TR03.exchange {s : Finset ℕ} {r : ℕ} {p : TR03.Weight} (h : TR03.links s r p)
+  (hp : ∀ I ∈ Finset.powersetCard (r + 2) s, 0 ≤ p I) (nz : ∃ I ∈ Finset.powersetCard (r + 2) s, 0 < p I) :
+  ∃ I ∈ Finset.powersetCard (r + 2) s,
+    0 < p I ∧ 3 * ∑ i ∈ I, TR03.up s p (I.erase i) ≤ 2 * (↑s.card - ↑r) * (↑r + 2) * p I
+info: spectral-minimax/lean/TR03.lean:11:0: TR03.general_schur {k m : ℕ} {A : TR03.Sq (Fin (k + m))} (hk : Matrix.PosDef A) (e : TR03.Indexing k m) :
+  TR03.loss A e = (Matrix.submatrix A⁻¹ (TR03.rest e) (TR03.rest e))⁻¹.trace
+info: spectral-minimax/lean/TR03.lean:12:0: TR03.maximumX {k m : ℕ} {v : Fin (k + m) → ℝ} (hv : ∀ (i : Fin (k + m)), 0 < v i) :
+  IsGreatest {x | ∃ Q, Q * Matrix.transpose Q = 1 ∧ x = TR03.optimum k m (TR03.gram v Q)} (TR03.X k m v)
+info: spectral-minimax/lean/TR03.lean:13:0: TR03.constantDiagonal {n : ℕ} {v : Fin n → ℝ} {z : ℝ} (hz : ∑ i, v i = ↑n * z) :
+  ∃ Q, Q * Matrix.transpose Q = 1 ∧ ∀ (i : Fin n), TR03.gram v Q i i = z
+info: spectral-minimax/lean/TR03.lean:14:0: TR03.harmonic_all {v : ℕ → ℝ} {m : ℕ} (mp : 0 < m) (hv : ∀ (i : ℕ), 0 < v i) (k : ℕ) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing k m), TR03.Y k m v ≤ ↑m * TR03.loss (TR03.gram (TR03.pre v (k + m)) Q) e
+info: spectral-minimax/lean/TR03.lean:15:0: TR03.bounded {m : ℕ} (mp : 0 < m) (k : ℕ) : IsLUB (TR03.quotients k m) (TR03.R k m) ∧ 1 ≤ TR03.R k m ∧ TR03.R k m ≤ ↑m
+info: spectral-minimax/lean/TR03.lean:16:0: TR03.oneWitness {v : ℕ → ℝ} (hv : ∀ (i : ℕ), 0 < v i) (m : ℕ) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing 1 m), TR03.loss (TR03.gram (TR03.pre v (1 + m)) Q) e = TR03.Y 1 m v
+info: spectral-minimax/lean/TR03.lean:17:0: TR03.oneColumn {m : ℕ} (mp : 0 < m) : TR03.R 1 m = 1
+info: spectral-minimax/lean/TR03.lean:18:0: TR03.omit_one (k : ℕ) : TR03.R k 1 = 1
+info: spectral-minimax/lean/TR03.lean:19:0: TR03.dyadic {m n : ℕ} {μ : ℕ → ℝ} {C : ℝ} (hp : ∀ (i : ℕ), 0 < μ i) (hm : Antitone μ) (hm0 : 0 < m) (hn : 4 * m ≤ n)
+  (base : ∀ (N : ℕ), 4 * m ≤ N → N < 8 * m → N ≤ n → TR03.hasBound μ m N C) :
+  TR03.hasBound μ m n (C + 6 * ∑ i ∈ Finset.Ico (2 * m) (n / 2), μ i)
+info: spectral-minimax/lean/TR03.lean:20:0: TR03.complement {m n : ℕ} {μ : ℕ → ℝ} {C : ℝ} (c : 0 ≤ C) (hp : ∀ (i : ℕ), 0 < μ i) (hm : Antitone μ) (mp : 0 < m)
+  (mn : 4 * m ≤ n) (norm : TR03.es μ (Finset.range n) m ≤ TR03.es μ (Finset.range n) (m - 1))
+  (balanced :
+    ∀ (N : ℕ),
+      4 * m ≤ N →
+        N < 8 * m →
+          N ≤ n → TR03.es μ (Finset.range N) m ≤ TR03.es μ (Finset.range N) (m - 1) → TR03.hasBound μ m N (C * √↑m)) :
+  TR03.hasBound μ m n ((C + 24) * √↑m)
+info: spectral-minimax/lean/TR03.lean:21:0: TR03.transfer_all {v : ℕ → ℝ} {m k : ℕ} {C : ℝ} (cw : TR03.window m C) (cp : 0 ≤ C) (mp : 0 < m) (km : 3 * m ≤ k)
+  (hv : ∀ (i : ℕ), 0 < v i) :
+  ∃ Q,
+    Q * Matrix.transpose Q = 1 ∧
+      ∀ (e : TR03.Indexing k m), TR03.Y k m v ≤ (2 * C + 24) * √↑m * TR03.loss (TR03.gram (TR03.pre v (k + m)) Q) e
+info: spectral-minimax/lean/TR03.lean:22:0: TR03.transfer_R {m k : ℕ} {C : ℝ} (cw : TR03.window m C) (cp : 0 ≤ C) (mp : 0 < m) (km : 3 * m ≤ k) :
+  TR03.R k m ≤ (2 * C + 24) * √↑m
+info: spectral-minimax/lean/TR03.lean:23:0: 'TR03.sharp42' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:24:0: 'TR03.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:25:0: 'TR03.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:26:0: 'TR03.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:27:0: 'TR03.linkBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:28:0: 'TR03.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:29:0: 'TR03.general_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:30:0: 'TR03.maximumX' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:31:0: 'TR03.constantDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:32:0: 'TR03.harmonic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:33:0: 'TR03.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:34:0: 'TR03.oneWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:35:0: 'TR03.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:36:0: 'TR03.omit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:37:0: 'TR03.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:38:0: 'TR03.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:39:0: 'TR03.transfer_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: spectral-minimax/lean/TR03.lean:40:0: 'TR03.transfer_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18374/18425] Replayed IE27
+info: radau-disk/lean/IE27.lean:7:0: 'IE27.rowSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:8:0: 'IE27.stochasticRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:9:0: 'IE27.normRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:10:0: 'IE27.rootCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:11:0: 'IE27.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:12:0: 'IE27.powerCorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:13:0: 'IE27.smallWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:14:0: 'IE27.largeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:15:0: 'IE27.spectralRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:16:0: 'IE27.diskPoly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:17:0: 'IE27.radauRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:18:0: 'IE27.legendreEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: radau-disk/lean/IE27.lean:19:0: 'IE27.legendreRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18414/18425] Replayed TridiscBohr
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:4:0: Tridisc.exact_radius :
+  Tridisc.Equation Tridisc.radius ∧
+    0 < Tridisc.radius ∧
+      Tridisc.Bohr Tridisc.radius ∧
+        IsGreatest {r | 0 ≤ r ∧ Tridisc.HolBohr r} Tridisc.radius ∧ ∀ (r : ℝ), Tridisc.Equation r ↔ r = Tridisc.radius
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:5:0: 'Tridisc.counterexample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:6:0: 'Tridisc.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:7:0: 'Tridisc.panel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:8:0: 'Tridisc.entries_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:9:0: 'Tridisc.samples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:10:0: 'Tridisc.panel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:11:0: 'Tridisc.extremizing_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:12:0: 'Tridisc.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:13:0: 'Tridisc.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:14:0: 'Tridisc.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: tridisc-bohr-radius/lean/TridiscBohr.lean:15:0: 'Tridisc.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18417/18425] Built PF01.Graph (4.5s)
+✔ [18419/18425] Built PF01.Sphere (1.2s)
+✔ [18421/18425] Built PF01.Results (700ms)
+ℹ [18423/18425] Built PF01 (600ms)
+info: subset-intersection/lean/PF01.lean:4:0: 'PF01.rank_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:5:0: 'PF01.monotone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:6:0: 'PF01.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:7:0: 'PF01.rank_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:8:0: 'PF01.Factors.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:9:0: 'PF01.Factors.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:10:0: 'PF01.Factors.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:11:0: 'PF01.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:12:0: 'PF01.noModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:13:0: 'PF01.eight_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:14:0: 'PF01.no_four_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:15:0: 'PF01.lower_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:16:0: 'PF01.lower_from_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:17:0: 'PF01.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:18:0: 'PF01.upper_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:19:0: 'PF01.upper_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:20:0: 'PF01.seven_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: subset-intersection/lean/PF01.lean:21:0: 'PF01.interval_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18425 jobs).

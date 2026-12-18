@@ -9,11 +9,16 @@ root = base.parent
 dest = base / 'ie27-source.zip'
 lake = (root / 'lakefile.toml').read_text()
 lake = re.sub(r'defaultTargets = .*', 'defaultTargets = ["IE27"]', lake)
-lake = lake.split('[[lean_lib]]')[0] + '[[lean_lib]]' + lake.split('[[lean_lib]]')[-1]
+header, *libraries = lake.split('[[lean_lib]]')
+lake = header + next(
+    '[[lean_lib]]' + block for block in libraries
+    if loads(block)['name'] == 'IE27'
+)
 assert loads(lake)['lean_lib']==[{'name':'IE27','srcDir':'radau-disk/lean'}]
 audit = (root / 'Audit.lean').read_text()
 audit = re.sub(r'^import (?!IE27$).*\n','',audit,flags=re.M)
-audit = re.sub(r'if \(`IE27\).* then','if (`IE27).isPrefixOf mod then',audit)
+audit = re.sub(r'^    if .*\.isPrefixOf mod then$',
+               '    if (`IE27).isPrefixOf mod then', audit, flags=re.M)
 assert 'import IE27' in audit and 'TridiscBohr' not in audit
 with ZipFile(dest,'w',compression=ZIP_DEFLATED,compresslevel=9) as f:
     for path in ['lean-toolchain','lake-manifest.json','.gitignore','.github/workflows/ie27.yml']:

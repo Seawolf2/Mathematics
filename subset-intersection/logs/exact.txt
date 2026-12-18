@@ -1,0 +1,7 @@
+n=5 size=4 positive scales, 100 exact trace equations passed
+n=6 size=4 positive scales, 400 exact trace equations passed
+n=7 size=5 positive scales, 1225 exact trace equations passed
+n=8 size=5 positive scales, 4900 exact trace equations passed
+n=9 size=6 positive scales, 15876 exact trace equations passed
+80 nonzero sign patterns passed; support bounds 6, 3 and 4
+The implication for all real factors is proved by PF01.no_four_nine in Lean.
