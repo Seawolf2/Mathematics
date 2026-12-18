@@ -1,0 +1,8 @@
+form 0: terms=10, least=1000, pure z=1708
+form 1: terms=19, least=18, pure z=72
+form 2: terms=14, least=381, pure z=572
+form 3: terms=52, least=236, pure z=1984
+form 4: terms=34, least=0, pure z=992
+form 5: terms=9, least=286, pure z=572
+exact rotations checked (unclipped, clipped) [114395, 9195] total 123590
+float diagnostic, 500000 rotations: max excess over target 6.66e-16

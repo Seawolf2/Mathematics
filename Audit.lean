@@ -1,4 +1,6 @@
+import TR03
 import TridiscBohr
+import Nystrom
 
 /-! Run after lake build. Check all imported project declarations, including
 private lemmas and generated declarations, for unexpected axiom dependencies. -/
@@ -9,7 +11,7 @@ run_cmd do
   let mut modules : Nat := 0
   let mut declarations : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if (`TridiscBohr).isPrefixOf mod then
+    if (`TridiscBohr).isPrefixOf mod || (`Nystrom).isPrefixOf mod || (`TR03).isPrefixOf mod then
       modules := modules + 1
       for name in data.constNames do
         declarations := declarations + 1

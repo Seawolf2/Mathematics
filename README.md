@@ -6,6 +6,7 @@ Some mathematical results I found with AI. Project pages explain which results a
 
 | Paper | Research and verification status | Materials |
 | --- | --- | --- |
+| A complementary dimension bound and a sharp four-dimensional constant for Nyström selection | Partial progress on TR-03. Lean verifies the two-level four-dimensional optimum and maximizers, the unrestricted $R_{4,2}$, both endpoints, a transfer theorem and an exchange inequality. The general two-level equality criterion, quantitative gaps and square-root upper bound have written proofs. The sharp joint order remains open. | [Project](spectral-minimax/README.md) · [PDF](spectral-minimax/minimax.pdf) · [LaTeX](spectral-minimax/minimax.tex) · [TR-03 axioms](spectral-minimax/logs/axioms.txt) · [Two-level axioms](spectral-minimax/logs/nystrom-axioms.txt) · [Report](spectral-minimax/REPORT.md) |
 | An effective equation for the Bohr radius of the tridisc | Lean proves the unique limiting equation for the full scalar class, matching bounds, polynomial sharpness and an explicit rate. Separate exact-arithmetic calculations give a practical numerical interval. | [Project](tridisc-bohr-radius/README.md) · [PDF](tridisc-bohr-radius/tridisc.pdf) · [LaTeX](tridisc-bohr-radius/tridisc.tex) · [Axioms](tridisc-bohr-radius/logs/axioms.txt) · [Verification report](tridisc-bohr-radius/verification/report.pdf) |
 
 ## Building and checking the Lean proofs
@@ -17,8 +18,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-The default build checks `TridiscBohr`. The audit rejects project declarations that depend on axioms other than `propext`, `Classical.choice`, and `Quot.sound`. See [Audit.lean](Audit.lean).
+The default build checks all three libraries. The audit rejects project declarations that depend on axioms other than `propext`, `Classical.choice`, and `Quot.sound`. See [Audit.lean](Audit.lean).
 
 | Library | Lean entry point | Build command |
 | --- | --- | --- |
+| `TR03` | [TR03.lean](spectral-minimax/lean/TR03.lean) | `lake build TR03` |
+| `Nystrom` | [Nystrom.lean](spectral-minimax/lean/Nystrom.lean) | `lake build Nystrom` |
 | `TridiscBohr` | [TridiscBohr.lean](tridisc-bohr-radius/lean/TridiscBohr.lean) | `lake build TridiscBohr` |

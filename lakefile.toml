@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03"]
 
 [[require]]
 name = "TauCeti"
@@ -10,3 +10,11 @@ rev = "v4.37.0-rc1"
 [[lean_lib]]
 name = "TridiscBohr"
 srcDir = "tridisc-bohr-radius/lean"
+
+[[lean_lib]]
+name = "Nystrom"
+srcDir = "spectral-minimax/lean"
+
+[[lean_lib]]
+name = "TR03"
+srcDir = "spectral-minimax/lean"

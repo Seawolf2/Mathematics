@@ -1,0 +1,1366 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{164961}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={A complementary dimension bound and a sharp four-dimensional constant for Nystrom selection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Nys}{Nystr\"om}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\thinspace #1}}
+\newcommand{\invtr}[1]{\tr\bigl((#1)^{-1}\bigr)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{V_{n,r,k}}
+\newcommand{\opt}{F_{n,r,k}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\title[Spectral minimax bounds for Nystr\"om selection]{A complementary dimension bound and a sharp\\
+four-dimensional constant for Nystr\"om selection}
+\date{December 2026}
+\keywords{Nystr\"om approximation, column selection, volume sampling,
+orthogonal projections, equiangular tight frames, Lean 4}
+\begin{document}
+\begin{abstract}
+For a fixed positive spectrum, we compare the expected Nystr\"om trace
+error under volume sampling with the largest optimal error over real
+eigenbases. Writing $m=n-k$ for the number of omitted columns, we reduce
+an $O(\sqrt m)$ bound for this ratio to dimensions $4m\le n<8m$.
+Together with Holden's estimate this gives $O(\sqrt{\min(k,m)})$.
+A lower bound from squared maximal minors tends to $3/2$ as both
+parameters grow. The sharp joint order remains open.
+
+For $n=4$ and $k=2$ the supremum over positive spectra is
+$6/(3+\sqrt5)$ and is never attained. We determine the optimal error
+and all maximizing matrices for $(1,1,t,t)$, the family approaching
+this supremum. For two spectral levels in arbitrary dimension, we
+classify equality with the volume mean and give quantitative gaps
+by differentiating inclusion probabilities. Lean~4 verifies the
+four-dimensional optima, the deterministic dimension reduction and
+the exchange inequality.
+\end{abstract}
+\maketitle
+
+\section{The problem and the bounds}
+Fix $1\le k<n$, put $m=n-k$, and take $\lambda\in(0,\infty)^n$.
+Write $K=Q^\top\diag(\lambda)Q$, $Q\in O(n)$, and use $K_S$ for a
+principal block. For $S\subseteq[n]$ with $|S|=k$ define
+\[
+ \widehat K_S=K_{:,S}K_S^{-1}K_{S,:},\qquad E_K(S)=\tr(K-\widehat K_S),
+ \qquad m_k(K)=\min_{|S|=k}E_K(S).
+\]
+Write $x_k(\lambda)=\max_{Q\in O(n)}m_k(Q^\top\diag(\lambda)Q)$.
+With $e_j$ the elementary symmetric function, $e_0=1$, define
+\[
+ y_k(\lambda)=(k+1)\frac{e_{k+1}(\lambda)}{e_k(\lambda)},\qquad
+ R_{n,k}=\sup_{\lambda>0}\frac{y_k(\lambda)}{x_k(\lambda)}.
+\]
+Both errors are homogeneous of degree one. The ratio follows the
+convention of TR-03 \cite{catalogue}, a question about the dependence
+on $n,k$ within the broader spectral problem \cite[Problem 4.7]{simons}.
+The eigenbasis is chosen before the subset.
+
+\begin{theorem}\label{main}
+Put $C_0=2^{34}\exp(2560)$. For $m,k\ge2$,
+\begin{equation}\label{both}
+ \frac{3m(k+1)}{2mk+3m+\min(k,m)}
+ \ \le\ R_{n,k}\ \le\
+ \min\{ k+1,m,C_0\sqrt{k},(6C_0+24)\sqrt m\}.
+\end{equation}
+At the endpoints $R_{n,1}=R_{n,n-1}=1$. In the first interior case,
+\begin{equation}\label{sharp}
+ \frac{y_2(\lambda)}{x_2(\lambda)}<R_{4,2}
+ =\frac6{3+\sqrt5}\quad\text{for all }\lambda\in(0,\infty)^4.
+\end{equation}
+The spectra $(1,1,t,t)$ approach this supremum as $t\to\infty$.
+\end{theorem}
+
+Holden's September report \cite{holden} proves the first three upper
+bounds and records earlier constant gaps. We give a separate derivation
+of a lower bound and make no priority claim for the constant-gap
+phenomenon. The contributions relative to that report are the
+unrestricted calculation \eqref{sharp} and the following deterministic
+reduction, which supplies the fourth upper bound.
+
+\begin{theorem}[Transfer in the complementary dimension]\label{transfer}
+Let $m\ge1$ and $C\ge0$. Suppose for every integer $3m\le l<7m$
+and every positive spectrum of length $l+m$ that
+$y_l\le C\sqrt m\,x_l$. For each $k\ge3m$ and each positive spectrum
+of length $k+m$ there is a single $Q\in O(k+m)$ such that
+\[
+ y_k(\lambda)\le(2C+24)\sqrt m\, E_{Q^\top\diag(\lambda)Q}(S)
+ \qquad\text{for every } |S|=k.
+\]
+In particular $R_{k+m,k}\le(2C+24)\sqrt m$.
+\end{theorem}
+
+Indeed, $C=3C_0$ works on this interval by \cite[Theorem 1.1]{holden}.
+For $k<3m$ use $C_0\sqrt k$ directly. The new bound improves the order
+of the previous upper estimate whenever $m\to\infty$ and $k/m\to\infty$.
+For fixed $k$ or fixed $m$ the ratio stays bounded with a constant
+depending on that fixed parameter. If $k=o(n)$ the upper rate is
+$O(\sqrt k)$, if $m=o(n)$ it is $O(\sqrt m)$, and if both are
+proportional to $n$ it is $O(\sqrt n)$. The left side of \eqref{both}
+is strictly greater than one in the interior. It gives no divergence
+in any regime. A matching joint order, including the possibility of
+a uniform constant, remains undecided.
+
+The extremizing sequence in \eqref{sharp} raises a second question.
+For which two-level spectra can the optimal error reach the volume
+mean? We resolve the four-dimensional optimization in
+Section~\ref{levelssec} and prove the unrestricted bound in
+Section~\ref{four}. Sections~\ref{enlarge} and~\ref{lower} prove the
+dimension reduction and the general lower bound. In
+Sections~\ref{high}--\ref{boundssec} we return to two spectral levels.
+A bound on deviations of principal minors gives both a classification
+of equality in terms of real equiangular tight frames and explicit
+lower bounds on the gap when equality fails under rank or sign
+constraints.
+
+\paragraph{Related work.}
+Classical column selection compares the error to a singular-value
+tail \cite{drvw,dkm}. Here that tail is unchanged throughout the
+rotation, while all the competing coordinate subspaces move together.
+The inverse-trace criterion also occurs in optimal design \cite{design}
+and in sampling for pseudoinverse norms \cite{ko}. Restricted
+invertibility \cite{mss} and square submatrix estimates in operator
+norm \cite{sun} concern related objectives. We will need full bases
+and a sum over their entire inverse spectrum.
+
+Fixed-size determinantal laws and nuclear-score methods give further
+context for the mean \cite{kt,fl}. The problem catalogue also records
+a distinct discrete convexity result for the mean as $k$ varies
+\cite{ra07}. OpenTorus \cite{torus} proposes numerical rotation
+searches. Our equality analysis uses the connection between
+prescribed diagonals and frames \cite{horn}, and the sign restrictions
+that occur in frame erasure problems \cite{hp,bp}.
+
+\section{Column projection, complementary blocks and sampling}\label{basic}
+If $K=X^\top X$, then $\Pi=X_{:,S}K_S^{-1}X_{:,S}^\top$ projects
+orthogonally onto the span of the selected columns. Thus
+$K-\widehat K_S=X^\top(I-\Pi)X$ and $E_K(S)=\|(I-\Pi)X\|_F^2$.
+We use increasing index order for submatrices unless otherwise stated.
+
+For $T=S^c$ and $L=K^{-1}$ the identity
+\begin{equation}\label{schur}
+ E_K(S)=\invtr{L_T}
+\end{equation}
+follows by putting $S$ first. All principal blocks of a positive
+definite matrix are positive definite by extension of vectors by zero.
+For $K=\left(\begin{smallmatrix}A&B\\ B^\top&D\end{smallmatrix}\right)$
+the only nonzero residual block is $D-B^\top A^{-1}B$.
+Block elimination identifies its inverse with $L_T$. In particular
+all costs are positive and continuous on the compact orthogonal
+group, so their finite minimum has a maximum.
+
+Put $d_S=\det K_S$. The diagonal residual at $i\notin S$ is
+$d_{S\cup\{i\}}/d_S$ by the same elimination. Thus
+\[
+ d_S E_K(S)=\sum_{i\notin S}d_{S\cup\{i\}} .
+\]
+Summing over $S$ counts each larger minor $k+1$ times.
+The coefficient of $z^k$ in $\det(I+zK)$ equals both the sum of the
+size-$k$ principal minors and $e_k(\lambda)$. Thus the probability
+law $\Pr(S)=d_S/e_k(\lambda)$ has expectation $y_k$, and $x_k\le y_k$.
+Since every weight is positive and the maximum is attained, equality
+holds if and only if some orientation equalizes all costs.
+Complementing products gives
+\begin{equation}\label{recip}
+ \theta=\frac{y_k}{k+1}=\frac{e_{m-1}(\lambda^{-1})}{e_m(\lambda^{-1})},
+ \qquad \mu_i=\theta/\lambda_i,\qquad e_m(\mu)=e_{m-1}(\mu).
+\end{equation}
+Here inverses of vectors are entrywise. The normalized precision is
+$\theta L$, so its inverse-block costs equal $E_K(S)/\theta$. This
+change of scale gives no symmetry assertion between $R_{n,k}$ and $R_{n,m}$.
+
+For clarity we verify the elementary comparisons in \cite{holden,one}.
+Order $\lambda$ decreasingly and write $\tau=\sum_{i>k}\lambda_i$.
+The squared Frobenius error of the best unconstrained rank-$k$
+approximation to $X$ is $\tau$. Indeed, projection is optimal for
+a fixed range. The diagonal of a rank-$k$ orthogonal projection in
+a left singular basis lies in $[0,1]$ and sums to $k$. Thus it captures
+at most the sum of the largest $k$ eigenvalues of $K$, with equality
+for the leading left singular subspace. In particular $x_k\ge\tau$.
+Every $(k+1)$-fold product contains a tail
+entry, giving $e_{k+1}\le\tau e_k$. For $H=\sum_{i\le k+1}\lambda_i^{-1}$
+each $(k+1)$-set has reciprocal sum at least $H$, and double counting
+yields $He_{k+1}\le m e_k$. Rotate only the first $k+1$ inverse
+eigenvalues to constant diagonal $H/(k+1)$. Each complement contains
+at least one such position. Since $(A^{-1})_{ii}\ge1/A_{ii}$ for
+every positive definite $A$ by Cauchy--Schwarz, $x_k\ge(k+1)/H$.
+Together these give $R_{n,k}\le\min(k+1,m)$, including equality at $m=1$.
+
+To obtain a constant diagonal, choose a unit vector whose Rayleigh
+quotient equals the average eigenvalue by interpolation between
+extreme eigenvectors. The compression to its orthogonal complement
+has the same average, so induction completes the construction. At $k=1$ apply it to
+$D^2-\alpha D$, $D=\diag(\lambda)$, $\alpha=\tr(D^2)/\tr D$. The zero
+diagonal gives $(K^2)_{ii}/K_{ii}=\alpha$ for every $i$, equalizing
+the costs. This also explains why controlling the diagonal alone
+works at the endpoints.
+
+\section{Two spectral levels in dimension four}\label{levelssec}
+For $1\le r<n$ and $t>1$ write
+\[
+ \lambda_{n,r}(t)=(1^{[n-r]},t^{[r]}),\qquad
+ \opt(t)=x_k(\lambda_{n,r}(t)),\qquad
+ \vol(t)=y_k(\lambda_{n,r}(t)),
+\]
+where brackets denote multiplicities. Homogeneity reduces any two
+positive spectral levels to this family. By the real spectral theorem
+the orbit consists of the matrices $K=I+sP$, where $s=t-1$ and
+$P=P^\top=P^2$ with $\tr P=r$. The trace here equals the rank
+because the eigenvalues of $P$ are zero or one.
+
+Holden \cite[Sources, item 2]{holden} credits an earlier archive with
+an exact four-dimensional two-level calculation. We give an independent
+derivation, including the equality conditions that determine all
+maximizers. For this family we use the efficiency $\rho=F/V$,
+so the ratio entering TR-03 is $1/\rho$.
+
+\begin{theorem}\label{levels}
+Let $F=F_{4,2,2}$ and $V=V_{4,2,2}$. For all real $t>1$,
+\begin{equation}\label{formula}
+ \boxed{\displaystyle F(t)=\frac{3(t+1)+\sqrt{(t+1)(5t-3)}}{t+3}},
+ \qquad V(t)=\frac{6t(t+1)}{t^2+4t+1}.
+\end{equation}
+The ratio
+\[
+ \rho(t)=\frac{F(t)}{V(t)}=\frac{(3(t+1)+\sqrt{(t+1)(5t-3)})(t^2+4t+1)}
+                 {6t(t+1)(t+3)}
+\]
+is strictly decreasing with limits $1$ at $1^+$ and $(3+\sqrt5)/6$
+at infinity. It never reaches $1$. All maximizing matrices form a single
+orbit under simultaneous signed permutations of rows and columns.
+Exactly five of their six errors equal $F(t)$.
+\end{theorem}
+
+For example, $F(7)=4$ and $V(7)=56/13$. The sixth error at a maximizer
+is $140/17$. The construction in \eqref{frame} varies with $t$. In particular,
+the maximizing matrix can have a nonconstant diagonal.
+
+\subsection{Reduction to complementary minors}
+For the two-level family $K^2=(t+1)K-tI$. Cyclic invariance of trace gives
+\begin{equation}\label{trace}
+ E_K(S)=\tr K-\tr(K_S^{-1}(K^2)_S)
+       =n+r(t-1)-k(t+1)+t\tr K_S^{-1}.
+\end{equation}
+For $n=4$, $r=k=2$ the constant vanishes. The inverse of a two by two
+matrix has trace equal to the original trace divided by its determinant.
+Hence
+\begin{equation}\label{two}
+ E_K(S)=t\,\frac{\tr K_S}{\det K_S}.
+\end{equation}
+
+Let $U$ consist of the last two rows of $Q\in O(4)$, so $P=U^\top U$.
+For columns $u_i$ of $U$ let $w_{ij}=\det[u_i,u_j]$. Write $w_S=w_{ij}$
+for $S=\{i,j\}$ with $i<j$. The following relations will be useful.
+\begin{equation}\label{pl}
+ \sum_{i<j}w_{ij}^2=1,\quad
+ w_{12}w_{34}-w_{13}w_{24}+w_{14}w_{23}=0,\quad
+ P_{ii}=\sum_j w_{ij}^2.
+\end{equation}
+The last identity follows by expanding the squared determinants and
+using orthonormality of the rows. Summing over $i$ gives the first.
+The middle identity follows by expanding the three products. Also
+$\det P_S=w_S^2$. If $p=w_S$ and $q=w_{S^c}$, the two diagonal
+entries of $P_S$ count $p^2$ twice and every cross term once, giving
+$\tr P_S=1+p^2-q^2$. Set $s=t-1$. Then
+\begin{equation}\label{blockdata}
+ \tr K_S=2+s(1+p^2-q^2),\quad
+ d_S=1+s(1+p^2-q^2)+s^2p^2 .
+\end{equation}
+These expressions also give $e_2=t^2+4t+1$ and
+$\sum_S d_S E_K(S)=6t(t+1)=3e_3$ by summation.
+
+\subsection{The sharp obstruction and the attaining plane}
+Let $f$ be the expression for $F$ in \eqref{formula}. It is the unique
+root greater than $2$ of
+\begin{equation}\label{root}
+ (t+3)f^2-6(t+1)f+4(t+1)=0 ,
+\end{equation}
+since the left side at $2$ is $4(1-t)<0$. Introduce
+\begin{equation}\label{params}
+ \begin{aligned}
+ A&=st(f-1), & B&=s(t-f), & C&=A+B=s^2 f,\\
+ D&=t(t+1-f), & H&=4A+C=3C+2(A-B).
+ \end{aligned}
+\end{equation}
+We have $A>0$, $A-B=s((t+1)f-2t)>0$, $C>0$, and
+\begin{equation}\label{balance}
+ DH=AC.
+\end{equation}
+In fact $DH-AC$ is $-t^2(t-1)$ times the left side of \eqref{root}.
+Thus $D>0$. By \eqref{two}--\eqref{blockdata},
+\begin{equation}\label{margin}
+ d_S(E_K(S)-f)=D-Ap^2-Bq^2.
+\end{equation}
+The opposite pair exchanges $p,q$. The coefficient $B$ can have
+either sign, which is why both orientations matter.
+
+\begin{lemma}\label{pair}
+If $Ap^2+Bq^2\le D$ and $Aq^2+Bp^2\le D$, then
+\begin{equation}\label{pairineq}
+ A(p^2+q^2)\le D+(A-B)|pq|,\qquad C|pq|\le D .
+\end{equation}
+Equality in the first inequality forces either
+$p^2=q^2=D/C$ or $\{p^2,q^2\}=\{0,D/A\}$.
+\end{lemma}
+\begin{proof}
+Assume $|p|\ge |q|$. Add $(A-B)q^2$ to the first hypothesis
+and use $q^2\le |pq|$. Equality requires $Ap^2+Bq^2=D$ and either
+$q=0$ or $|p|=|q|$, as asserted. Adding both hypotheses gives
+$C(p^2+q^2)\le 2D$, proving the second inequality.
+\end{proof}
+
+Suppose every error is at least $f$. Group the minors into three
+complementary pairs $(p_i,q_i)$, and put $z_i=|p_iq_i|$.
+By the real relation in \eqref{pl}, one of the $z_i$ equals the sum
+of the other two, including the case of zeros. Thus $\sum z_i=2\max z_i$.
+Using Lemma~\ref{pair} and the unit sum in \eqref{pl} we obtain
+\begin{equation}\label{pin}
+ A\ \le\ 3D+(A-B)\sum_i z_i\
+ \le\ 3D+2(A-B)D/C\ =\ DH/C\ =\ A .
+\end{equation}
+Equality holds everywhere. In particular no matrix can have all six
+errors strictly above $f$. This is the universal part of the max--min
+argument. It applies to the full real Grassmannian. The equality
+$\sum z_i=2\max z_i$ would fail for general complex phases.
+
+\begin{proposition}\label{pattern}
+The minimum error equals $f$ if and only if two complementary pairs
+of squared minors have entries $(a,a)$ and the third has entries $(b,0)$
+in some order, where
+\[
+ a=D/C=A/H,\qquad b=D/A=C/H,\qquad 4a+b=1.
+\]
+\end{proposition}
+\begin{proof}
+The first inequalities for all three pairs in \eqref{pairineq} must be equalities.
+Their product magnitudes are each $0$ or $a$, and their sum is $2a$.
+This gives precisely the stated pattern. Conversely the four equal
+entries and the orientation with $p^2=b$ give equality in \eqref{margin}.
+The remaining margin is $(A-B)b>0$.
+\end{proof}
+
+Set $x=1/\sqrt2$, $y=\sqrt{b/2}$, $z=\sqrt{2a}$. Define
+\begin{equation}\label{frame}
+ Q_*=\begin{pmatrix}
+ 0&0&x&x\\
+ z&z&y&-y\\
+ y&y&-z&z\\
+ x&-x&0&0
+ \end{pmatrix},
+ \qquad K_*=Q_*^\top\diag(1,1,t,t)Q_* .
+\end{equation}
+Since $y^2+z^2=1/2$, the rows are orthonormal. The last two rows have
+$w_{12}^2=b$, $w_{34}=0$, and all four cross minors have square $a$.
+This proves attainment. It also explains how to find the quadratic.
+For a prospective threshold above $2$, \eqref{margin} fixes the values
+of $a,b$ by the five desired ties. Normalization requires
+$4D/C+D/A=1$, which is \eqref{balance}.
+
+To see uniqueness up to signed permutations, relabel so that the exceptional
+pair is $(12,34)$ in the indicated order. The columns $u_3,u_4$ are
+parallel, nonzero, and of equal length by their cross minors. Make them
+equal by a sign change and rotate the row basis to make them horizontal.
+The second coordinates of $u_1,u_2$ then have equal absolute values.
+By sign changes and normalization they can be taken to be $x,-x$.
+Row orthogonality forces the first coordinates to agree, and $w_{12}^2=b$
+fixes their common absolute value at $y$. The cross minors fix the
+remaining absolute values at $z$. A horizontal reflection and signs on
+the last two columns recover the last two rows of \eqref{frame}. Changes of
+row basis preserve $P$. This proves the assertion about matrices.
+
+\subsection{Efficiency and the limit of large contrast}
+Write $q=\sqrt{(5t-3)/(t+1)}$, which increases from $1$ to $\sqrt5$.
+Substitution of $t=(3+q^2)/(5-q^2)$ gives
+\begin{equation}\label{factored}
+ F=\frac4{3-q},\qquad
+ 1-\rho=\frac16\,\frac{(q-1)^2}{q^2+3}\,
+               \frac{q^2-4q+7}{3-q}.
+\end{equation}
+Both factors after $1/6$ are positive and increasing. Their derivatives
+are $2(q-1)(q+3)/(q^2+3)^2$ and $4/(3-q)^2-1$, respectively.
+Equation \eqref{formula} gives the two endpoint limits, proving
+Theorem~\ref{levels}. Since $q-1\sim t-1$ at $1$, the gap satisfies
+$1-\rho(t)\sim(t-1)^2/12$. In particular the reciprocal efficiencies
+approach $6/(3+\sqrt5)$ from below, giving the lower bound in
+\eqref{sharp} through strictly positive spectra.
+
+\begin{corollary}\label{limiting}
+For real $2$ by $4$ matrices $U$ with $UU^\top=I_2$,
+\[
+ \max_U\ \min_{|S|=2,\,\det U_{:,S}\ne0}
+      \|U_{:,S}^{-1}\|_F^2=3+\sqrt5.
+\]
+\end{corollary}
+\begin{proof}
+For fixed $U$, \eqref{trace} gives the sum of $t/(1+(t-1)\xi)$
+over the two eigenvalues $\xi$ of $P_S$. This tends to the displayed
+inverse norm squared when $P_S$ is invertible and to infinity otherwise.
+At least one block is invertible by \eqref{pl}. The finite minimum commutes
+with this limit, giving the upper bound from \eqref{formula}. For the lower
+bound take the limit of the last two rows in \eqref{frame}. The ratios
+$b/a=C/A$ tend to $(3+\sqrt5)/(2+\sqrt5)$, so $a,b$ have positive
+limits. The five nonsingular blocks stay nonsingular, and their errors
+along the family tend to the inverse norms at the limiting plane by
+continuity of inversion applied to $K_S/t$. They all tend to $3+\sqrt5$.
+\end{proof}
+
+\section{All positive spectra in dimension four}\label{four}
+We now prove the reverse bound in \eqref{sharp}. The previous
+section used the real Pl\"ucker relation to control every orientation
+of one spectral family. Here we need one orientation for each
+arbitrary positive spectrum, with a lower bound on all six errors.
+
+Order the precision eigenvalues as $a\ge b\ge c\ge d>0$.
+Write
+\[
+ T=a+b+c+d,\qquad E=a(b+c+d)+b(c+d)+cd,\qquad p_0=(3-\sqrt5)/2 .
+\]
+The benchmark is $3T/E$. For a $2$-by-$2$ block $B$,
+$\tr(B^{-1})=\tr(B)/\det B$. We construct an orientation with
+$T\det B\le p E\tr B$ simultaneously for all six blocks and some
+$p<p_0$.
+
+\begin{lemma}\label{threshold}
+There exist $0<p<p_0$ and $d\le X\le b$ such that, writing
+$Y=b+d-X$ and $H=pE$,
+\begin{equation}\label{constraints}
+ aXT\le H(a+X),\qquad cYT\le H(c+Y),\qquad
+ aX+cY\ge(1-2p)E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $D=aT-H$. Consider the six polynomials
+\begin{align*}
+ P_0&=D,&P_1&=aH-dD,\\
+ P_2&=H(c+d)-cdT,& P_3&=(H-cT)((b+d)D-aH)+HcD,\\
+ P_4&=(a-c)aH+(c(b+d)-(1-2p)E)D,&
+ P_5&=ab+cd-(1-2p)E.
+\end{align*}
+All are strictly positive at $p=p_0$. Here is an integer certificate
+with a short reproduction rule. Put $(u,v,w,z)=(a-b,b-c,c-d,d)$.
+In $1000P_i$ subtract $125z(u-2z)^2$ for $i=1$ only.
+For each monomial in the four gaps replace its coefficient
+$A+Bp+Cp^2$ by the lower bound
+\[
+ A-C+\min\{381(B+3C),382(B+3C)\}/1000 .
+\]
+This uses $p_0^2=3p_0-1$ and $381<1000p_0<382$, verified by squaring.
+Ordinary multiplication of the displayed forms gives
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+$i$ & 0&1&2&3&4&5\\
+\midrule
+Degree &2&3&3&5&4&2\\
+Least coefficient among expanded terms &1000&18&381&236&0&286\\
+Coefficient of the pure power of $z$ &1708&72&572&1984&992&572\\
+\bottomrule
+\end{tabular}
+\end{center}
+Missing terms have coefficient zero. The coefficient of the pure
+power suffices for strictness since $z>0$. For an explicit check,
+\code{Certificates.lean} gives each expansion as the sum of the lower
+polynomial, the indicated square if present, nonnegative polynomials
+times $1000p-381$ and $382-1000p$, and a multiple of $p^2-3p+1$.
+These identities are checked by polynomial normalization.
+
+By continuity choose $p<p_0$ sufficiently close that $p$ and all six
+forms stay positive. Set $X=\min(b,aH/D)$. The first two signs give
+$X\ge d$ and $XD\le aH$, proving the first inequality of
+\eqref{constraints}. For $X=b$ the other two follow from $P_2,P_5$.
+For $X=aH/D$ their differences multiplied by $D$ are $P_3,P_4$.
+\end{proof}
+
+Take $x=1/\sqrt2$, $r^2=(X-d)/(2(b-d))$ and
+$s^2=(b-X)/(2(b-d))$ with nonnegative roots. If $b=d$ take $r=x,s=0$.
+Use
+\[
+ Q=\begin{pmatrix}
+ x&-x&0&0\\r&r&s&s\\0&0&x&-x\\s&s&-r&-r
+ \end{pmatrix}.
+\]
+The rows are orthonormal. In $Q^\top\diag(a,b,c,d)Q$ the first and
+second diagonal blocks have trace and determinant $(a+X,aX)$ and
+$(c+Y,cY)$. Every off-block entry equals $(b-d)rs$. Hence all
+four cross pairs have trace $T/2$ and determinant $(E-aX-cY)/4$,
+using the sum of second minors. The three conditions in
+\eqref{constraints} now give $\min_S E_K(S)\ge T/(pE)$, proving
+$y_2/x_2\le3p<3p_0=6/(3+\sqrt5)$. Taking $p=p_0$ directly gives
+an explicit rotation for the weak bound without any search.
+
+Together with the limiting efficiencies in Section~\ref{levelssec},
+this proves \eqref{sharp} and excludes attainment at every positive
+spectrum.
+
+\section{Transferring a bound to arbitrarily large dimensions}\label{enlarge}
+We prove Theorem~\ref{transfer}. Use zero-based indices in this
+section and sort $\mu$ in \eqref{recip} decreasingly. Denote its first
+$N$ entries by $\mu^{(N)}$. For $N\ge m$ let $\HH_N(z)$ mean that
+there is a real orthogonal $U$ such that with
+$B=U^\top\diag(\mu^{(N)})U$ one has
+\[
+ 1\le z\invtr{B_J}\quad \text{for every } |J|=m.
+\]
+Our objective is to make $(N+1)z$ small. In the original dimension,
+$\HH_n(z)$ implies $y_k\le(k+1)zE_K(S)$ for all $S$ in that
+orientation by \eqref{schur}--\eqref{recip}.
+
+\begin{lemma}[Mass and prefixes]\label{mass}
+If $e_m(\mu)\le e_{m-1}(\mu)$, then the same holds for every prefix
+of length at least $m$, and
+\[
+ \sum_{i=0}^{n-1}\frac{\mu_i}{1+\mu_i}\le m .
+\]
+\end{lemma}
+\begin{proof}
+Deleting a variable can only decrease $e_m/e_{m-1}$. Indeed, with
+$E_j$ the symmetric functions after deletion, adding $a$ replaces
+this ratio by $(E_m+aE_{m-1})/(E_{m-1}+aE_{m-2})$ with $E_{-1}=0$.
+Use $E_{m-1}^2\ge E_m E_{m-2}$. For completeness, log-concavity
+is preserved by replacing $E_i$ by $E_i+aE_{i-1}$, since the
+constant and quadratic coefficients of the new difference are
+old differences and the linear term is
+$E_i E_{i-1}-E_{i+1}E_{i-2}\ge0$ by adjacent ratios. Entries
+outside the support vanish and the support is an interval.
+Starting from the empty list proves the assertion.
+In the probability law on $m$ indices with weights $\prod_{i\in J}\mu_i$,
+the inclusion probability of $i$ is
+$\mu_i E_{m-1}/(E_m+\mu_i E_{m-1})\ge\mu_i/(1+\mu_i)$.
+Sum the inclusion probabilities.
+\end{proof}
+
+For $4m\le N<8m$, $N\le n$, take $l=N-m$. On the reciprocal
+prefix spectrum the benchmark is
+$(l+1)e_{m-1}(\mu^{(N)})/e_m(\mu^{(N)})\ge l+1$.
+The hypothesis of Theorem~\ref{transfer} and an attaining rotation
+give $\HH_N(C\sqrt m/(l+1))$. Hence $(N+1)z\le 2C\sqrt m$ on these
+prefixes. The next step is the reason no logarithmic factor is needed.
+
+\begin{lemma}[Enlargement]\label{double}
+Suppose $\HH_N(z)$ holds, $z\ge0$, and $n'=2N$ or $2N+1$ is at
+most $n$. Then $\HH_{n'}(z/2+\mu_N)$ holds.
+\end{lemma}
+\begin{proof}
+Use the witnessing $U$ in
+\[
+ W=\frac1{\sqrt2}\begin{pmatrix}U&U\\I&-I\end{pmatrix}.
+\]
+In odd dimension add a separate last unit coordinate. This is
+orthogonal and uses every prescribed eigenvalue. Write $\zeta=\mu_N$.
+The contribution of the last $n'-N$ eigenvalues is bounded above
+by $\zeta I$. In the first $2N$ coordinates the other contribution is
+$\frac12\left(\begin{smallmatrix}B&B\\B&B\end{smallmatrix}\right)$.
+If the set of $m$ coordinates uses the isolated position or uses both
+copies of one index, a unit coordinate or a normalized difference
+has Rayleigh quotient at most $\zeta$. Its inverse trace is at least
+$1/\zeta$ by Cauchy--Schwarz.
+
+Otherwise the new block $D$ satisfies $D\preceq A/2+\zeta I$ for a
+size-$m$ block $A$ from the old matrix. Put $h=\tr(A^{-1})$.
+The inequality $I\preceq hA$ gives
+$D\preceq(1/2+\zeta h)A$. Invert and take traces to obtain
+$\tr(D^{-1})\ge h/(1/2+\zeta h)\ge1/(z/2+\zeta)$. These matrix
+inequalities also follow from
+$w^\top D^{-1}w=\max_v(2w^\top v-v^\top Dv)$ by completing the square.
+\end{proof}
+
+Start at $n$ and halve with floors until the size lies in $[4m,8m)$.
+Apply Lemma~\ref{double} in reverse order. At a step with
+$N=\lfloor n'/2\rfloor$ and $N\ge4m$,
+\[
+ (n'+1)(z/2+\mu_N)\le(N+1)z+
+ 6\sum_{\lfloor N/2\rfloor\le i<N}\mu_i.
+\]
+This uses $n'+1\le2(N+1)$ and $n'+1\le6(N-\lfloor N/2\rfloor)$.
+The summation intervals are disjoint. In particular some $\HH_n(z)$
+holds with
+\begin{equation}\label{iterate}
+ (n+1)z\le 2C\sqrt m+6\!\!\sum_{2m\le i<\lfloor n/2\rfloor}\mu_i .
+\end{equation}
+This estimate is useful even for spectra with widely separated scales.
+
+\begin{lemma}[An alternative diagonal construction]\label{alternative}
+Let $n\ge4m$, $s=\sqrt m$. If some $j<m$ satisfies
+$H=\sum_{j\le i<n}\mu_i\le4s(m-j)$ then $\HH_n(z)$ holds with
+$(n+1)z\le16s$.
+\end{lemma}
+\begin{proof}
+Leave the first $j$ coordinates separate. On the remaining $r=n-j$
+positions use an orientation whose diagonal is at most $2H/(r+1)$.
+The constant-diagonal argument already suffices. Here is the
+elementary construction used in Lean. For $r=1$ the claim is immediate.
+For $r=2q$ or $2q+1$ apply induction separately to two consecutive
+groups of $q$ entries. Mix the two lists of coordinates by taking
+pairwise sums and differences divided by $\sqrt2$. Each new diagonal
+entry is at most the sum of the group masses divided by $q+1$.
+When $r$ is odd keep the smallest entry separate, bounded by $H/r$.
+Both bounds are at most $2H/(r+1)$.
+Each $m$-block has at least $m-j$ positions from this part. The
+inverse diagonal inequality in Section~\ref{basic} gives the claim
+with $z=2H/((r+1)(m-j))$ since $n+1\le2(r+1)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{transfer}]
+Let $j$ count entries exceeding $s=\sqrt m$ among the first $m$.
+Put $p_i=\mu_i/(1+\mu_i)$. Lemma~\ref{mass} implies
+\[
+ \sum_{i\ge j}p_i \le m-j+\frac{j}{1+s}\le m-j+s .
+\]
+If $m-j\ge s$, all entries from $j$ onward are at most $s$. Hence
+$\sum_{i\ge j}\mu_i\le(1+s)(m-j+s)\le4s(m-j)$, so
+Lemma~\ref{alternative} applies. Otherwise $\sum_{i\ge j}p_i\le2s$.
+For $i\ge2m$ we have $\mu_i\le1$, since $2m$ earlier entries with
+$p_i>1/2$ would already violate the mass bound. Thus
+$\sum_{i\ge2m}\mu_i\le4s$. Apply \eqref{iterate}. In both cases
+$(n+1)z\le(2C+24)\sqrt m$ for one orientation. Reorder the eigenvalues
+back and undo the normalization. The assertion holds simultaneously
+for every subset.
+\end{proof}
+
+\section{A lower bound from exchanges of two indices}\label{lower}
+We next give an independent route to a dimension-independent gap.
+An estimate for one frame alone would have the wrong quantifiers.
+The following argument selects a basis in \emph{each} frame.
+
+For a finite set $s$ of size $n$, write $p_I$ for nonnegative
+weights on $m$-subsets, with at least one positive weight, and put
+$w_H=\sum_{i\in s\setminus H}p_{H+i}$ for $|H|=m-1$. Here $H+i$
+denotes adjoining $i$. Assume $m\ge2$. For each $(m-2)$-set $T$
+suppose there are numbers $c,x_i,y_i$ depending on $T$ such that
+\begin{equation}\label{link}
+ p_{T+i+j}=c(x_i y_j-y_i x_j)^2\qquad(i\ne j,\ i,j\notin T).
+\end{equation}
+
+\begin{lemma}[Exchange inequality]\label{exchange}
+Under \eqref{link} some $I$ with $p_I>0$ satisfies
+\[
+ 3\sum_{i\in I} w_{I-i}\le 2(n-m+2)m\,p_I .
+\]
+\end{lemma}
+\begin{proof}
+Fix $T$ and let $A$ be the symmetric matrix with these weights off
+the diagonal and zeros on the diagonal. It has rank at most three
+by expanding the square into three outer products. The eigenvalues
+sum to zero, so any nonzero eigenvalue is minus the sum of at most
+two others. By Cauchy--Schwarz, $3\|A\|_{\rm op}^2\le2\|A\|_F^2$.
+Applying this to the all-ones vector gives
+\[
+ 3\sum_{i\notin T} w_{T+i}^2
+ \le 2(n-m+2)\sum_{i\notin T}\sum_{j\notin T+i}p_{T+i+j}^2 .
+\]
+Sum over $T$. On the left each $H$ occurs $m-1$ times and on
+the right each $I$ occurs $m(m-1)$ times. Cancel $m-1$ and use
+\[
+ \sum_H w_H^2=\sum_I p_I\sum_{i\in I} w_{I-i}.
+\]
+A weighted average gives the result.
+\end{proof}
+
+Let $U$ have $m$ orthonormal columns in $\R^n$ and use subscripts
+on $U$ for row restrictions. Set $p_I=\det(U_I)^2$. These weights
+sum to one. If the rows in $T$ are dependent the link vanishes.
+Otherwise rotate the columns so their span becomes the first $m-2$
+coordinate directions. Expanding the resulting block determinant
+proves \eqref{link} with $c$ the squared volume of those rows and
+$(x_i,y_i)$ the remaining two coordinates. For $p_I>0$, Cramer's
+rule applied to $U U_I^{-1}$ gives
+\begin{equation}\label{cost}
+ \invtr{U_I U_I^\top}=\|U_I^{-1}\|_F^2
+ =\|U U_I^{-1}\|_F^2
+ =\sum_{i\in I}w_{I-i}/p_I .
+\end{equation}
+Indeed the entry in row $j$ and column corresponding to $i$ is the
+determinant ratio for replacing row $i$ by $j$. The choice $j=i$
+contributes one. Lemma~\ref{exchange} bounds this cost by
+$2m(k+2)/3$ for some basis.
+
+If $k\ge2$, apply the lemma also to an orthogonal complement $V$.
+For $J=I^c$, $U_I U_I^\top=I_m-V_I V_I^\top$ and
+$V_J^\top V_J=I_k-V_I^\top V_I$. They have the same eigenvalues
+different from one with multiplicities, so invertibility agrees and
+the inverse traces differ by $m-k$. Taking the better of the two
+choices bounds the cost in \eqref{cost} by
+\begin{equation}\label{basisbound}
+ B_{m,k}=\min\{2m(k+2)/3,\ m-k+2k(m+2)/3\}
+       =(2mk+3m+\min(k,m))/3 .
+\end{equation}
+
+Now take the positive spectrum $(t^{[k]},1^{[m]})$ for $t>1$.
+In every orientation the inverse is
+$UU^\top+t^{-1}(I-UU^\top)$ for some such $U$. Its block at the
+basis in \eqref{basisbound} dominates $U_IU_I^\top$, so \eqref{schur}
+gives $x_k\le B_{m,k}$ already at finite $t$. Dividing $e_{k+1}$
+and $e_k$ by $t^k$ gives limits $m$ and $1$. This proves the lower
+bound in \eqref{both} without exchanging any extrema and limits.
+
+The square-frame limit itself is also rigorous. For fixed $U$ each
+cost increases to \eqref{cost}, with value $+\infty$ for singular
+blocks. The finite minimum commutes with this increasing limit
+by testing any threshold strictly below the limiting minimum.
+The supremum over $U$ commutes with the supremum over $t>1$.
+Consequently, writing $\mathcal F(n,m)$ for the supremum over $U$
+of this limiting minimum, the limiting ratio is $m(k+1)/\mathcal F(n,m)$.
+A bound $\mathcal F(n,m)=O(m(k+1)/\sqrt{\min(k,m)})$ would close
+the order question. The rank-three argument alone gives \eqref{basisbound}.
+Transposing the row frames in Corollary~\ref{limiting} gives
+$\mathcal F(4,2)=3+\sqrt5$.
+
+For example, when $m=2$ and $3\mid n$, repeat each of three planar
+unit vectors at angles $0,2\pi/3,4\pi/3$ exactly $n/3$ times, scaling
+by $\sqrt{2/n}$. The columns are orthonormal and every independent
+pair has trace $4/n$ and determinant $3/n^2$ in its row Gram matrix.
+Thus $\mathcal F(n,2)=4n/3$ by \eqref{basisbound}. This illustrates a
+limitation of the exchange step and gives a sharp constant for that
+boundary family.
+
+\section{When is the volume mean attainable in higher dimension?}
+\label{high}
+We return to $K=I+sP$ with $s=t-1>0$ and arbitrary $1\le r,k<n$.
+The bound in \eqref{both} concerns the worst spectrum. Here the question
+is which two-level spectra individually have $x_k=y_k$. Put
+$\kappa=\min(k,m)$, $h=\min(r,n-r)$, and $\alpha=r/n$. A real
+equiangular tight frame (ETF) here consists of $n$ unit vectors in
+$\R^r$ with constant absolute inner products off the diagonal and frame
+operator $(n/r)I_r$.
+
+\begin{theorem}\label{general}
+Equality $\opt(t)=\vol(t)$ is independent of the choice of $t>1$.
+It holds exactly in the following cases.
+\begin{enumerate}
+\item $\kappa=1$ or $h=1$.
+\item $\kappa=2$, $h\ge2$ and a real ETF of $n$ vectors in $\R^r$ exists.
+\end{enumerate}
+In the second case the projections attaining equality are exactly the
+Gram matrices of those frames scaled by $r/n$. In all equality cases
+the common optimum is
+\begin{equation}\label{volume}
+ (k+1)\frac{e_{k+1}}{e_k},\qquad
+ e_k=\sum_i\binom ri\binom{n-r}{k-i}t^i ,
+\end{equation}
+where the same expansion with $k+1$ in place of $k$ gives $e_{k+1}$,
+and out-of-range binomial coefficients are zero.
+\end{theorem}
+
+We prove a quantitative statement first. It transfers the error gap to
+deviations of the principal minors of $P$. The key is to differentiate
+with $P$ fixed, including when the given $P$ maximizes the minimum at
+the particular value of $t$.
+
+\subsection{From error to inclusion probabilities}
+Write $\pi_S=d_S/e_k$, $\pi[J]=\sum_{S\supseteq J}\pi_S$ for the
+size-$k$ law and $\Delta=\vol(t)-m_k(K)$. A prime denotes a $t$-derivative.
+Diagonalizing $P_S$ in $K_S=I+sP_S$ gives
+$s\,d'_S/d_S=k-\tr K_S^{-1}$. By \eqref{trace} the error equals
+$n+rs-k-ts\,d'_S/d_S$. Subtract its mean to obtain
+\begin{equation}\label{score}
+ ts\,\pi'_S=\pi_S(\vol(t)-E_K(S)),\qquad
+ |\pi[J]'|\le\delta:=\Delta/(ts).
+\end{equation}
+Indeed the total positive part of the signed derivatives is at most
+$\Delta/(ts)$, and their sum is zero.
+
+For $|J|=j\le\min(\kappa,h)$ the inclusion probability has the triangular
+expansion
+\begin{align}
+ \pi[J]&=\sum_{\ell=0}^j b_{j\ell}
+       \sum_{\substack{L\subseteq J\\|L|=\ell}}\det P_L ,
+       \qquad \det P_\varnothing=1,\label{incl}\\
+ b_{j\ell}&=\frac{s^\ell}{e_k}
+       [z^{k-j}](1+tz)^{r-\ell}(1+z)^{n-r-j}.\label{coeff}
+\end{align}
+To verify this, form $\det(I+K(zI+X))$, with $X$ diagonal in
+indeterminates $x_i$ supported on $J$. The coefficient of
+$z^{k-j}\prod_{i\in J}x_i$ is $e_k\pi[J]$ by the principal-minor
+expansion. Factoring $I+zK$ gives the same coefficient by taking
+$[z^{k-j}]$ of
+\[
+ (1+tz)^r(1+z)^{n-r}
+ \det\left((K(I+zK)^{-1})_J\right).
+\]
+Since $K(I+zK)^{-1}=(I+sP/(1+tz))/(1+z)$,
+expansion proves \eqref{incl}.
+
+\begin{lemma}\label{positive}
+For $1\le j\le\min(\kappa,h)$ one has $b'_{jj}>0$.
+\end{lemma}
+\begin{proof}
+Remove $j$ pairs $(1,t)$ from the spectrum, lowering the elementary
+symmetric index by one each time. Then $1/b_{jj}$ is the product of the
+$j$ ratios
+\[
+ \frac{e_a(\mu,1,t)}{s\,e_{a-1}(\mu)}
+   =\frac{1+t+e_a(\mu)/e_{a-1}(\mu)+t\,e_{a-2}(\mu)/e_{a-1}(\mu)}{t-1},
+\]
+where $\mu$ is the remaining list at that step, $a=k,k-1,\ldots,k-j+1$,
+and out-of-range elementary polynomials vanish. At each step
+$0\le a-1\le|\mu|$ by $j\le \kappa$. Each ratio is positive and has strictly
+negative derivative.
+
+Here are details of the derivative assertion. For positive inputs,
+$g_i=e_i/e_{i-1}$ is coordinatewise nondecreasing for $1\le i\le|\mu|$.
+Differentiation in one coordinate gives a numerator
+$e_{i-1}^2-e_i e_{i-2}$ evaluated on the other coordinates. This is
+nonnegative by the log-concavity proved in Lemma~\ref{mass}.
+Since $g_i$ is homogeneous of degree one, $g_i(\mu)/t$
+is nonincreasing as each entry of $\mu/t$ is nonincreasing.
+Consequently $g_a(\mu)/s$ and $t/(s g_{a-1}(\mu))$ are nonincreasing
+whenever present. A term with zero numerator is simply omitted.
+Finally $(1+t)/s$ has strictly negative derivative. This proves the
+assertion and the lemma.
+\end{proof}
+
+Set $\bar p_j=\binom rj/\binom nj$ and define recursively
+\begin{equation}\label{recur}
+ L_j=\frac{1+\sum_{\ell=1}^{j-1}
+             \binom j\ell |b'_{j\ell}|L_\ell}{b'_{jj}}.
+\end{equation}
+These are finite positive numbers depending only on the
+parameters. The next estimate controls each principal minor by the deficit
+relative to the volume mean.
+\begin{proposition}[Stability of principal minors]\label{stabilityprop}
+For every rank-$r$ orthogonal projection $P$,
+\begin{equation}\label{stability}
+ \left|\det P_J-\bar p_j\right|\le L_j\delta
+ \quad (1\le j=|J|\le \min(\kappa,h)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The number $\bar p_\ell$ is the average principal $\ell$-minor of $P$ by
+$\det(I+zP)=(1+z)^r$. Averaging $\pi[J]$ over all $j$-subsets gives
+$\binom kj/\binom nj$, independent of $t$. Subtract the derivative of
+this average from the derivative of \eqref{incl}. Each minor in the inner
+sum is now centered at its average by counting supersets. Isolate the
+term $b'_{jj}(\det P_J-\bar p_j)$, use \eqref{score}, and apply induction.
+This proves \eqref{stability}.
+\end{proof}
+
+\subsection{Frames, signs and equality}
+\begin{proof}[Proof of Theorem~\ref{general}]
+At equality choose an attaining projection by compactness. We have
+$\Delta=0$, so \eqref{stability} forces $P_{ii}=\alpha$. If $\kappa,h\ge2$
+it also forces
+\begin{equation}\label{off}
+ P_{ij}^2=\alpha^2-\bar p_2=
+ \beta:=\frac{\alpha(1-\alpha)}{n-1}\qquad (i\ne j).
+\end{equation}
+Factoring $P=U^\top U$ with $UU^\top=I_r$ and dividing the columns by
+$\sqrt\alpha$ gives precisely the ETF condition. Conversely, scaling
+the Gram matrix of such a frame gives a projection with these entries.
+For $k=2$, its two by two blocks have constant trace and determinant,
+so \eqref{trace} makes all errors equal. For $n-k=2$, apply \eqref{schur}
+and use $K^{-1}=I-(s/t)P$ to reach the same conclusion.
+
+If $h=2$ and $\kappa\ge3$, \eqref{off} would give $n\ge6$ equiangular lines
+in dimension two by passing to $I-P$ when needed. In dimension $h$ at
+most $h(h+1)/2$ such lines with distinct directions exist. In fact, for
+unit representatives $v_i$ the Gram matrix of $v_iv_i^\top$ in the
+symmetric matrices has diagonal one and constant off-diagonal
+$\gamma<1$, hence is positive definite. Distinctness here follows from
+$\beta<(h/n)^2$ when $h>1$.
+
+If $h,\kappa\ge3$, the three by three minors must also agree. The only
+variable term in their determinant expansion is
+$2P_{ij}P_{jk}P_{ki}$. Thus all triangle products have the same sign.
+By switching signs using edges from vertex $1$, all off-diagonal signs
+can be made simultaneously positive or simultaneously negative. More
+explicitly, if the common triangle sign is $\sigma$, take the first
+switch equal to $1$ and the others equal to
+$\sigma\,\operatorname{sgn}(P_{1i})$. In the positive case $P$ and in
+the negative case $I-P$ becomes entrywise positive. An entrywise
+positive projection has rank one. Indeed it fixes a positive vector
+$u$ obtained by applying it to the all-ones vector. If it fixes $v$,
+then $(\max_i v_i/u_i)u-v$ is nonnegative and has a zero entry.
+Positivity forces this fixed vector to vanish. This contradicts $h\ge3$.
+
+Finally, applying the constant-diagonal construction of
+Section~\ref{basic} to a rank-$r$ projection gives diagonal $\alpha$.
+For $\kappa=1$, constant diagonal suffices by \eqref{trace}
+or \eqref{schur}. For $h=1$, take $P=uu^\top$ or $I-uu^\top$ with
+$u_i=1/\sqrt n$. Permutation symmetry suffices for every $k$.
+Equation \eqref{volume} follows by expanding $\det(I+zK)$.
+\end{proof}
+
+\subsection{An example in dimension six}
+Take $n=6,r=3$. Index a symmetric zero-diagonal matrix $W$
+by $\infty$ and the vertices of a five-cycle. The entries joining $\infty$
+to the cycle are $1$. Among cycle vertices the edges are $1$ and the
+nonedges $-1$. Each row has squared norm $5$. The cycle rows have
+two positive and two negative cycle entries. Two distinct cycle rows
+have inner product $-1$ on the cycle, by checking distances one and two.
+Thus $W^2=5I$ and $P=(I+W/\sqrt5)/2$ is a rank-three projection
+satisfying \eqref{off}. It follows that
+\[
+ F_{6,3,2}(t)=\frac{1+9t+9t^2+t^3}{1+3t+t^2},
+ \qquad F_{6,3,4}(t)=V_{6,3,4}(t),\qquad
+ F_{6,3,3}(t)<V_{6,3,3}(t).
+\]
+
+\section{Quantitative bounds beyond dimension four}\label{boundssec}
+Write $G=\vol(t)-\opt(t)$. With $\alpha,\beta,s,\kappa,h$ as above, set
+$B_0=2L_1+L_2$ when $\kappa,h\ge2$.
+
+\begin{proposition}\label{bounds}
+For every two-level spectrum,
+\begin{align}
+ \opt(t)&\ge n+rs-k(t+1)+\frac{tk}{1+s\alpha},\label{low}\\
+ 0\le G&\le \frac{k s^2\alpha(1-\alpha)}{1+s\alpha}.\label{up}
+\end{align}
+If $\kappa,h\ge2$ and $n>h(h+1)/2$, then
+\begin{equation}\label{rankgap}
+ G\ge ts\,\frac{h(h-1)}{n^2(n-1)B_0}.
+\end{equation}
+If $\kappa,h\ge3$, then
+\begin{equation}\label{trianglegap}
+ G\ge ts\min\left\{\frac{\beta}{2B_0},
+ \frac{2(\beta/2)^{3/2}}{L_3+6L_1+3B_0}\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a constant-diagonal projection, the eigenvalues of $P_S$ belong
+to $[0,1]$ by compression, and their average is $\alpha$. The convex
+function $1/(1+sx)$ on this interval lies below its endpoint chord
+$1-sx/t$. Inserting Jensen's lower bound into \eqref{trace} gives
+\eqref{low}. The chord gives an upper bound on every error of the same
+matrix, hence also on its volume mean. Subtraction gives \eqref{up}.
+
+For the two lower bounds take a maximizer, so $\delta=G/(ts)$.
+By \eqref{stability},
+\[
+ |P_{ii}-\alpha|\le L_1\delta,\qquad
+ |P_{ij}^2-\beta|\le B_0\delta\quad (i\ne j).
+\]
+The latter uses $P_{ij}^2=P_{ii}P_{jj}-\det P_{\{i,j\}}$ and the bound
+$0\le P_{ii}\le1$. Choose $T=P$ or $I-P$ of rank $h$. The matrix
+$(T_{ij}^2)_{ij}$ has rank at most $h(h+1)/2$ by the symmetric
+outer-product argument above. It differs entrywise by at most
+$B_0\delta$ from the matrix with diagonal $(h/n)^2$ and off-diagonal
+$\beta$. The latter matrix has least eigenvalue
+$(h/n)^2-\beta=h(h-1)/(n(n-1))$. Testing on a unit null vector of the
+former and bounding the perturbation by its Frobenius norm
+$nB_0\delta$ proves \eqref{rankgap}.
+
+For \eqref{trianglegap} we may assume $B_0\delta<\beta/2$. All off-diagonal
+magnitudes then exceed $\sqrt{\beta/2}$. Both signs of triangle products
+occur, since otherwise switching and the positive-projection argument
+would imply $h=1$. In any three by three determinant, the part excluding
+the doubled triangle product differs from $\alpha^3-3\alpha\beta$
+by at most $(6L_1+3B_0)\delta$. Indeed the diagonal product contributes
+at most $3L_1\delta$, and each of the three subtracted terms contributes
+at most $(L_1+B_0)\delta$. Compare two triples with opposite signs.
+Their doubled products differ by at least $4(\beta/2)^{3/2}$ and their
+determinants differ by at most $2L_3\delta$. This gives the stated bound.
+\end{proof}
+
+These estimates are explicit even when the optimizer is unknown.
+For example, \eqref{rankgap} and \eqref{low} give
+$308/232845\le V_{5,2,2}(2)-F_{5,2,2}(2)\le12/133$.
+The constants need not be sharp. The Schur formula and $K^{-1}\preceq I$
+give $\vol(t)\ge n-k$. Thus $\opt(t)/\vol(t)=1-O((t-1)^2)$ as
+$t\downarrow1$ for fixed dimensions, with the order attained in
+dimension four. For fixed $t$ and $k=o(n)$ the efficiency tends to one
+uniformly in $r$, since $1-\opt/\vol\le k(t-1)^2/(4(n-k))$.
+This uniform conclusion uses fixed contrast. In Section~\ref{levelssec}
+the contrast instead diverges along the sequence giving the sharp
+constant in \eqref{sharp}.
+
+\section{Computations and formal verification}\label{verification}
+\subsection{Two-level computations}
+The examples below reproduce the structure in Section~\ref{levelssec}.
+Use the parameters $A,C$ of \eqref{params} and $s=t-1$.
+A coordinate chart for the row plane is given by
+\[
+ \begin{pmatrix} M&0&a&b\\0&M&c&d\end{pmatrix}.
+\]
+One can relabel a largest absolute minor to be first and row-reduce
+the corresponding block. Column signs and signs of the basis vectors
+can make $a,b,c$ nonnegative, since their three positions form a tree
+on two row and two free-column indices. Then $|a|,|b|,|c|,|d|\le M$
+and $|ad-bc|\le M^2$. The search in \code{code/discover.py} tests
+integer grid points in these charts, using squared minors divided
+by the sum of all six squares. This normalization holds because a change to an
+orthonormal row basis multiplies every minor by the same determinant.
+For $M=14$ there are $93\,558$ points, including boundary duplicates.
+For $t=2$ a winning tuple in complementary order is
+$(196,-196,196,-196,-168,0)$. The grid alone has no global error guarantee.
+
+The same script refines the pattern $(u,0,1,1,1,1)$ of proportional
+\emph{squared} minors. This pattern is realizable by \eqref{frame}
+using $a=1/(4+u)$ and $b=u/(4+u)$. For $0\le u\le2$ the two competing
+errors are
+\[
+ \frac{4(t+1)+2tu}{4+tu},\qquad
+ \frac{t(t+1)(4+u)}{t(4+u)+(t-1)^2}.
+\]
+The reverse exceptional pair gives $t+1+su/(4t+u)$, at least $t+1$.
+The first displayed function decreases, the second increases, and the
+solution is interior since $0<C/A<2$. Bisection with rational arithmetic
+for 120 steps brackets their crossing. Table~\ref{tab} encloses the
+second function at the crossing by evaluating it at both endpoints and
+rounding outward. The proof identifies the crossing with the optimum.
+
+\begin{table}[ht]
+ \centering\small
+ \caption{Certified enclosures for the two-level optimum and efficiency.}\label{tab}\smallskip
+ \begin{tabular}{rll}
+ \toprule
+ $t$ & $F(t)$ & $\rho(t)$\\
+ \midrule
+ $2$ & $[2.716515138991,2.716515138992]$ & $[0.980963800191,0.980963800192]$\\
+ $10$ & $[4.287510307831,4.287510307832]$ & $[0.915968111218,0.915968111219]$\\
+ $100$ & $[5.116959903848,5.116959903849]$ & $[0.878242573596,0.878242573597]$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Independent arithmetic checks.}
+The script \code{code/verify.py} uses rational $q$ in \eqref{factored}.
+Writing $Y=y^2$, $Z=z^2$ in \eqref{frame}, the projection is rational
+after similarity by $\diag(1,1,\sqrt{YZ},\sqrt{YZ})$. Diagonal similarity
+commutes with restriction, inversion of principal blocks, and construction
+of the residual, with the appropriate row and column scalings. Trace
+and principal determinants are invariant. This permits exact direct
+checks of the original matrix products, the complementary inverse and
+the weighted mean at seven parameter values. The file \code{code/gaps.py}
+evaluates the higher-dimensional estimates and checks their consistency
+on $1\,140$ tuples, rounding the square root in \eqref{trianglegap} downward.
+All three scripts use only integer and rational arithmetic.
+
+\subsection{Search over arbitrary spectra}
+We used a reproducible search over rotations to test the spectral
+hypothesis. Each trial enumerates all complementary subsets. With
+$k=2$, the spectrum $(10^4,5000,1.06,1.03)$ produced a sampled
+ratio of about $1.1591$, exceeding the sharp constant $1.1459$.
+This diagnoses a missed rotation. The best sampled minimum is a
+lower estimate of $x_k$, so division yields an upper estimate of the
+ratio in exact arithmetic. Floating-point trials have no certification
+role. The separate integer checks use a rational value below $p_0$
+on $123\,590$ test cases, and the symbolic certificate proves the
+sign conditions over the full ordered cone.
+The search in \code{code/search.cpp} covers every selection size
+through dimension nine, with seven profiles at each size.
+The script \code{code/exchange.py} checks the determinant identity
+\eqref{cost} on $2\,722$ invertible bases and tests the enlargement
+estimate on $34$ rational examples.
+
+\subsection{Lean proofs}
+The library \code{Nystrom} uses $\mathrm{Fin}\,4$ with indices $0,1,2,3$.
+The spectral condition is the orthogonal orbit in the question, and
+positive definiteness is Mathlib's \code{Matrix.PosDef}. The main theorem
+\code{Nystrom.exact\_result} proves that $F(t)$ in \eqref{formula} is the
+greatest minimum over the prescribed positive definite matrices and the
+supremum over rotations. It also proves the mean and strict ratio
+statements. The following declarations describe the rest of the check.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declarations in \code{Nystrom} & Content\\
+\midrule
+\code{minimum}, \code{units}, \code{schur} & All six choices, inverses, block and trace identities\\
+\code{affine}, \code{plane\_of\_ortho}, \code{block\_data} & Projection and minor reduction\\
+\code{upper}, \code{witness\_spec}, \code{classification} & Both bounds and Proposition~\ref{pattern}\\
+\code{uniqueness}, \code{five\_ties} & Signed permutations and the five optimal choices\\
+\code{elementary}, \code{normalizer}, \code{mean} & Polynomials, weights and expectation\\
+\code{compact}, \code{continuous\_best}, \code{existence} & Independent existence proof\\
+\code{decreasing}, \code{limit\_one}, \code{limit\_infty} & Monotonicity and limits\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Lean library \code{TR03} uses real matrices and the pinned
+Mathlib version in the repository. The theorem \code{sharp42} proves
+the exact supremum in \eqref{sharp} using the six-pair encoding of
+\code{Nystrom}. The theorem \code{ratio\_bound} proves strictness.
+For general dimensions \code{X} and \code{R} take arguments $k,m$,
+and an indexing is a bijection from the disjoint union of sets of
+sizes $k,m$ to the coordinate set. This enumerates each subset with
+all orders of its two parts. The definitions use only a finite
+prefix of a positive sequence, so any finite spectrum is allowed.
+The two encodings in dimension four agree by their definitions
+as mathematical optimizations. There is no Lean lemma translating
+between them.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.35\linewidth}p{.58\linewidth}@{}}
+\toprule
+Lean declarations in \code{TR03} & Conclusions checked\\
+\midrule
+\code{general\_schur}, \code{maximumX} & Identity \eqref{schur} and attainment on the real orbit\\
+\code{bounded}, \code{oneColumn}, \code{omit\_one} & Least upper bound, $1\le R_{n,k}\le m$ and both endpoint ratios\\
+\code{threshold}, \code{arbitrary} & Simultaneous six-pair construction for all positive eigenvalues\\
+\code{mass}, \code{dyadic}, \code{complement} & Counting, enlargement and the two possible mass estimates\\
+\code{transfer\_all}, \code{transfer\_R} & Theorem~\ref{transfer}, including its interval hypothesis\\
+\code{rankThree}, \code{exchange} & The spectral inequality and Lemma~\ref{exchange} for weights satisfying \eqref{link}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Scope of the written proofs}
+The translation from eigenvalue multisets to orthogonal orbits,
+the expansion near $t=1$, Corollary~\ref{limiting}, and the
+two-level results of Sections~\ref{high}--\ref{boundssec} have
+written proofs. The same applies to the general volume expectation,
+the $k+1$ estimate, the application of Lemma~\ref{exchange} to frames
+and their spectral limits, and the probabilistic input in
+Appendix~\ref{prior}. Thus Lean proves the transfer theorem including
+its stated hypothesis. The full pair of bounds \eqref{both} also uses
+the written arguments.
+
+The build uses Lean 4.37.0-rc1 and Mathlib revision \code{31ce06ea}.
+The audit checks all project declarations, allowing only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. No numerical trial or
+external solver is a premise of the formal proofs.
+
+\appendix
+\section{Checking the probabilistic input on the required interval}\label{prior}
+For reproducibility we give a direct specialization of Holden's
+method \cite{holden}. On $4m\le n<8m$ no repetition of Gaussian rows,
+grouping, or second rectangular case is needed. This appendix supplies
+a written proof of the hypothesis of Theorem~\ref{transfer} with
+$C=3C_0$. The prior $C_0\sqrt k$ bound outside this interval is
+cited separately.
+
+Scale to $e_{k+1}/e_k=1$, order $\lambda$ decreasingly, and set
+$s=\sqrt m$, $\tau=\sum_{i>k}\lambda_i\ge1$. If $\tau\ge s/16$
+the tail bound suffices. Otherwise let $q$ count the first $k$ entries
+below $s$. Under the law proportional to the product of $k$ eigenvalues,
+an index $i$ is absent with probability at least $1/(1+\lambda_i)$,
+by deletion as in Lemma~\ref{mass} applied to $e_{k+1}/e_k$.
+The inclusion probability is at most $\lambda_i e_{k-1}/e_k\le\lambda_i$.
+The expected number absent among the first $k$ equals the expected
+number present after them, so
+\[
+ q\le(s+1)\tau<m/8,\qquad q+s\le3s\tau .
+\]
+Write $d=m+q$ and $\sigma=(\lambda_{k-q+1},\ldots,\lambda_n)$.
+Consider a limiting covariance with the first $k-q$ eigenvalues
+infinite. For an $n$-by-$d$ isometry $U$ the limiting precision is
+$U\diag(\sigma)^{-1}U^\top$. A singular size-$m$ block costs infinity.
+If one orientation has all limiting costs at least $b$, the actual
+costs are at least $sb/(s+b)$. Indeed the added precision is bounded
+by $I/s$, and for positive inverse eigenvalues $z_i$ the regularized
+trace is at least $s\sum z_i/(s+\sum z_i)$. A singular block gives
+at least $s$ directly. We will obtain $b\ge(k+1)/(C_0s)$.
+This target is at most $s$, so the finite loss is at most a factor two.
+
+Use constants
+\[
+ \delta=e^{-256},\quad a=2^{-20}\delta,\quad
+ \eta=\delta a,\quad A=256/\eta,\quad \eps=e^{-2048}.
+\]
+Define $h=\max_{1\le u\le m}u/\sum_{i\le q+u}\sigma_i^{-1}$.
+By equalizing the diagonal of the limiting precision on the
+first $k+u$ positions we obtain at least $u$ retained diagonal
+entries there and a cost at least $(k+1)h$ for the maximizing $u$.
+Thus $h\ge b_0=\tau/[A(q+s)]$ suffices. Otherwise cap every
+$\sigma_i$ at $b_0$, a change that can only decrease the costs.
+The mass $\tau'$ of the last $m$ capped entries is at least
+$\tau-qh$. To see this let $u$ count the last $m$ entries above $h$.
+For $u>0$,
+\[
+ \sum_{i=q+1}^{q+u}(1/h-1/\sigma_i)\le
+ \sum_{i=1}^q1/\sigma_i\le q/\sigma_{q+1}.
+\]
+Multiplying each nonnegative summand by $\sigma_i\le\sigma_{q+1}$
+bounds the discarded mass at cap $h$ by $qh$. Therefore
+$m\ge\tau'/b_0\ge(A-1)(q+s)$, in particular $m\ge 2^{20}$.
+
+\subsection*{Simultaneous Gaussian estimates}
+For an $R$-by-$l$ standard Gaussian matrix $G$ with $l\le R/2$,
+\begin{equation}\label{net}
+ \Pr\{G^\top G\not\succeq\delta R I\}\le3e^{-60R}.
+\end{equation}
+Indeed $1/4$-nets on both spheres have sizes at most $9^R$ and $9^l$
+by disjoint ball packing. Approximating two maximizing unit vectors
+shows that norm above $32\sqrt R$ forces a net bilinear form above
+$16\sqrt R$ in absolute value, with total probability at most
+$2\cdot9^{2R}e^{-128R}\le2e^{-123R}$. On the remaining event a
+singular value below $\sqrt{\delta R}$ forces some vector in a
+$\sqrt\delta/32$-net to have squared image length at most $4\delta R$.
+The chi-square exponential moment gives probability at most
+$(65/\sqrt\delta)^l(4e\delta)^{R/2}\le e^{-60R}$.
+
+For an $m$-by-$(m+q)$ standard Gaussian $W$ we claim
+\begin{equation}\label{small}
+ \Pr\{\invtr{I+WW^\top}<T_0\}\le 8e^{-50m},
+ \qquad T_0=am/(q+s).
+\end{equation}
+If $q=0$ first append one column, decreasing the cost. Write
+$v=\max(1,q)$, $R=m+v$ for the resulting excess and width, keeping
+the original $T_0$. For $v\ge1$ the density of $H=WW^\top$ on the
+positive cone is proportional to
+$(\det H)^{(v-1)/2}\exp(-\tr H/2)$. One verification is to substitute
+$H\mapsto CHC^\top$ in its Laplace integral. The Jacobian is
+$|\det C|^{m+1}$ by diagonalization of the positive factor of $C$.
+The density is integrable by exponential decay and the nonnegative
+determinant power. Taking $C=(I+2D)^{-1/2}$ gives normalized transform
+$\det(I+2D)^{-R/2}$ at $D\succeq0$, identical to the Gaussian product
+transform. Uniqueness identifies the law. Translation $H\mapsto H+I$
+therefore bounds the desired probability by $e^{m/2}$ times the
+unregularized probability.
+
+For the latter append an independent $m$-by-$p$ Gaussian $Z$,
+$p=\lceil32s\rceil$. Conditional on $W$ the least squared Frobenius
+norm solving $WX=-Z$ has mean $p\tr(H^{-1})$. Thus on the small
+trace event this norm squared is at most $2pT_0$ with conditional
+probability at least $1/2$. By orthogonal invariance the kernel of
+$[W\ Z]$ has the law of the column span of independent Gaussian
+blocks $G,B$ stacked vertically, with $R,p$ rows respectively and
+$p+v$ columns. Solutions correspond to $X=GY$, $BY=I_p$.
+On the good event in \eqref{net},
+$\|X\|_F^2\ge\delta R p^2/\|B\|_F^2$ by taking the trace of $BY$.
+Here $p+v\le R/2$ and $p+v\le34(q+s)$. The resulting threshold
+$\delta Rp/(2T_0)$ for $\|B\|_F^2$ is more than three times its
+$N=p(p+v)\ge1024m$ degrees of freedom. The chi-square tail is at
+most $\exp[-N(2-\log3)/2]\le e^{-400m}$. Including the factor two,
+\eqref{net} and the translation proves \eqref{small}.
+
+Draw an $n$-by-$d$ Gaussian $G$. Since $d<n/2$, \eqref{net} and
+\eqref{small} for all $m$-row choices simultaneously fail with
+probability at most $3e^{-60n}+8\cdot 2^n e^{-50m}<1$.
+Fix a successful realization with full row rank on all these choices.
+Normalize $U=G(G^\top G)^{-1/2}$. For each restriction write
+$U_J=LDR^\top$ in thin singular value form, with positive diagonal
+$D$ and $R^\top R=I_m$. Since
+$U_J U_J^\top\preceq G_J G_J^\top/(\delta n)$,
+\[
+ M=(n^{-1}I+(1-n^{-1})D^2)^{-1}\preceq D^{-2},
+ \qquad \|M\|\le n,\qquad \tr M\ge\eta nm/(q+s).
+\]
+The last inequality follows by bounding the regularized row Gram
+matrix by $(I+G_JG_J^\top)/(\delta n)$ before inversion.
+
+\subsection*{One common rotation}
+We detail the concentration step to make clear how the rotation
+precedes subset selection. For positive semidefinite $m$-by-$m$
+matrices $B,M$ with $u=\tr B/\|B\|$, $v=\tr M/\|M\|$ both at least
+$16$, Haar $O\in O(m)$ satisfies
+\begin{equation}\label{haar}
+ \Pr\{\tr(BOMO^\top)\le\eps\tr B\tr M/m\}\le e^{-3uv}.
+\end{equation}
+Normalize the two norms to one and consider the negative exponential
+moment at parameter $m/\eps$. Scaling down to integer traces increases
+the moment. The cube sliced by an integer sum has only zero-one
+vertices, since two fractional entries admit an opposite perturbation.
+Spectral decomposition and convexity in each matrix thus bound the
+moment by that of two projections. Reduce their ranks to at most
+$\lfloor m/2\rfloor$ and halve the smaller, rounding down.
+Nested subprojections increase the moment. The ranks $P,Q$ now satisfy
+$P\ge2Q$ and $PQ\ge uv/128$ since flooring, capping and halving
+lose factors at most $2^2,3^2,3$.
+
+Reveal the $Q$ orthonormal columns successively. Conditional on the
+past, a new column is uniform on a sphere in dimension $D\ge m-Q+1$.
+The fixed $P$-space contains a subspace of dimension $l=P-Q$
+orthogonal to the previous columns. The squared projection onto that
+subspace has beta parameters $l/2,(D-l)/2$ by Gaussian normalization.
+Its negative exponential moment is at most
+\[
+ \frac{\Gamma(D/2)}{\Gamma((D-l)/2)}
+       (\eps/m)^{l/2}\le(\eps/2)^{l/2}.
+\]
+The first bound drops a factor at most one from the beta integral
+and extends to the positive half-line. The second uses
+$(\log\Gamma)'(x)\le\log x$ by Jensen's inequality for the logarithm
+of a gamma variable. Multiplying conditional bounds yields
+$(\eps/2)^{uv/512}$. Markov's inequality costs $e^{uv}$, giving
+\eqref{haar}.
+
+For the capped diagonal $S$ rotate $U$ on the right by a Haar
+$d$-dimensional rotation $O$. The limiting cost at $J$ becomes
+$\tr(D^{-2}B)$ with $B=(R^\top O S^{-1}O^\top R)^{-1}$.
+Compression interlacing gives $\tr B\ge\tau'$ and $\|B\|\le b_0$.
+The law of $B$ is invariant under orthogonal conjugation by extending
+any rotation on the columns of $R$ by the identity. Thus one may
+insert an independent Haar conjugation, apply \eqref{haar}
+conditionally, and remove it in law. Here
+$u\ge(A-1)(q+s)$ and $v\ge\eta m/(q+s)$, so both are at least $16$
+and $uv\ge\eta(A-1)m>250m$. A union bound over at most $2^n$ choices
+gives one rotation with every limiting cost at least
+\[
+ \eps\tau'\eta n/(q+s)\ge\eps\eta n/(6s)
+ \ge(k+1)/(C_0s).
+\]
+This proves the claimed input, including the finite-spectrum step.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments. No
+independent human peer review is claimed. The accompanying research
+log describes the searches and their limitations.
+
+\begin{thebibliography}{99}\small
+\bibitem{simons}
+N. Amsel et al., \emph{Linear Systems and Eigenvalue Problems:
+Open Questions from a Simons Workshop}, \arxiv{2602.05394v3}
+(2026), \S4.2, Problem 4.7.
+\bibitem{horn}
+J. Antezana, P. Massey, M. Ruiz and D. Stojanoff,
+\emph{The Schur--Horn theorem for operators and frames with prescribed
+norms and frame operator}, \arxiv{math/0508646}.
+\bibitem{bp}
+B. G. Bodmann and V. I. Paulsen, \emph{Frames, graphs and erasures},
+\arxiv{math/0406134}.
+\bibitem{torus}
+M. Behr, \href{https://github.com/maximilianbehr/OpenTorus/blob/main/examples/simons-eigenvalue-problems/notes.md}{OpenTorus, Simons workshop examples},
+Problem 4.7, experiment proposal, consulted December 2026.
+\bibitem{ra07}
+M. J. Colbrook and G. Stepaniants,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-07/README.md}{OpenProblemsInNLA, RA-07},
+discrete convexity of the expected error of volume-sampled subsets, 2026.
+\bibitem{catalogue}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/TR-03/README.md}{OpenProblemsInNLA, TR-03},
+problem statement and partial resolution records, September 2026.
+\bibitem{dkm}
+M. Derezi\'nski, R. Khanna and M. W. Mahoney,
+\emph{Improved guarantees and a multiple-descent curve for Column
+Subset Selection and the Nystr\"om method}, NeurIPS (2020), \arxiv{2002.09073}.
+\bibitem{drvw}
+A. Deshpande, L. Rademacher, S. S. Vempala and G. Wang,
+\href{https://theoryofcomputing.org/articles/v002a012/}{Matrix approximation and projective clustering via volume sampling},
+Theory of Computing \textbf{2} (2006), 225--247.
+\bibitem{fl}
+M. Fornace and M. Lindsey,
+\emph{Column and row subset selection using nuclear scores:
+algorithms and theory for Nystr\"om approximation, CUR decomposition,
+and graph Laplacian reduction}, \arxiv{2407.01698}.
+\bibitem{one}
+S. Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-tr03-2026-09-12/one-column.tex}{TR-03 one-column note}, 12 September 2026.
+\bibitem{holden}
+S. Holden, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-further-2026-09-14/TR-03/manuscript.tex}{TR-03 all-spectrum manuscript},
+14 September 2026, Theorem 1.1 and supporting lemmas. AI-assisted repository submission.
+\bibitem{hp}
+R. B. Holmes and V. I. Paulsen,
+\href{https://doi.org/10.1016/j.laa.2003.07.012}{Optimal frames for erasures},
+Linear Algebra Appl. \textbf{377} (2004), 31--51.
+\bibitem{ko}
+I. Kozyrev and A. Osinsky, \emph{Subset selection for matrices by volume
+sampling}, \arxiv{2610.08576} (2026).
+\bibitem{kt}
+A. Kulesza and B. Taskar, \emph{Determinantal point processes for machine
+learning}, \arxiv{1207.6083}.
+\bibitem{mss}
+A. W. Marcus, D. A. Spielman and N. Srivastava,
+\emph{Interlacing Families III: Sharper Restricted Invertibility Estimates},
+\arxiv{1712.07766}.
+\bibitem{design}
+A. Nikolov, M. Singh and U. T. Tantipongpipat,
+\emph{Proportional Volume Sampling and Approximation Algorithms for
+A-Optimal Design}, \arxiv{1802.08318}.
+\bibitem{sun}
+B. Sun, \emph{Selecting $2\times2$ submatrices with optimally bounded
+inverses}, \arxiv{2611.34506} (2026).
+\end{thebibliography}
+\end{document}

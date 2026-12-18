@@ -1,0 +1,2 @@
+exact basis costs: 2722 of 2754 (singular sets skipped only in inversion)
+exact dyadic tests: 34
