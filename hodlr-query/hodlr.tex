@@ -1,0 +1,1122 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{url}
+\definecolor{ink}{RGB}{18,71,100}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Recursive refreshing and two-sided estimation for HODLR approximation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nf}[1]{\norm{#1}_{\F}}
+\newcommand{\noo}[1]{\norm{#1}_{\op}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\setlength{\emergencystretch}{2em}
+\title[Two-sided estimation for HODLR approximation]{Recursive refreshing and two-sided estimation\\ for HODLR approximation}
+\date{December 18, 2026.}
+\subjclass[2020]{65F55, 68Q25, 68W20}
+\keywords{Hierarchical matrices, randomized numerical linear algebra, matrix-vector queries}
+\begin{document}
+\begin{abstract}
+We give a nonadaptive upper bound of order
+$\min\{n,kL\log(2L)+kL/\eps+k/\eps^2\}$ for proper relative-error
+HODLR approximation with $n=2^L k$. A recursion on intervals of levels
+produces a constant-factor approximation. It uses masked two-sided estimates
+of the residual to prevent amplification between successive intervals.
+Near singular-value ties require more accurate estimates. We split each
+coefficient between two independent families of products. A tree inequality
+controls the leading eigenvalues of the resulting covariance, and a finite
+zero-sum game selects splits without access to the true covariance.
+Combined with Holden's lower bound this gives matching orders for
+$\eps\log(2L)\le 1$ and determines the scale of saturation. The general
+gap is at most logarithmic in the depth. The proof is mathematical, with
+selected components checked in Lean. The full query theorem remains
+outside the formal verification.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+A query on a single vector returns either $Av$ or $A^\T v$ for a fixed
+$A\in\R^{n\times n}$. We charge all columns of a batch separately.
+The order is $n=2^Lk$, $L\ge2$, $k\ge1$ integral, and $0<\eps<1/2$.
+Divide every diagonal square in half along both axes until the order is
+$k$. In $\HH_{n,k}$ the two off-diagonal squares at each division have
+rank at most $k$. The diagonal leaves are free. The objective in
+RE-03 \cite{re03} is the least worst-case budget $q_*$ of an adaptive
+randomized algorithm that always outputs $B\in\HH_{n,k}$ and satisfies
+\[
+ \Pr\{\nf{A-B}\le (1+\eps)\OPT(A)\}\ge0.99,\qquad
+ \OPT(A)=\min_{H\in\HH_{n,k}}\nf{A-H}
+\]
+for every fixed input. All computation is measurable, with exact real
+arithmetic. A separate quantity $q_{\rm na}$ restricts all queries to
+be drawn before any answers are seen.
+
+\begin{theorem}\label{thm:main}
+There are positive absolute constants $c,C$ such that
+\begin{align*}
+ c\min\{n,kL/\eps+k/\eps^2\}
+ &\le q_* \le q_{\rm na}\\
+ &\le C\min\{n,kL\log(2L)+kL/\eps+k/\eps^2\}.
+\end{align*}
+The lower bound is due to Holden \cite{holden}. The upper bound is the
+contribution of this note. Its sketch branch can attain
+$\E\nf{A-B}^2\le(1+\eps/50)\OPT(A)^2$.
+\end{theorem}
+\begin{corollary}\label{cor:regimes}
+For $\eps\log(2L)\le1$, both complexities have order
+$\min\{n,kL/\eps+k/\eps^2\}$, with absolute constants. In particular
+the transition at $\eps\asymp1/L$ is covered. Along any sequence with
+$L\to\infty$, $q_*=\Theta(n)$ holds precisely when
+$\eps=O(2^{-L/2})$. If $\eps 2^{L/2}\to\infty$ then $q_{\rm na}=o(n)$.
+\end{corollary}
+\begin{proof}
+Absorb the first term of the upper bound into the second in the given
+range. For the last two claims divide the estimates by $n$. The three
+uncapped upper terms become $L\log(2L)/2^L$,
+$(L/2^{L/2})/(\eps 2^{L/2})$ and $1/(\eps 2^{L/2})^2$.
+If $\eps 2^{L/2}$ is unbounded, take a subsequence tending to infinity.
+The converse follows from the lower bound.
+\end{proof}
+At constant accuracy the estimates leave $kL$ versus $kL\log(2L)$,
+also for $k=1$. No separation between adaptive and nonadaptive algorithms
+is claimed. The procedure uses very large finite computations, including
+a game with a number of strategies exponential or larger in the input
+dimension. Its purpose is to bound information complexity.
+
+\subsection{Context}
+Chen et al.\ \cite{chen} introduced randomly perforated generalized
+Nystr\"om peeling and obtained $O(kL^4/\eps^3)$ queries. Their accuracy
+lower bound has a dimension condition. Holden's September continuation
+\cite{holden} gives the lower bound in Theorem~\ref{thm:main} and the
+upper bound $O(kL^2/\eps+kL/\eps^2)$, each capped at $n$.
+Its two-stage proof retains $s\asymp k/\eps$ columns on each block and
+uses $\asymp L$ buckets on each of $\asymp L$ levels. The single final
+regression has design dimension $O(sL)$ and charges a column residual at
+each of $L-1$ levels. Its square-root error term scales as
+$\sqrt{kL/p}$ at regression width $p$. The new method replaces both
+steps. Related adaptive work \cite{bhatt} controls a tolerance relative
+to the whole input and chooses ranks. That objective does not imply
+the fixed-rank guarantee used here.
+
+\subsection{Geometry and algorithm}
+Merge the last split into free $2k$ diagonal leaves. Let $\B$ contain
+both ordered sibling rectangles $(I,J)$ at levels $1,\ldots,L-1$.
+The children at level $\ell$ have order $n/2^\ell$. Write $C_b=A_{I,J}$,
+$[C]_k$ for a best rank-at-most-$k$ truncation,
+$\tau(C)^2=\sum_{i>k}\sigma_i(C)^2$, and
+\begin{equation}\label{eq:opt}
+ O=\OPT(A)^2=\sum_{b\in\B}\tau(C_b)^2 .
+\end{equation}
+Indeed these rectangles together with the free leaves partition the entries,
+and all constraints are separate. An SVD gives each minimum \cite{ey}.
+Basis queries followed by these truncations give an exact optimum at cost $n$.
+Throughout, $a\lesssim b$ means $a\le C b$ with a universal constant
+which may change between uses. Write
+$|D|_{[j]}^2=\sum_{i\le j}\sigma_i(D)^2$ with zeros appended as needed.
+This norm is the largest Frobenius norm after a rank-at-most-$j$ orthogonal
+projection on the left. In particular it is subadditive and bounds the
+inner product with any rank-$j$ test of unit Frobenius norm, by projecting
+onto the test's column space.
+
+Here is the order of execution for a precision $0<\eta<1/2$.
+\begin{enumerate}
+\item Run Section~\ref{sec:pilot} to get $B_0$, with
+$\E\nf{R}^2\lesssim O$ for $R=A-B_0$.
+\item Set $p=\lceil C_0(kL/\eta+k/\eta^2)\rceil$.
+Apply Section~\ref{sec:shell} to $R$ and add $B_0$ on each block.
+Use the resulting estimates $D_b$ to select left and right singular
+spaces by Section~\ref{sec:cut}. Refit the free leaves with fresh probes.
+\item On selected spaces, run Sections~\ref{sec:split}--\ref{sec:test}
+to estimate residual coefficients. Add the known coefficients of $B_0$
+and truncate inside these spaces. On skipped blocks return $[D_b]_k$.
+\end{enumerate}
+Choose $\eta$ a sufficiently small absolute multiple of $\eps$.
+Use the exact branch if the designated budget reaches $n$. Every invocation
+on a residual uses the original products followed by subtraction.
+Stages have independent random seeds except when reuse is specified.
+
+\section{Operator norm estimates from two strips}\label{sec:shell}
+We will need estimates on many rectangles using the same sketches.
+A one-sided product can have high variance in a particular row direction.
+We group row and column directions by their positions in two empirical
+singular value lists and use the side with the later position.
+
+\subsection{Elementary Gaussian estimates}
+We give details to specify the dimension dependence. If $G$ has $p$
+independent standard Gaussian columns, then $G^\T/\sqrt p$ preserves
+squared lengths on a fixed $d$-dimensional subspace within factors
+$1/2$ and $2$ except with probability $2\exp(Cd-cp)$. The squared
+operator norm on this subspace has bounded second moment if $d\le Cp$.
+For fixed unit vectors the squared length has law $\chi^2_p/p$.
+The moment generating function $(1-2t)^{-p/2}$ and exponential Markov
+give a tail $2\exp[-cp\min(u^2,u)]$ for deviations larger than $u$.
+Apply this on a $1/4$-net of size at most $9^d$ and bound the norm of a
+symmetric form by twice its maximum absolute value on the net. The net
+bound follows by disjoint radius-$1/8$ balls and volume comparison,
+and the norm bound by expanding the difference of quadratic forms
+\cite{vershynin}. Integration gives also
+\begin{equation}\label{eq:cross}
+ \E\noo{P^\T X(GG^\T/p-\Id)Q}^2
+ \lesssim (d/p)\noo{P^\T X}^2
+\end{equation}
+if $P,Q$ have orthonormal columns and at most $d\le Cp$ columns each.
+Indeed compress the centered form to the span of $X^\T P$ and $Q$,
+of dimension at most $2d$. Integrating the net tail above
+$C'(\sqrt{d/p}+d/p)$ gives $O(d/p+(d/p)^2)$.
+
+\begin{lemma}[Two strips]\label{lem:shell}
+Let $X$ be any rectangular matrix. For a specified row set $I$ and
+column set $J$ one can estimate $X_{I,J}$ with
+\[
+ \E\noo{\widehat X_{I,J}-X_{I,J}}^2
+ \lesssim \big(\nf{X_{I,:}}^2+\nf{X_{:,J}}^2\big)/p
+\]
+using $O(p)$ Gaussian products on each side, for integer $p\ge1$.
+The same four batches work for every specified rectangle.
+\end{lemma}
+\begin{proof}
+Put $U=X_{I,:}$. Use the ordered left singular directions of
+$Y=UG/\sqrt p$, retaining at most $p$ directions (complete zero
+singular spaces if necessary). For the other list use $X_{:,J}^\T$
+with independent probes. For positions $d,\ldots,2d-1$, $d=1,2,4,\ldots$,
+cut off at the list end, denote the first list's basis matrix by $P_d$
+and its unretained complement by $P_\infty$. We claim
+\begin{equation}\label{eq:strip}
+ \E\left[\sum_d d\,\noo{P_d^\T U}^2+
+ p\noo{P_\infty^\T U}^2\right]\lesssim \nf U^2 .
+\end{equation}
+For sufficiently large $p$ separate $U$ into its first $\lfloor c_0p\rfloor$
+singular terms $U_1$ and the rest $U_2$, with $c_0$ small absolute.
+With probability $1-Ce^{-cp}$, $G^\T/\sqrt p$ embeds the right
+space of $U_1$ as above and $\noo{U_2G}\lesssim\nf U$.
+For the latter claim, $\noo{U_2}^2\lesssim\nf U^2/p$ and, on each point
+of a net of the unit sphere in $\R^p$, the squared image length is
+$\sum_i s_i^2 g_i^2$ for independent standard normals and singular values
+$s_i$ of $U_2$. At $t=1/(4\max_i s_i^2)$ its log moment generating
+function is at most $2t\sum_i s_i^2$. Increasing the absolute threshold
+absorbs $9^p$. The zero tail is automatic. Thus simultaneously for all $z$,
+\[
+ \norm{U^\T z}^2\lesssim\norm{Y^\T z}^2 + \nf U^2\norm z^2/p
+\]
+by the triangle inequality on $U_1,U_2$. Now
+$\sum_d d\sigma_d(Y)^2\lesssim \nf Y^2$ by charging the preceding
+dyadic interval, and $\sum_d d\le 2p$. The complement has zero
+$Y$-energy. Use $\E\nf Y^2=\nf U^2$ and the trivial $3p\nf U^2$
+on the exceptional event. This trivial estimate suffices for bounded $p$.
+
+Denote the second list by $Q_e$ and its complement by $Q_\infty$.
+Embed $P_d,Q_e$ by zeros into the ambient spaces. For every $d\ge e$
+finite, estimate $P_d^\T X Q_e$ by the corresponding compression of
+$XG'G'^\T/p$ with fresh probes. For $e>d$ finite use
+$H'H'^\T X/p$ with independent fresh probes. Assemble these entries
+in the two bases, setting the unretained rows and columns to zero.
+For a fixed $d$ all $e\le d$ together use at most $2d$ directions.
+Condition on the lists and apply \eqref{eq:cross} to this whole rectangle.
+Stacking outputs with orthogonal row supports costs at most the sum of
+their squared operator norms. By \eqref{eq:strip} the first triangular
+part costs $O(\nf U^2/p)$. Transposition gives the other bound.
+Projection losses on the unretained directions are bounded by the two
+complement terms in \eqref{eq:strip} divided by $p$. The squared norm
+of the sum is at most four times the sum of these four bounds.
+\end{proof}
+
+\section{A recursive constant-accuracy pilot}\label{sec:pilot}
+\begin{proposition}\label{prop:pilot}
+There is a nonadaptive pilot of cost $O(kL\log(2L))$ with
+$\E\nf{A-B_0}^2\lesssim O$. Its output is proper.
+\end{proposition}
+\begin{proof}
+Work on a consecutive interval $[a,b]$ of $h$ constrained levels, in
+parallel across all nodes at depth $a-1$. Condition on the approximation
+of the coarser levels. Write $N$ for its squared residual on those levels
+and $O_S$ for the sum in \eqref{eq:opt} on this interval. Finer diagonal
+squares can have arbitrary norm. Our invariant for the expected squared
+error on the interval is
+\begin{equation}\label{eq:inv}
+ S\le4O_S+N .
+\end{equation}
+
+\emph{One level.} For each orientation simultaneously probe the column
+children with $s=20k$ independent Gaussian vectors and read at their
+row siblings, after subtracting the coarser fit. Use an independent
+transpose batch of $t=100s$ probes on the row children. On each block
+the observations have the form
+\[
+ C\Omega+M\Gamma,\qquad \Psi^\T C+\Theta^\T D.
+\]
+The four Gaussian arrays for that block are independent. The two sums
+of squared contaminations $\nf M^2$ and $\nf D^2$ over the orientations
+and targets are each at most $N$, by disjoint target rows or columns
+and exclusion of the unprobed sibling orientation. Let $Q$ span the
+first sample with orthonormal columns. Return
+$Q[(\Psi^\T Q)^\dagger(\Psi^\T C+\Theta^\T D)]_k$.
+
+For clarity, if $G$ is $t$ by $r$ standard Gaussian and $t>r+1$,
+$\E(G^\T G)^{-1}=\Id/(t-r-1)$. Sign symmetries kill the off-diagonal
+terms and a Schur complement gives the reciprocal of $\chi^2_{t-r+1}$
+on the diagonal, whose mean follows from integrating the density.
+In the first sketch multiply by the pseudoinverse of the first $k$
+right singular coordinates of $\Omega$. The other coordinates and
+$\Gamma$ are independent, so
+$\E\nf{(1-QQ^\T)[C]_k}^2\le k(\tau^2+\nf M^2)/(s-k-1)$
+as in \cite{hmt,holden}. Thus the ideal squared rank-$k$ error inside
+$Q$ has expectation at most $J=\tau^2+(\tau^2+\nf M^2)/18$ by
+right orthogonality. Given $Q$, the fitted coefficient noise $E$ has
+expected squared norm at most
+$s(\nf{(1-QQ^\T)C}^2+\nf D^2)/(t-s-1)$ by the same inverse moment.
+The error of a best rank-$k$ fit to a perturbed matrix is at most the
+best unperturbed error plus twice the perturbation norm. Squaring and
+adding the orthogonal loss outside $Q$ gives expected error at most
+$2J+8(J+\nf D^2)/98$. Summing proves \eqref{eq:inv}, including
+zero-dimensional designs.
+
+\emph{Combine.} Split the interval into two consecutive halves, with
+lengths differing by at most one. Solve the coarser half, then the
+finer with the first fit subtracted. For optima $O_1,O_2$ the raw
+expected error is bounded by
+\[
+ S_{\rm raw}\le (4O_1+N)+(4O_2+N+4O_1+N)\le 8O_S+3N.
+\]
+The next operation restores \eqref{eq:inv}. Freeze the raw fit and
+assign independent uniform colors from $\{1,\ldots,m\}$ to all depth-$b$
+nodes, for a sufficiently large absolute integer $m$. For each ordered
+pair of \emph{distinct} colors restrict the residual to its rows of the
+first color and columns of the second color. Such a matrix is accessible
+by zero padding inputs and restricting outputs on either side. All
+unknown finer diagonal squares vanish in this restriction.
+
+Apply Lemma~\ref{lem:shell} with width $p_0=\lceil C_m kh\rceil$ to all
+target rectangles cut down to these colors. Add the estimated corrections
+on their entries. Keep entries of the same color unchanged. On each
+block truncate the patched matrix to rank $k$. To see the risk, let
+$W$ be the realized raw squared error on the interval. Let $F_b$ be
+the uncorrected error on coincident colors and $E_b$ the error of all
+other corrections (here the subscript indexes a block). Conditionally
+on the raw fit,
+\[
+ \E\sum_b\nf{F_b}^2=W/m,\qquad
+ \E\sum_b\noo{E_b}^2\lesssim m^2 h(W+N)/p_0.
+\]
+The first equality uses distinct terminal nodes for each target entry.
+For the second, sum the squared strip norms at each level. For each
+color pair every row and every column occurs at most once at that level,
+and the restricted residuals together have squared norm at most $W+N$.
+Use Cauchy--Schwarz to combine at most $m^2$ pieces per block.
+
+For $B=[C+E+F]_k$ put $d=\sqrt{2k}\noo E+\nf F$.
+Optimality gives
+$\nf{C-B}^2-\tau^2\le2d(\nf{C-B}+\tau)$ by testing against $[C]_k$.
+Hence $\nf{C-B}^2\le2\tau^2+8d^2$.
+Choose $m$ then $C_m$ large enough that the conditional bound sums to
+$2O_S+(W+N)/8$. On averaging this is at most $4O_S+N$.
+No conditioning is made on the new colors or products before the
+raw fit is frozen.
+
+The total length of the intervals at each recursion depth is at most
+$L-1$, and there are at most $1+\lceil\log_2(L-1)\rceil$ depths.
+The top interval has $N=0$. For each free leaf $I$ use the same fresh
+Gaussian matrix $G$ of width $8k$ and fit the diagonal block as
+$((A-B_{\rm off})G)_I G_I^\dagger$, where $B_{\rm off}$ has zero diagonal
+leaves. The inverse moment above bounds the total additional expected
+loss by $2k/(8k-2k-1)$ times the off-diagonal squared error.
+This proves the proposition. The only random masks are independent of
+the input. All product columns can be fixed in advance.
+\end{proof}
+
+\section{Reducing truncation to selected coefficients}\label{sec:cut}
+Fix $B_0$ for now, and put $W=\nf R^2$. With fresh products
+Lemma~\ref{lem:shell} gives estimates $D_b$ of $C_b$ after adding back
+the known pilot. Set $a_b=\noo{C_b-D_b}$. Then
+\begin{equation}\label{eq:coarse}
+ \E\sum_{b\in\B}a_b^2\lesssim LW/p.
+\end{equation}
+Only the residual is sketched. The selected spaces may depend on this
+entire batch. The following lemma, proved in the next two sections,
+uses fresh products.
+\begin{lemma}[Simultaneous coefficient estimation]\label{lem:core}
+Let $k\le r_b\le R_0\le kL$ on any subset of $\B$, with given orthonormal
+frames $U_b,V_b$ of $r_b$ columns supported in $I,J$ respectively.
+For $p\ge C R_0 L$ one can estimate all $U_b^\T R V_b$ with errors
+$F_b$ satisfying
+\begin{equation}\label{eq:core}
+ \E\sum_b \frac{|F_b|_{[2k]}^2}{r_b}\lesssim W/p .
+\end{equation}
+The number of nonadaptive products is $O(p)$ and depends only on the
+bounds on sizes. In this lemma $R$ is any fixed square matrix.
+\end{lemma}
+
+Use $R_0=\min\{kL,\lceil k/\eta\rceil\}$ and the earlier choice of $p$.
+For each $D=D_b$ take $s=\sigma_k(D)$ and all $r$ singular pairs with
+values at least $s/2$, including all pairs if $s=0$. If $r>R_0$ skip
+the block in Lemma~\ref{lem:core}, using $[D]_k$. Otherwise retain the
+corresponding frames $U,V$ and fit
+\[
+ B=U[M+F]_kV^\T,\qquad M=U^\T C V ,
+\]
+where here the frames have been restricted to the block and the
+known pilot coefficients have been added. The estimator uses $M+F$,
+without knowing $M$.
+
+\begin{lemma}\label{lem:local}
+On a retained block, with $a=\noo{C-D}$, $f=|F|_{[2k]}$,
+\[
+ \nf{C-B}^2-\tau(C)^2\lesssim
+ k a^2 + f^2 +\sqrt{k/r}\,\tau(C)f .
+\]
+On a skipped block the right side can be replaced by
+$C'(k a^2+(k/\sqrt{R_0})\tau(C)a)$ for an absolute $C'$.
+\end{lemma}
+\begin{proof}
+First the ideal fit inside $P=UU^\T,Q=VV^\T$ loses at most $O(ka^2)$.
+For a leading singular pair $u_i,v_i$ of $C$ with value $\lambda_i$,
+write $x_i=\norm{(1-P)u_i}$, $y_i=\norm{(1-Q)v_i}$.
+Then $\lambda_i x_i\le (s/2)y_i+a$ and the analogous bound with $x_i,y_i$
+exchanged. If $s>4a$, use $\lambda_i\ge s-a$ to conclude
+$\lambda_i\max(x_i,y_i)\le 3a$. Otherwise, $\lambda_i\le 8a$
+is trivial for this estimate with constant 8, and for $\lambda_i>8a$
+the same inequalities apply. Thus $\nf{C_k-PC_kQ}^2\lesssim ka^2$,
+where $C_k=[C]_k$. The inner product of $C-C_k$ with the difference
+has only the double projection term, up to sign, by singular orthogonality.
+Its absolute value is at most
+$\sum_{i\le k}\lambda_i\sigma_{k+1}(C)x_i y_i\lesssim ka^2$.
+Use $PC_kQ$ as a competitor.
+
+For any square $M$, let $Z=[M+F]_k$ and
+$\Delta=\nf{M-Z}^2-\tau(M)^2$. Optimality implies
+$\Delta\le2f\nf{Z-[M]_k}$. The latter norm is at most
+$2\tau(M)+\sqrt{\Delta}$. It is also at most
+$2f+2\sqrt{2k}\sigma_{k+1}(M)$.
+Indeed apply $|\cdot|_{[2k]}$ to the decomposition into $F$ and the
+two truncation remainders. The singular values of the new remainder
+satisfy $\sigma_{k+j}(M+F)\le\sigma_{k+1}(M)+\sigma_j(F)$
+by the singular value min--max principle (intersect the two right
+subspaces). Consequently
+\begin{equation}\label{eq:pert}
+ \Delta\lesssim f^2+f\min\{\tau(M),\sqrt k\,\sigma_{k+1}(M)\}.
+\end{equation}
+We have $\tau(M)\le \tau(C)$ and $\sigma_{k+1}(M)\le s+a$ by contraction.
+If $r\ge2k$, at least $r-k$ tail values of $C$ are at least $s/2-a$,
+so $s\lesssim a+\tau(C)/\sqrt r$. If $r<2k$, use the first term of
+the minimum. Absorb $\sqrt k\,af$ by the quadratic terms.
+For a skipped block apply \eqref{eq:pert} directly to $M=C$, $F=D-C$,
+using $f\le\sqrt{2k}a$ and the same bound on $s$. This also works
+for $r<2k$ since then $R_0<2k$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound, given Lemma~\ref{lem:core}]
+On the free leaves update the pilot by
+$(RG)_I G_I^\dagger$ with a fresh width-$p$ Gaussian batch.
+The expected error is at most $2kW/(p-2k-1)$. Sum
+Lemma~\ref{lem:local}, using Cauchy--Schwarz for the linear terms and
+\eqref{eq:coarse}--\eqref{eq:core}. The expected excess given $B_0$
+is at most an absolute multiple of
+\[
+ \frac{kL+R_0}{p} W+
+ \left(\sqrt{\frac{k}{p}}+
+       k\sqrt{\frac{L}{R_0p}}\right)\sqrt{OW}.
+\]
+The coefficient of $W$ is $O(\eta)$. In the last term use
+$p\gtrsim k/\eta^2$ if $R_0=kL$, and
+$p\gtrsim kL/\eta$ otherwise. Both square-root contributions are
+$O(\eta)$. Proposition~\ref{prop:pilot} and Jensen's inequality
+finish the expectation estimate. Properness makes the excess nonnegative.
+If $O=0$, the error vanishes almost surely. Otherwise Markov's inequality
+at $(2\eps+\eps^2)O$ bounds failure by $1/100$ after choosing $\eta$
+as specified. The cost follows by addition and the exact branch.
+\end{proof}
+
+\section{Splitting linear functionals between the two oracles}\label{sec:split}
+We now prove Lemma~\ref{lem:core}. All frames are held fixed.
+For a coefficient test $Z\in\R^{r_b\times r_b}$ put $T_b(Z)=U_b Z V_b^\T$
+in ambient coordinates. A split consists of linear maps $S_b$ and
+$D_b'=T_b-S_b$. We no longer use the preliminary matrices $D_b$ in
+this section. With independent fresh $n\times p$ standard Gaussian
+matrices $G,H$, use the linear estimator
+\begin{equation}\label{eq:est}
+ \ip{S_b(Z)}{RGG^\T/p}+\ip{D_b'(Z)}{HH^\T R/p}
+\end{equation}
+for $\ip{T_b(Z)}R$, with Frobenius pairing. This specifies every
+coefficient by testing matrix units. We are free to use split matrices
+of global support. That freedom matters when neighboring levels have
+correlated directions.
+
+For a pair $\Sigma=(A_1,A_2)$ of positive semidefinite matrices write
+$|\Sigma|=\tr A_1+\tr A_2$. Define the positive semidefinite form
+$H_b(S,\Sigma)$ on the $r_b^2$ coefficient coordinates by
+\[
+ H_b(S,\Sigma)[Z]=
+  \nf{A_1^{1/2} S_b(Z)}^2 + \nf{D_b'(Z) A_2^{1/2}}^2 .
+\]
+For $\Sigma_R=(RR^\T,R^\T R)$ this is a variance proxy for
+\eqref{eq:est}. Let $\phi_j(H)$ be the sum of the largest $j$
+eigenvalues, stopping at the dimension. Define two costs
+\[
+ \cL(S,\Sigma)=\sum_b\frac{\tr H_b(S,\Sigma)}{r_b},\qquad
+ \cK(S,\Sigma)=\sum_b\frac{\phi_{2kr_b}(H_b(S,\Sigma))}{r_b}.
+\]
+
+\subsection{An ideal split}
+In eigenbases of $A_1,A_2$, let $a_i,b_j$ be the eigenvalues. Multiply
+each $(i,j)$ entry of $T_b(Z)$ by $b_j/(a_i+b_j)$ to obtain $S_b^*(Z)$,
+using $1/2$ at zero denominator. Completing the scalar square gives
+\[
+ a u^2+b(1-u)^2=\frac{ab}{a+b}
+             +(a+b)\left(u-\frac{b}{a+b}\right)^2 .
+\]
+The same completion for arbitrary entries shows $H_b^*(\Sigma)=
+H_b(S^*,\Sigma)\preceq H_b(S,\Sigma)$ for every split, simultaneously
+on all tests. The minimized weight is $ab/(a+b)$ with value zero
+at $(0,0)$. Denote the minimum trace cost by $F(\Sigma)$.
+
+\begin{lemma}[Tree bound]\label{lem:tree}
+For all pairs $\Sigma$ and all allowable frames,
+\[
+ F(\Sigma)\lesssim\log(2L)|\Sigma|,\qquad
+ \cK(S^*,\Sigma)\le 8|\Sigma|.
+\]
+\end{lemma}
+\begin{proof}
+Use $ab/(a+b)\le\min(a,b)=\int_0^\infty
+{\bf1}_{a>t}{\bf1}_{b>t}\,dt$. At threshold $t$ write $P,Q$ for the
+two spectral projections. The form with these indicator weights is
+$Z\mapsto\nf{P U_b Z V_b^\T Q}^2$, a contraction with trace $xy$ for
+$x=\tr U_b^\T P U_b$, $y=\tr V_b^\T Q V_b$.
+For $r=r_b$ we have $0\le x,y\le r$. The leading trace divided by $r$
+is at most
+\begin{equation}\label{eq:layer}
+ \frac{\min(xy,2kr)}{r}\le
+ \frac{2}{k}\min(k,x)\min(k,y).
+\end{equation}
+This follows by considering whether each of $x,y$ exceeds $k$.
+We can integrate these upper bounds since $\phi_j$ is a maximum of
+linear functionals given by projections of rank at most $j$.
+
+Assign to every interval $I$ mass $m(I)=\tr(P_{II})+\tr(Q_{II})$.
+It is additive and $x\le m(I), y\le m(J)$. For any $d>0$ put
+$g(u)=u^2$ for $0\le u\le d$, and $g(u)=2du-d^2$ above $d$.
+Then
+\[
+ g(u+v)-g(u)-g(v)\ge\min(d,u)\min(d,v).
+\]
+If both are at most $d$ the difference is $2uv-(u+v-d)_+^2\ge uv$.
+If only $v\le d$ it is $2dv-v^2$, and if both exceed $d$ it is $d^2$.
+Telescope over the binary tree. For both orientations combined,
+the sum of products of capped child masses is at most
+$4d(\tr P+\tr Q)$. Apply \eqref{eq:layer} with $d=k$ and integrate.
+For the full trace group $r\in[2^jk,2^{j+1}k)$, take $d=2^{j+1}k$
+and bound $xy/r\le 2\min(d,x)\min(d,y)/d$. Each group costs at most
+$8|\Sigma|$. There are at most $1+\lfloor\log_2 L\rfloor$ groups.
+\end{proof}
+
+\subsection{A finite set of splits with small supporting spaces}
+It is essential to be able to test the splits with few products.
+A split has width $d$ if, separately for each block, the columns of
+all $S_b(Z)$ lie in one subspace of dimension at most $d$ and the
+rows of all $D'_b(Z)$ in another such subspace.
+
+\begin{lemma}\label{lem:width}
+There is a finite library of splits of width
+$d\lesssim R_0\sqrt L\log(2L)$ such that
+\begin{equation}\label{eq:library}
+ \min_{S\ {\rm in\ library}}\cL(S,\Sigma)\le F(\Sigma)+C_1
+ \quad (|\Sigma|\le 2).
+\end{equation}
+For every library split, $\cL(S,\Sigma)\le 2^L|\Sigma|$ for all $\Sigma$.
+\end{lemma}
+\begin{proof}
+First fix $\Sigma$. On block $b$ let
+$w=\tr(U_b^\T A_1U_b)+\tr(V_b^\T A_2V_b)$.
+For $w=0$ use a half split, whose cost on this pair is zero. Otherwise put $\ell=w/(rL)$,
+$u=wL/k$. In the ideal multiplier replace the rule as follows.
+For $a_i<\ell$ use multiplier one, for $a_i>u$ use zero. On the
+middle interval round $a_i$ down on the grid $\ell(1+1/\sqrt L)^j$
+and use that value in the multiplier. There are $O(\sqrt L\log(2L))$
+row groups since $r\le kL$. Within a group the split is left
+projection onto that group followed by a fixed diagonal multiplier
+on the right. Its column space lies in the projected $U_b$ space.
+The rows of its complementary part lie in the correspondingly scaled
+$V_b$ space. Summing dimensions proves the width claim.
+
+Write $\alpha_i,\beta_j$ for squared row lengths of the frames in the
+eigenbases. Thus $\sum_i\alpha_i=\sum_j\beta_j=r$ and the trace of a
+multiplier form of weights $h_{ij}$ is $\sum_{ij}\alpha_i\beta_j h_{ij}$.
+The low group costs at most $\ell r^2$, the high group at most
+$(w/u)w$. For middle eigenvalues $a'\le a\le(1+1/\sqrt L)a'$
+the increase in weight is
+\[
+ \frac{(a-a')^2 b^2}{(a+b)(a'+b)^2}
+ \le \frac1L\frac{ab}{a+b}
+\]
+by direct cancellation. After division by $r$, all increases total
+at most $3w/L$ per block. The $w$ sum is at most $L|\Sigma|$ by
+disjoint supports within each level.
+
+Every split just constructed, tested on \emph{any} covariance pair,
+obeys the last bound of the lemma. Indeed for the matrix units $E_{ij}$,
+$\sum_{ij}S_b(E_{ij})S_b(E_{ij})^\T\preceq r\Id$, with the block index
+here held fixed. In the eigenbases,
+at each column $j$ the sum contributes $\beta_j$ times a diagonal
+contraction acting on the frame projector from both sides. Sum over $j$.
+The transposed statement holds for the complementary part. This also
+applies to the unrounded ideal splits.
+
+For an explicit finite library take all pairs
+\[
+ \Lambda_i=Z_i Z_i^\T+\Id/(64 n^2),\qquad i=1,2,\qquad |\Lambda|\le2,
+\]
+where entries of $Z_i$ range over multiples of $1/(1024n^4)$ in $[-2,2]$.
+Include the rounded split for each pair. Every $\Sigma$ of trace at
+most two has a grid pair within total trace norm $O(1/n)$.
+To see this, scale $\Sigma$ by $1-1/(16n)$ and round the entries of
+the two square roots. For each root the Frobenius perturbation is at
+most $1/(1024n^3)$, so the trace norm change to the square is at most
+$4/(1024n^3)$ by the product inequality for Frobenius norms.
+The ridge fits in the trace budget. For trace at most one, omit the
+scaling to obtain a grid pair \emph{dominating} $\Sigma$ in both
+Loewner orders since the ridge exceeds the perturbation norm.
+The preceding uniform cost bound gives a $2^L$ Lipschitz bound in
+total trace norm for each cost and its ideal infimum, using positive
+and negative parts. Since $2^L\le n$, transferring a rounded split from
+the nearby grid point incurs only $O(1)$ additional cost.
+\end{proof}
+
+\section{Choosing the split from observations}\label{sec:test}
+The ideal split depends on the unknown residual. We spend a logarithmic
+number of short batches testing candidate distributions over the library.
+The proof uses a full trace cost as a decreasing potential. Only the
+leading trace controls the final risk.
+
+\subsection{A deterministic game}
+Let $\cV$ be a nonempty set of surviving grid pairs from
+Lemma~\ref{lem:width} and let
+\[
+ v(\cV)=\max_{\Sigma\in\operatorname{conv}(\cV)} F(\Sigma).
+\]
+The scalar weight $ab/(a+b)$ extends continuously at the origin, so
+the matrix form is continuous (or use the uniform Lipschitz bound).
+Play the finite game with rows the library splits, columns the surviving
+pairs, and payoff $\cL(S,\Sigma)$ to the maximizer. Its minimizing row
+distribution $\pi$ satisfies, for every pair in their convex hull,
+\begin{equation}\label{eq:minimax}
+ \E_\pi\cL(S,\Sigma)\le v(\cV)+C_1.
+\end{equation}
+Indeed by finite minimax \cite{minimax}, the value is the largest
+minimum row cost against a distribution on the columns. Linearity
+combines this distribution into one covariance pair and
+\eqref{eq:library} applies.
+
+For a family of rank-at-most-$2kr_b$ projections $P_{b,S}$, possibly
+different for every row, set
+\[
+ J(\Sigma)=\E_\pi\sum_b \tr(P_{b,S}H_b(S,\Sigma))/r_b .
+\]
+By the positive semidefinite gap $H_b-H_b^*$ and Lemma~\ref{lem:tree},
+\begin{equation}\label{eq:drop}
+ J(\Sigma)\le 16+\E_\pi\cL(S,\Sigma)-F(\Sigma)
+\end{equation}
+on the hull. If the next nonempty set retains only pairs with
+$y\le 2J(\Sigma)+1$, the same inequality holds on its hull by
+linearity of $J$. Test it at a maximizer of the next potential. Thus
+\begin{equation}\label{eq:telescope}
+ y\le 2(v(\cV)-v(\cV_{\rm next}))+33+2C_1 .
+\end{equation}
+
+\subsection{Observed cuts}
+Use $T=\lceil\log_2(2R_0/k)\rceil$ rounds and
+$m=\lceil C_2(d+L)\rceil$ products per side per round, where $d$ is a
+common width bound from Lemma~\ref{lem:width}. First obtain a scale
+$s_0=4\nf{RG_0}^2/m$ with another $m$ independent columns.
+If $s_0=0$, return zero residual coefficients. For $W>0$ this occurs
+with probability zero. Except with probability $\exp(-c m)$ we have
+$2W\le s_0\le8W$, adjusting constants as needed. Indeed the ratio
+$\nf{RG_0}^2/(mW)$ is a convex combination of normalized chi squares,
+so Jensen on the exponential gives the same tail estimates as for one.
+Condition on a good scale. The normalized truth $\Sigma_0=\Sigma_R/s_0$
+has trace at most one. Fix a dominating grid pair as above.
+
+Initially keep the entire grid. In each round compute $\pi$ for the
+current set. Use two independent fresh Gaussian batches $G,H$ of width
+$m$ to form
+\[
+ \widehat\Sigma=\big((RG)(RG)^\T,(R^\T H)(R^\T H)^\T\big)/(ms_0).
+\]
+For each library row take $P_{b,S}$ to project onto the leading
+$\min(r_b^2,2kr_b)$ eigenvectors of $H_b(S,\widehat\Sigma)$.
+Use the score
+\[
+ y=J(\widehat\Sigma)=\E_\pi\cK(S,\widehat\Sigma).
+\]
+Discard precisely the grid pairs violating $y\le2J(\Sigma)+1$.
+If a set ever becomes empty, restart with the entire grid.
+Save the distributions, choose a uniformly random round and draw
+a split according to its saved distribution. All these operations
+act on already collected data.
+
+To check these decisions, fix the past in one round. For \emph{each
+fixed split} of width $d$, the two normalized Gaussian maps embed
+the column spaces of $R^\T S_b(Z)$ and the transposed row spaces
+of $D'_b(Z)R^\T$, respectively, with the latter understood as
+$\operatorname{col}(R D'_b(Z)^\T)$. These spaces, over all $Z$
+on a given block, have dimension at most $d$. A union bound over
+fewer than $2^L$ blocks gives
+\[
+ \tfrac12 H_b(S,\Sigma_0)\preceq H_b(S,\widehat\Sigma)
+ \preceq 2 H_b(S,\Sigma_0)
+\]
+for all $b$ except on an event of probability $\le e^{-c'm}$,
+choosing $C_2$ sufficiently large. We do not take a union bound over
+the library. On the exceptional event bound the discrepancy for a
+fixed row by
+$2^L(|\widehat\Sigma|+2|\Sigma_0|)$ by Lemma~\ref{lem:width}.
+The conditional second moment of $|\widehat\Sigma|$ is bounded by
+an absolute constant by the same chi-square calculation. Hence, for
+\[
+ D(S)=\sum_b
+ \frac{\tr(H_b(S,\widehat\Sigma)-2H_b(S,\Sigma_0))_+
+ +\tr(\tfrac12 H_b(S,\Sigma_0)-H_b(S,\widehat\Sigma))_+}{r_b},
+\]
+where the subscript denotes the positive spectral part, the conditional
+expectation of $\E_\pi D(S)$ is at most $2^{-6L}$ after increasing
+$C_2$. This follows from Cauchy--Schwarz, linearity, and the fact that
+$\pi$ was chosen before this batch.
+
+On the event $\E_\pi D(S)\le1$ we therefore have
+\[
+ y\le2J(\Sigma_0)+1,\qquad
+ \tfrac12 \E_\pi\cK(S,\Sigma_0)\le y+1.
+\]
+The second inequality uses the variational formula on the true leading
+projections. The first keeps the dominating grid pair by monotonicity.
+Markov and a union bound over rounds give simultaneous validity except
+with probability at most $T2^{-6L}$ conditional on a good scale.
+On that event sum \eqref{eq:telescope}, using
+$v(\cV_{\rm initial})\lesssim T$ since there are at most $T$ rank groups in Lemma~\ref{lem:tree}. The average of the true
+leading costs over the saved distributions is $O(1)$ in normalized
+units. Even on any failure the unnormalized cost is at most
+$2^{L+1}W$ for every row. Accounting also for the scale event gives
+\begin{equation}\label{eq:selected}
+ \E\cK(S,\Sigma_R)\lesssim W.
+\end{equation}
+The bound applies to the selected split, with all selection randomness
+included. Since $\sqrt L\log^2(2L)\lesssim L$ and $R_0\ge k$, the
+term $T d$ is $O(R_0 L)$. Also $T\lesssim R_0$, so $mT=O(R_0 L)$, including
+the union bound over blocks.
+
+\subsection{From leading covariance trace to risk}
+Use the split selected above and fresh width-$p$ products in
+\eqref{eq:est}. Fix the split. We justify why an eigenvalue sum of order
+$kr$ on the $r^2$ coefficient space suffices, even for correlated errors.
+
+Let $N$ be a centered Gaussian $r\times r$ matrix with covariance
+$H$ on its coefficient space. Then
+\begin{equation}\label{eq:gauss}
+ \E |N|_{[2k]}^2\lesssim\phi_{2kr}(H).
+\end{equation}
+Separate the first $2kr$ covariance eigendirections, paying their
+trace via the Frobenius norm. If any remainder exists, let $t$ be
+its largest eigenvalue. For every pair of unit vectors the bilinear
+form on the remainder is normal with variance at most $t$.
+Two $1/4$-nets and integration of the Gaussian tail bound give
+expected squared operator norm $O(rt)$. Multiply by $2k$ and use
+$2krt\le\phi_{2kr}(H)$. This proves \eqref{eq:gauss}.
+
+The error in \eqref{eq:est} is centered quadratic Gaussian.
+Subtract an independent copy and use conditional Jensen for
+$|\cdot|_{[2k]}^2$. On replacing the two independent matrices of a
+side by their normalized sum and difference $G_1,G_2$, the difference
+of the self-products becomes $G_1G_2^\T+G_2G_1^\T$. Do this independently
+on both sides. By the squared triangle inequality it suffices up to a
+factor four to bound the matrix of linear functionals
+\[
+ Z\longmapsto
+ \ip{S_b(Z)}{RG_1G_2^\T/p}
+   +\ip{D_b'(Z)}{H_2H_1^\T R/p}.
+\]
+Given $G_1,H_1$ this is centered Gaussian. Its variance on $Z$ is
+\[
+ p^{-2}\left(\nf{G_1^\T R^\T S_b(Z)}^2+
+             \nf{H_1^\T R D'_b(Z)^\T}^2\right).
+\]
+For this fixed block, by width it is at most
+$K H_b(S,\Sigma_R)[Z]/p$ simultaneously for all $Z$, where $K$ is
+the larger squared norm of the two normalized Gaussian maps on the
+specified subspaces. We have $\E K\lesssim1$ since $p\gtrsim d$.
+Apply \eqref{eq:gauss} and monotonicity, then average. Sum over the
+blocks with weights $1/r_b$ and use \eqref{eq:selected}. This proves
+Lemma~\ref{lem:core}. No independence across blocks was required.
+
+\subsection{Measurability and worst-case query count}
+Singular bases and spectral projections at ties may be chosen by exact
+ordered eigenvalues followed by Gram--Schmidt on projected standard
+coordinates, skipping zero pivots. The finite game can be solved by
+listing basic feasible optimal solutions of its linear program with
+a deterministic tie rule, after bounding its value variable by the
+extreme payoffs. These are finite Borel operations for each shape.
+Membership tests, restarts and random choices from finite distributions
+are measurable. All test batches have deterministic upper widths
+depending only on $k,L,\eta$. All vectors, including the masked ones,
+can be sampled before any answers. The game changes the use of answers
+and never the probes. In particular no expected query bound or oracle
+for a submatrix is used.
+
+\section{Lower bounds and a check of the hard instances}\label{sec:lower}
+We give details to specify the model and to check the use of
+\cite{holden}. The two constructions below are based on that source.
+We use independent entry noise in \emph{both} constructions and
+give a way to omit the large deterministic anchors in the depth
+construction. This section proves the existing order of the lower
+bound independently of the upper bound.
+
+\subsection{Information in a two-sided transcript}
+Let $G$ have independent standard normal entries. Fix $A_0$ and a family
+of shifts $S_\theta$ of operator norm at most one. In $q$ products
+on $A_0+\delta S_\theta+G$ the divergence of the transcript from the
+zero-shift law is at most $q\delta^2/2$. Here and below include the
+seed, and pad early stopping by redundant calls. Indeed, for a fixed
+seed and label, maintain separate orthonormal lists $V$ for forward
+and $U$ for transpose inputs. Remove the span component, whose response
+is known, and normalize any remainder. If $P,Q$ project off $U,V$,
+the conditional unexplored noise is standard Gaussian in the rectangle
+$PGQ$. Inductively a new unit vector $v\perp V$ is fixed given history.
+The component along $U$ of its answer is known from prior transpose
+answers. On $U^\perp$ the fresh Gaussian column has covariance identity
+and is independent of the remaining rectangle by orthogonal invariance.
+The conditional mean difference at a common history is $\delta PS_\theta v$.
+The reverse step has difference $\delta QS_\theta^\T u$ and the same
+argument. This induction constructs conditional laws by measurable
+orthogonal changes of basis, also when a direction is selected as an
+arbitrary measurable function of past answers. Redundant steps have
+identical point laws. The Gaussian log density ratio and the chain
+rule give the claim, which integrates over the independent seed.
+Right multiplication of the input by known diagonal $D$ is simulated
+by premultiplying forward vectors by $D$ and postmultiplying transpose
+answers by $D$.
+
+For a uniform label on $N$ possibilities the average divergence to any
+common baseline bounds mutual information from above by subtracting
+the divergence of the mixture. If decoding error is $p_e$, then
+\begin{equation}\label{eq:fano}
+ (1-p_e)\log N-\log 2\le q\delta^2/2 .
+\end{equation}
+Indeed the conditional entropy of the label is at most $\log2+p_e\log N$
+by adjoining the error indicator \cite{ct}. An inputwise failure probability
+at most $0.01$ averages to at most $0.01$ on each distribution below.
+No hard input depends on a realized algorithm seed.
+
+For later use $q_*\ge k(L+1)$ already on exact inputs. Allow the first
+$k$ columns of every ordered sibling block and the diagonal $k$-leaves
+to vary, restoring the last split. This is a linear space of dimension
+$nk(L+1)$. Under a standard Gaussian in that space each adaptive vector
+response exposes at most $n$ new linear coordinates. Conditionally
+the orthogonal remainder stays standard Gaussian by the preceding
+induction with scalar linear observations. If $q<k(L+1)$ a positive
+dimensional remainder has no atoms, precluding exact recovery even
+after averaging over the seed.
+
+\subsection{Depth term}
+Use $h=L-4\ge4$ and $\eps h\ge1$. At each of the first $h$ levels
+use upper siblings $(I,J)$ of size $m=n/2^\ell$. Reserve the first
+$k$ columns of each $J$. All reserved sets are disjoint since an
+ancestor's reserve follows only left children within its right child.
+Place a $k$-frame on $I$ in the reserved columns of a matrix $S$, zero
+elsewhere. Generate frames from fine to coarse, orthogonally to already
+generated vectors in $I$. There are $m/16-k$ such descendant vectors,
+so even the last frame column has ambient dimension at least $15m/16+1$.
+All columns used by $S$ are mutually orthonormal. Let $D_{jj}^2=m/n$
+on the corresponding reserves and $1/n$ elsewhere.
+
+We recall the packing estimate with its dependence on depth.
+A new uniform column has probability at most $e^{-m/2}$ of lying
+within distance $1/4$ of any fixed unit vector, uniformly given previous
+draws. Project the center onto the available space. The first spherical
+coordinate must be at least $31/32$, so in Gaussian coordinates
+$g_1^2\ge (961/63)\sum_{i>1}g_i^2$. Exponential Markov on
+$2((63/961)g_1^2-\sum_{i>1}g_i^2)$ gives at most
+$2\cdot 5^{-15m/32}\le e^{-m/2}$.
+If a level has squared distance after multiplication by $D$ at most
+$k/64$, at least half its $nk/(2m)$ columns meet that cap.
+Summing over subsets costs at most $2^{nk/(2m)}$, leaving probability
+at most $e^{-nk/16}$. The bounds hold conditionally on finer levels.
+If the total squared distance is at most $kh/128$, at least half the
+levels meet the level bound. Another union bound gives
+$2^h e^{-nkh/32}\le e^{-nkh/64}$.
+Greedy exclusion of these balls supplies a packing of log size
+at least $nkh/128$, with squared separation greater than $kh/128$.
+
+Take the input $(\delta S+G)D$ for $\delta^2=C_d\eps n$.
+The expected total noise energy is at most $nkh$ and its energy on
+the reserved entries inside the targets has expectation
+$\sum_\ell km_\ell/2<nk/2$. We next bound the gain available from
+fitting the other columns. In one target write $[X\ Y]$ with $X$ the
+reserved columns. For every rank-$k$ estimate $[B_1\ B_2]$,
+\begin{equation}\label{eq:anchorless}
+ \nf{X-B_1}^2\le
+ \nf{[X\ Y]-[B_1\ B_2]}^2-\tau([X\ Y])^2 +k\noo Y^2 .
+\end{equation}
+In fact $[X\ 0]$ is feasible, and $B_2$ can save at most its top
+$k$ singular energies against $Y$.
+
+Here $Y$ is pure noise with diagonal column scaling $D'$.
+For $m$ Gaussian rows, a $1/4$-net on the left unit sphere and the
+weighted chi-square bound used in \eqref{eq:strip} give
+$\E\noo Y^2\lesssim\tr (D')^2+m\noo{D'}^2$.
+Explicitly the tail above $2\tr(D')^2+4\noo{D'}^2(m\log9+t)$
+for the maximum squared length on the net is at most $e^{-t}$.
+Multiply by $(4/3)^2$ for the full norm. Each finer level contributes
+at most $km/n$ to the trace inside this $J$ by counting descendants,
+and no surviving weight squared exceeds $m/n$.
+Consequently
+\[
+ \sum_{\rm targets} k\E\noo Y^2
+ \lesssim k\sum_{\ell=1}^h [1+k(h-\ell)+m_\ell]
+ \lesssim nk ,
+\]
+using $kL^2\lesssim n$. This is why no anchor is needed here.
+
+With probability at least $0.9$, total noise is $O(nkh)$ in squared
+norm, and both reserved noise and the last sum of realized gains are
+$O(nk)$, by Markov applied to the sum of the three normalized quantities.
+The clean matrix is proper. Sum \eqref{eq:anchorless} on success, using
+nonnegative excess elsewhere. The fitted reserved entries, extended
+by zeros, then differ from $\delta SD$ in squared norm by at most
+$C(\eps nkh+nk)\le 2C\eps nkh$. Taking $C_d$ sufficiently large makes
+this less than a quarter of the squared separation after shifting.
+Nearest-center decoding succeeds with probability at least $0.89$.
+Equation~\eqref{eq:fano} gives $q\gtrsim kh/\eps$.
+
+\subsection{Accuracy term}
+Use $M=n/(4k)$ disjoint upper sibling blocks of order $2k$.
+There is a family of tuples of rank-$k$ orthogonal projectors in dimension
+$2k$ with log cardinality at least $cMk^2$ and squared Frobenius
+separation at least $c'Mk$ summed over blocks. Here are details.
+For $k\ge4$, matrices of independent signs divided by $\sqrt{k}$ have
+operator norm at most 10 with probability at least $1/2$. Test two
+$1/4$-nets with the fixed-pair tail $2e^{-kt^2/2}$ at $t=5$ from
+$\cosh u\le e^{u^2/2}$. Among the good matrices greedily separate
+sign strings by Hamming distance greater than $k^2/4$.
+The ball bound $\exp(k^2 H(1/4))$, where $H$ is binary entropy in
+nats, follows by weighting the binomial sum by Bernoulli probabilities.
+This leaves log size at least $k^2/20$. Divide the matrices by 20
+and project onto the graphs of the resulting maps $T$. For two such
+maps the squared projector distance is
+\[
+ 2\nf{(1+TT^\T)^{-1/2}(U-T)(1+U^\T U)^{-1/2}}^2
+ \ge 2(4/5)^2\nf{U-T}^2\ge k/400 .
+\]
+The identity follows from inner products between orthonormal graph
+and complementary graph frames. For $k<4$ take two complementary
+coordinate projectors. With alphabet size $Q$ a second greedy code
+of length $M$ and relative distance greater than $1/4$ leaves log
+size at least $M(\log Q-H(1/4)-\tfrac14\log(Q-1))\ge M\log Q/10$.
+The last inequality follows by differentiation for $Q\ge2$.
+
+Put the clean block $C=(1-\delta)I+2\delta P$ on each target,
+zero elsewhere, and add $G/\sqrt n$. Thus the shift from identity
+on the target blocks is $\delta$ times a matrix of operator norm one.
+Rescaling in \eqref{eq:fano} changes its right side to $n\delta^2q/2$.
+For a local rank-$k$ output $B$ extend its row space measurably to a
+rank-$k$ projector $Q$. With local noise $W$ and $d=\nf{P-Q}$,
+\[
+ \nf{C+W-B}^2-\tau(C+W)^2\ge \delta d^2-3\nf W^2/\delta
+ \qquad(0<\delta\le1/2).
+\]
+Indeed bound the first loss below by $\nf{(C+W)(1-Q)}^2$
+and use $CP$ as comparator. The clean difference is $2\delta d^2$,
+the cross term is at least $-2(1+\delta)d\nf W$ and the remaining
+term at least $-\nf W^2$. Complete the square.
+
+Total noise and target noise have expected squared norms $n$ and $k$.
+By Markov, with probability at least $0.9$ they are bounded by
+$20n$ and $20k$. On this event $O\lesssim n$ by the clean optimum.
+On success the sum of $d^2$ is at most
+$C(\eps n/\delta+k/\delta^2)$. Choose $\delta=D\eps$ with $D$
+large absolute, assume $\eps\le1/(2D)$ and $n\ge k/\eps^2$.
+The last bound is less than one quarter the squared tuple separation.
+Thus \eqref{eq:fano} gives $q\gtrsim k/\eps^2$, since $\log N\gtrsim nk$
+and $n\ge 4D^2k$. For smaller $\eps$ than $\sqrt{k/n}$ apply
+monotonicity at $\sqrt{k/n}$ when it lies in this range. If either
+$\eps$ or $\sqrt{k/n}$ exceeds $1/(2D)$ the capped accuracy term is
+$O(k)$, handled by exact recovery. Outside the depth construction's
+range, $\eps L\le4$ and the accuracy bound covers the depth term too.
+Taking the larger lower bound and using
+$\max(\min(n,a),\min(n,b))\ge\tfrac12\min(n,a+b)$ proves the lower
+side of Theorem~\ref{thm:main}.
+
+\section{Numerical investigation}
+The experiment separates two questions. Does a small implementation
+respect the oracle and rank constraints? How often do moderate widths
+achieve a useful fit? None of the trials estimates a uniform guarantee.
+A dense evaluator generates each input, gives the solver a function of
+one vector and a side flag, and independently computes the tails and
+the excess at every level. A solver may reconstruct all columns only
+by paying for them.
+
+The main grid uses $(k,L)=(1,4),(1,6),(2,5),(3,4)$ and
+$\eps=0.10,0.35$. The 11 input types are exact, geometric and
+power-law spectra, additive Gaussian noise, repeated coherent
+directions, near deficiency, coarse or fine noise, level-balanced
+tails, large dynamic range and near ties. Each type and size uses one
+fixed matrix for both tolerances. The randomized methods have eight
+seeds per cell. For $\OPT=0$ we use an absolute roundoff allowance
+$2\cdot10^{-10}\max(1,\nf A)$, also added to all other success
+thresholds. Ratios exclude the exact family. The pooled counts use unequal budgets, so they cannot establish a
+ranking at a common cost.
+
+\begin{table}[ht]
+\caption{Main grid. Medians are computed separately over the query
+counts and the defined error ratios. Each row uses 704 trials except
+the last two, which each have 88.}\label{tab:main}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Median queries & Median error$/\OPT$ & Failures\\
+\midrule
+Randomized SVD peeling &94&2.24612&640\\
+Generalized Nystr\"om &191&1.36923&504\\
+Two-bucket perforation &301&1.24912&420\\
+Holden, reduced widths &347&1.14642&316\\
+Unperforated shared fit &170.5&1.16442&323\\
+Adaptive width heuristic &315&1.00001&75\\
+Global projected gradient &53&2.99344&659\\
+Recursive pilot &434&1.39565&585\\
+Pilot with equal split &630&1.30028&564\\
+Holden, theorem cap &56&1.00000&0\\
+Basis queries and SVD &56&1.00000&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} shows substantial practical limitations. At these
+orders the $n$-query alternative often costs less than the reduced
+sketch parameters. The theorem parameters of \cite{holden} always
+select the exact branch here. The global method takes 18 projected
+gradient steps on two dense sketches. It missed all 64 exact-input
+tests, illustrating the effect of finite optimization. In the adaptive
+heuristic, two extra probes at a level estimate energy and can double
+the next fit width on that level. For the pilot we used two colors
+and small widths instead of the large absolute constants in the proof.
+Equal splitting means $S_b=T_b/2$ in \eqref{eq:est}. It has no claim
+to the bound of Lemma~\ref{lem:core}.
+
+A second grid holds $k\in\{1,2\}$ and $L\in\{5,6,7\}$ in a full
+factorial design at both tolerances, with five families and three
+seeds per method. Of these 1,260 additional trials, 180 used fewer
+than $n$ products. At $k=2,L=7,\eps=0.35$, the shared fit used
+245 products and failed on 9 of 15 trials. The two-color pilot had
+median cost 856 and failed on all 15. This is evidence against the
+practicality of those small-width settings on this sample.
+
+In a separate six-input exercise at $n=8,k=1$, we solved a game with
+14 sampled or isotropic pairs, using four rounds and width 12.
+All hypotheses survived in these small runs. This checks the game
+and coefficient computations only. No full-grid computation was
+attempted. The auxiliary checker recomputed the optimum for 44 inputs,
+tested 312 covariance forms against the spectral formula, and tested
+1,200 perturbed truncations. Exact rational loops checked 3,888
+instances of the mass inequalities and 2,700 harmonic identities.
+The scripts and unrounded trial outcomes accompany the manuscript.
+
+\section{Verification and scope}
+\subsection{Lean}
+The accompanying \texttt{RE03} library defines recursive properness,
+squared Frobenius loss, the infimum, an adaptive measurable oracle
+strategy with a random seed, the success event and the minimum query
+count. It proves separability into rank-constrained infima, closedness,
+the zero-error characterization and the unconditional bounds
+$1\le q_*\le n$. For the latter upper bound it uses a measurable
+countable search after reading columns, with exact return on the closed
+model. It also proves the conversion of an integrable excess bound to
+success probability, the scalar refresh induction, the tree charge
+bound for finite spectral layers subject to their scalar trace and
+rank caps, the harmonic identity and the progress summation.
+The singular-value characterization, Gaussian sketch estimates,
+construction of those layers from spectral projectors, game analysis,
+adaptive information argument and Theorem~\ref{thm:main} as a whole are
+written proofs. The formal dependency audit does not certify those steps.
+
+\subsection{Extensions and remaining problem}
+The tree estimate works unchanged for arbitrary binary trees, with
+restriction to any subset of sibling interactions. It uses neither
+equal child sizes nor balanced masses. If each interaction occurs with
+multiplicity at most $b$, summing the same estimate incurs at most a
+factor $b$. The strip and refresh arguments also allow unequal
+partitions with a maximum depth bound and bounded leaf size.
+In HSS the off-diagonal bases must be nested. A blockwise truncation
+can violate this compatibility, so these arguments give no proper
+relative-error HSS theorem. For HODLR the remaining cost is
+$O(kL\log(2L))$ for the pilot. Its logarithm counts recursion depths.
+A linear-cost constant-factor pilot with a squared expectation bound
+would give the conjectured uniform rate by the rest of the proof.
+The necessity of such a logarithm is unknown.
+
+\subsection{Reproducibility}
+The companion directory \texttt{hodlr-query} contains the editable
+sources, exact tool pins via the workspace manifest, run instructions,
+data, audit output, and provenance notes. Computations use binary64
+NumPy and SciPy. The Lean build uses the pinned Mathlib revision.
+The source check of \cite{holden} reproduced the five assembly tests
+and the nested earlier verifier. The historical continuation verification
+suite is incomplete. We do not use its recorded runs as evidence.
+The mathematical result is a working claim awaiting independent scrutiny.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments.
+
+\begin{thebibliography}{99}
+\bibitem{bhatt} H. Bhatt, A. Alexanderian, and C. Chen,
+\emph{Adaptive matrix-free HODLR approximation with global error control},
+2026, \href{https://arxiv.org/abs/2611.40382}{arXiv:2611.40382}.
+\bibitem{chen} T. Chen, F. Duman Keles, D. Halikias, C. Musco, C. Musco,
+and D. Persson, \emph{Near-optimal hierarchical matrix approximation
+from matrix-vector products}, Proc. SODA 2025, 2656--2692,
+\href{https://arxiv.org/abs/2407.04686}{arXiv:2407.04686v2}.
+\bibitem{ct} T. M. Cover and J. A. Thomas, \emph{Elements of Information
+Theory}, 2nd ed., Wiley, 2006.
+\bibitem{ey} C. Eckart and G. Young, \emph{The approximation of one
+matrix by another of lower rank}, Psychometrika \textbf{1} (1936), 211--218.
+\bibitem{hmt} N. Halko, P.-G. Martinsson, and J. A. Tropp,
+\emph{Finding structure with randomness}, SIAM Rev. \textbf{53} (2011),
+217--288.
+\bibitem{holden} S. Holden, \emph{Sharper bounds for RE-03}, September 13,
+2026, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-re03-2026-09-13/submission/manuscript/re03_extended_results.pdf}{continuation manuscript}
+and \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-re03-2026-09-13/independent-review.md}{separate informal audit}.
+\bibitem{re03} OpenProblemsInNLA,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RE-03/README.md}{\emph{RE-03. Optimal matvec query complexity of HODLR approximation}},
+accessed December 18, 2026.
+\bibitem{vershynin} R. Vershynin, \emph{High-Dimensional Probability},
+Cambridge University Press, 2018.
+\bibitem{minimax} B. von Stengel, \emph{Zero-sum games and linear programming
+duality}, \href{https://arxiv.org/abs/2205.11196}{arXiv:2205.11196}, 2022.
+\end{thebibliography}
+\end{document}

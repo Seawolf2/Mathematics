@@ -1,0 +1,10 @@
+P,P size 1 symbolic identity passed 0.015
+N,N size 1 symbolic identity passed 0.018
+A,A size 1 symbolic identity passed 0.018
+P,P size 2 symbolic identity passed 0.032
+N,N size 2 symbolic identity passed 0.044
+A,A size 2 symbolic identity passed 0.049
+A,P symbolic identity passed 0.058
+A,N symbolic identity passed 0.067
+U residual symbolic identity passed 0.069
+SymPy 1.14.0 seconds 0.06880020900280215 maxrss 71909376

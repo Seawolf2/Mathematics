@@ -1,0 +1,45 @@
+macOS-27.2.1-arm64-arm-64bit-Mach-O 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)] Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+prime 100000007 seed 1234 torus [[825965, 472141, 132526, 17855], [105046, 856203, 620509, 46622]]
+m,r 1 1 pairs 4 input-sha256 bd4175bbd2ea107f1303c931ee98c1b88e6acf193ccabe5b6436a8bfbc52145f bundle 2 stratum 2 seconds 0.101
+m,r 2 1 pairs 16 input-sha256 925c1224e10e0cafaf70dcf4a5ab59f7f24c21dcb67bb19c70f625cff2a3626b bundle 4 stratum 4 seconds 0.016
+m,r 2 2 pairs 324 input-sha256 8ba41030b727ddbf9ecff9187c33bd19071c926fedfe4520499b5573a08e3f52 bundle 100000003 stratum 99999987 seconds 0.017
+m,r 3 1 pairs 36 input-sha256 185772be22aa375b04e67cf1002c7e0da9c5df95a72f510188e9ed70323719cc bundle 6 stratum 6 seconds 0.016
+m,r 3 2 pairs 11664 input-sha256 190e00420cc958807c857f1a790d4f91b2419356bcf46e0dea2e2972d4bf9dc7 bundle 99999963 stratum 99999867 seconds 0.023
+m,r 3 3 pairs 24336 input-sha256 ae2ad583adc8c2994902c7d9dc264521848f38e37be0839f6bc7860cfc3770e2 bundle 72 stratum 536 seconds 0.04
+m,r 4 1 pairs 64 input-sha256 c7250798d35895502db6cb35c0257cb46be16ab291b121914ef5228c23fc583b bundle 8 stratum 8 seconds 0.017
+m,r 4 2 pairs 104976 input-sha256 8a723b473c048629313acaa0408410186c8b75620d08cd4f3929ef2d2445b63b bundle 99999727 stratum 99999439 seconds 0.07
+m,r 4 3 pairs 3504384 input-sha256 84ae85accd77eef3bdbca0af30733b7cdce6199e5dec04ba320c1c664588b781 bundle 1056 stratum 8992 seconds 4.755
+m,r 4 4 pairs 2483776 input-sha256 d7492461bffa8d3263deb3ddfd4c3db2690a21ae370412e7486b015ff7000958 bundle 99996023 stratum 99968631 seconds 10.963
+residues [4, 24, 544, 31392] maxrss children 112918528
+prime 200000033 seed 57601 torus [[860355, 147633, 833892, 268069], [139437, 432141, 788788, 352932]]
+m,r 1 1 pairs 4 input-sha256 0755d507a31d3669f2bf90aa502026e9a4a909d899e374fefce25ffd8a94d44e bundle 2 stratum 2 seconds 0.069
+m,r 2 1 pairs 16 input-sha256 f06b815a7a56d1245b8d1ba0cc396de7df1ee597d54a38c97187d33b1c9ffad8 bundle 4 stratum 4 seconds 0.022
+m,r 2 2 pairs 324 input-sha256 a7a5848122432d2d2bb9271bef198a8e10577eb11ce5a112b07bad80044f1919 bundle 200000029 stratum 200000013 seconds 0.022
+m,r 3 1 pairs 36 input-sha256 eb012b9edfc405952248d626b724e800dd208df37e30df4cccb41e02cd253828 bundle 6 stratum 6 seconds 0.021
+m,r 3 2 pairs 11664 input-sha256 aaf654edfd4db3afede26600dd7c557f8022425c898289539bbbbe25c4ea4a66 bundle 199999989 stratum 199999893 seconds 0.028
+m,r 3 3 pairs 24336 input-sha256 807f51a0d472f9698af6146bcaf6f6c52213a6584afaf90e4756d36634721d96 bundle 72 stratum 536 seconds 0.044
+m,r 4 1 pairs 64 input-sha256 5fb265713377a91d9662659d68418882390038a1c7c1c4e288acf975e62c9765 bundle 8 stratum 8 seconds 0.021
+m,r 4 2 pairs 104976 input-sha256 c72f1cbc9557fa251fb6996b8428147648cdc2e4b7f5f01a455d693173c046f5 bundle 199999753 stratum 199999465 seconds 0.073
+m,r 4 3 pairs 3504384 input-sha256 eba97bc05840b56e8178203d8a4cc6c84607ad1860b803840adc641d0b45c798 bundle 1056 stratum 8992 seconds 4.419
+m,r 4 4 pairs 2483776 input-sha256 fc2d092e1c0daa3529055f04b395fc3d95571de1c05a2858243e581f8d2018cb bundle 199996049 stratum 199968657 seconds 10.332
+residues [4, 24, 544, 31392] maxrss children 112918528
+prime 90000049 seed 8219 torus [[310950, 394614, 543934, 618885], [246148, 638992, 195965, 683082]]
+m,r 1 1 pairs 4 input-sha256 76455e40358047823cbfb65db855f9dd09d30cc9f1ea302168898b26430eb9e3 bundle 2 stratum 2 seconds 0.063
+m,r 2 1 pairs 16 input-sha256 1383e2e38279609995d57ef4a140b03867a5a17c5e913847b9a4dd738ea8b388 bundle 4 stratum 4 seconds 0.016
+m,r 2 2 pairs 324 input-sha256 c851fb89c904ab730096a658690ffd54c7d58b509464d0ab3abd3362ffa326c9 bundle 90000045 stratum 90000029 seconds 0.016
+m,r 3 1 pairs 36 input-sha256 bff11215e10442cc2c7a1b1ac8e132a4dda5edc996150e25aba02d7a481a2a6a bundle 6 stratum 6 seconds 0.016
+m,r 3 2 pairs 11664 input-sha256 526f1eebd21cfb80e06a46dfea7eacc7792a403b5767a60a518b6a5e6296a424 bundle 90000005 stratum 89999909 seconds 0.022
+m,r 3 3 pairs 24336 input-sha256 ac4e29fe34c1cd66d0ba59a345ac36d6862c84624a9a0f20402a10f7cb7fd17b bundle 72 stratum 536 seconds 0.038
+m,r 4 1 pairs 64 input-sha256 07fb67ea6b0c70536053676f23ca79ff5a2e7ee83394a7ebd515020d17cb62a2 bundle 8 stratum 8 seconds 0.016
+m,r 4 2 pairs 104976 input-sha256 46ef4971c64d91a12e84c0d4c3b18eb1eccbbccc21d797669cb3af35205786f1 bundle 89999769 stratum 89999481 seconds 0.067
+m,r 4 3 pairs 3504384 input-sha256 cefb1bd249b67ed9b0716ac60025ef0053d6a466a5246cedfb1fd9114d52b9be bundle 1056 stratum 8992 seconds 4.608
+m,r 4 4 pairs 2483776 input-sha256 6f58b7cf8cea677f013aaa70908a5f5ab3598d8ba9c43570540d792edc96138e bundle 89996065 stratum 89968673 seconds 10.477
+residues [4, 24, 544, 31392] maxrss children 113311744
+modulus 1800001403000251090011319 degrees [4, 24, 544, 31392]
+claimed formula [4, 24, 544, 65664]
+       48.09 real        47.07 user         0.42 sys
+time: sysctl kern.clockrate: Operation not permitted

@@ -1,6 +1,6 @@
 name = "Mathematics"
 version = "0.1.0"
-defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01"]
+defaultTargets = ["TridiscBohr", "Nystrom", "TR03", "IE27", "PF01", "RE03", "SP03"]
 
 [[require]]
 name = "TauCeti"
@@ -26,3 +26,11 @@ srcDir = "radau-disk/lean"
 [[lean_lib]]
 name = "PF01"
 srcDir = "subset-intersection/lean"
+
+[[lean_lib]]
+name = "RE03"
+srcDir = "hodlr-query/lean"
+
+[[lean_lib]]
+name = "SP03"
+srcDir = "symplectic-ed/lean"

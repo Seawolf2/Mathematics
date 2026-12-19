@@ -1,0 +1,31 @@
+name: RE-03
+on:
+  push:
+    paths: ['hodlr-query/**', 'lake*', 'lean-toolchain', 'Audit.lean', '.github/workflows/re03.yml']
+  pull_request:
+    paths: ['hodlr-query/**', 'lake*', 'lean-toolchain', 'Audit.lean', '.github/workflows/re03.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof-and-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - name: Install numerical and LaTeX packages
+        run: |
+          python -m pip install -r hodlr-query/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y latexmk lmodern texlive-latex-recommended texlive-latex-extra
+      - name: Install Lean and fetch the build cache
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+      - name: Check Lean, all numerical grids and the paper
+        run: FULL=1 sh hodlr-query/check.sh

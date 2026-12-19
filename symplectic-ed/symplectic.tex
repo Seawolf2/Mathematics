@@ -1,0 +1,1438 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{18,63,91}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\I}{\mathrm i}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ED}{\operatorname{EDdeg}}
+\newcommand{\Eu}{\operatorname{Eu}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\IG}{\operatorname{IG}}
+\newcommand{\csm}{c_{\mathrm{SM}}}
+\newcommand{\ch}{\chi_c}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\radic}{\operatorname{rad}}
+\newcommand{\bp}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\baseurl}{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main}
+\newcommand{\sm}{\smallskip}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\title[Symplectic approximation in rank four]{Beyond the Baaijens--Draisma conjecture\\
+Critical-point counts for symplectic matrix approximation}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 14N10, 15B10. Secondary 14C17, 14L35, 65F18}
+\keywords{Euclidean distance degree, symplectic group, isotropic Grassmannian,
+Euler obstruction, logarithmic cotangent bundle}
+\begin{document}
+\begin{abstract}
+We obtain $31\,392$ complex critical points of squared Frobenius
+distance to the symplectic group of $8$ by $8$ matrices for general data.
+The proposed formula gives $65\,664$. We degenerate the group by scalar
+multiplication. Differentiating a critical value with respect to both the
+scale and the data rules out poles in the critical matrix. At a rank $r$
+limit the transverse linear problem contributes $2^{m-r}$ branches.
+The resulting degree is $2^m$ plus a signed Euler characteristic on
+projective rank $m$ matrices with isotropic row and column spaces.
+Logarithmic conormal classes and a recursion on symmetric matrices
+give a finite combinatorial formula in every rank. We evaluate it
+through rank four by two different chart constructions. Independently,
+contraction certificates give $31\,186$ distinct simple points at one datum.
+The geometric argument is a conventional proof. Lean checks selected
+algebraic steps and the final arithmetic conditional on the geometric
+identities and computed residues.
+\end{abstract}
+\maketitle
+
+\section{The count and the method}
+
+Write $N=2m$ and
+\[
+ J=\begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix},\qquad
+ G_m=\{X\in\C^{N\times N}:X\T JX=J\}.
+\]
+Put $\bp{A}{B}=\tr(A\T B)$, $q(A)=\bp{A}{A}$ and
+$\ell_U(A)=\bp{U}{A}$. Throughout, $\mathsf T$ denotes ordinary
+transpose. We study the cardinality $D_m$ of the critical set of
+$q(X-U)$ on $G_m$, for $U$ in a nonempty Zariski open subset of
+$\C^{N\times N}$. The group is the complexification of the standard
+real symplectic group. The choice of the symmetric form relative to
+$J$ is essential.
+
+\begin{theorem}\label{main}
+For $m=1,2,3,4$, respectively, the degrees are
+\[
+                      4,\quad 24,\quad 544,\quad \boxed{31\,392}.
+\]
+Consequently $D_m=2^{m^2}+2^{2m-1}$ fails at $m=4$.
+\end{theorem}
+
+The first three entries and the proposed pattern occur in
+Baaijens and Draisma \cite[\S5]{BD}. The formula is the subject of
+SP-03 \cite{repo}. The degree formulas for flags,
+Grassmannians and Stiefel manifolds in \cite{LLY} illustrate how much the
+choice of model matters. In the present problem the complex orthogonal
+symplectic transformations form a copy of $\GL_m$ in a suitable basis.
+Their left and right action has dimension at most $2m^2$ on a data
+space of dimension $4m^2$. It does not give a diagonal normal form
+for arbitrary general data.
+
+Holden \cite{H1,H2} reduced the equations to saturated quartics
+and then to a rational matrix map. His certificates gave $31\,183$
+simple points at rank four, hence $D_4\ge31\,184$ by parity.
+The earlier upper bound in \cite{H2} uses the ordinary degree
+of $G_m$ from \cite{brand}. We count the entire generic fiber by a specialization
+that keeps track of every branch. The arithmetic of that count is
+independent of the root files.
+
+Let $Z_{m,r}$ be the cone of matrices $Y$ of rank at most $r$
+such that $Y\T JY=YJY\T=0$, and $S_{m,r}$ its rank $r$ locus.
+Use $0\le r\le m$, $S_{m,0}=\{0\}$, and let $E_{m,r}$ count the
+critical points of $q(Y-U)$ on $S_{m,r}$ for general $U$.
+In particular $E_{m,0}=1$. For a general hyperplane $H$ and
+the fixed quadric $Q=\{q=0\}$ put
+\[
+ C_{m,r}=\ch\bigl(\PP S_{m,r}\setminus(Q\cup H)\bigr)
+ \qquad(1\le r\le m).
+\]
+Here $\ch$ is compactly supported Euler characteristic, also used
+for the integral of an integer-valued constructible function.
+Projectivizations parametrize lines.
+
+\begin{theorem}\label{all}
+For every $m\ge1$,
+\begin{equation}\label{answer}
+ D_m=\sum_{r=0}^m 2^{m-r} E_{m,r}
+     =2^m+(-1)^{m-1}C_{m,m}.
+\end{equation}
+\end{theorem}
+
+This gives an all-rank characterization involving a single open stratum.
+Theorem~\ref{sumtheorem} below gives a finite formula in signed
+subsets and interleavings for every $m$. We do not know a simple
+closed form for the resulting integers.
+In particular the term $2^m$ comes from a linear problem at the vertex.
+Neither of the two proposed powers is used as a branch multiplicity.
+
+\section{Equations and earlier reductions}\label{eqs}
+At $X\in G_m$ the constraint differential takes $Y$ to
+$Y\T JX+X\T JY$. The image of $XJ^{-1}W/2$ is $W$ for each skew
+matrix $W$. Thus the group is smooth of dimension
+$N^2-\binom{N}{2}=m(2m+1)$. It is irreducible, as also follows
+by successively choosing hyperbolic pairs in a symplectic basis.
+Indeed the first vector is arbitrary nonzero, its partner lies
+in an affine hyperplane, and their symplectic complement has a
+locally trivial frame problem of rank one less.
+
+Its tangent space consists of $XH$ with
+$H\T J+JH=0$, equivalently $H=JZ$ with $Z$ symmetric.
+Testing with the diagonal units and symmetrized matrix units gives
+\begin{equation}\label{full}
+ X\T JX=J,\qquad R+R\T=0,\qquad R=(U-X)\T XJ .
+\end{equation}
+The first strict upper triangle and the second weak upper triangle
+give $N^2$ quadrics. In particular the affine B\'ezout bound is
+$D_m\le 2^{4m^2}$. Since $XJX\T=J$,
+\begin{equation}\label{normal}
+ U=X+JXK,\qquad K\T=-K,\qquad K=-R.
+\end{equation}
+Conversely this identity gives $R=-K$.
+The incidence map $(X,K)\mapsto X+JXK$ has source dimension $N^2$.
+Its differential at $(I,0)$ is invertible by the real orthogonal
+tangent and normal decomposition and complexification. Dominance,
+generic finiteness and separability give a finite \'etale map after
+shrinking the data space \cite{hart}. More explicitly one can clear
+denominators in the integral equations for a finite set of coordinate
+generators over the function field, then remove the branch locus.
+The generic incidence fiber is reduced and has constant cardinality.
+The image of any fixed proper closed subset of the source is contained
+in a proper closed subset of the target after taking closure. We use
+this dimension argument repeatedly. The same incidence argument for
+a smooth locally closed stratum uses its normal bundle and allows an
+empty generic fiber if the map is not dominant. In local coordinates
+the kernel of the differential of projection is the kernel of the
+critical Hessian, by differentiating the stationarity equations.
+
+For comparison, write $D=I+K^2$, $P=U-JUK$.
+Equation \eqref{normal} implies $P=XD$. Multiplying by the companion
+operator $A\mapsto A+JAK$ proves the converse when $\det D\ne0$.
+Expanding $P\T JP$ gives
+\[
+ U\T JU+(U\T U)K+K(U\T U)-K(U\T JU)K=DJD.
+\]
+The denominator is invertible at $K=0$, so generic critical points
+are preserved by localization there. Only the localized equations
+have this reconstruction guarantee \cite{H1}.
+
+For completeness we record how \eqref{answer} applies to the Stein
+map in \cite{H2}. With
+$P_0=2^{-1/2}\bigl(\begin{smallmatrix}I&\I I\\\I I&I\end{smallmatrix}\bigr)$
+and $Q_0=\bigl(\begin{smallmatrix}0&I\\I&0\end{smallmatrix}\bigr)$
+we have $P_0\T JP_0=J$ and $P_0\T P_0=\I Q_0$.
+Conjugating by $P_0$ gives the pairing $\tr(Q_0Y\T Q_0Z)$.
+For invertible leading data block $a$, left multiplication by
+$\operatorname{diag}(a^{-1},a\T)$ preserves both forms and gives
+data $\bigl(\begin{smallmatrix}I&b\\c&d\end{smallmatrix}\bigr)$.
+The unnormalized open set is a product of the normalized space with
+$\GL_m$. On the symplectic chart
+\[
+ X=\begin{pmatrix}A&AS\\TA&TAS+A^{-\mathsf T}\end{pmatrix},
+ \quad S=S\T,\quad T=T\T,\quad C=4A-I,
+\]
+the objective, up to scaling and a constant, is
+\begin{align*}
+ &\tfrac18\tr\bigl(T(CSC\T-S)\bigr)
+ -\tr(ASc\T)-\tr(TAb\T)-\tr(Ad\T)-\tr(A^{-1}).
+\end{align*}
+The chart follows by solving the group equations for the other blocks.
+The two symmetric derivatives and then the $A$ derivative give
+\begin{align*}
+ CSC\T-S&=(C+I)b\T+b(C+I)\T,\\
+ C\T TC-T&=c\T(C+I)+(C+I)\T c,\\
+ d=\Psi_{b,c}(C)&=TCS-cS-Tb+16\big((C+I)^{-\mathsf T}\big)^2.
+\end{align*}
+The determinant of $S\mapsto CSC\T-S$ on symmetric matrices is
+$\Delta=\prod_{i\le j}(\lambda_i\lambda_j-1)$, by diagonalization
+on a dense set. Equivalently it is
+$\det(C-I)\det(C+I)\det(\bigwedge^2 C-I)$.
+In the ordinary symmetric basis the mixed derivative has determinant
+$8^{-m(m+1)/2}2^{\binom m2}\Delta=2^{-m(m+2)}\Delta$.
+The powers of two are the Gram factors of the off-diagonal basis.
+At $U=X=I$ the chart and eliminations are regular. Thus generic
+coverage follows from incidence and the product normalization.
+Eliminating the invertible linear systems is a scheme isomorphism
+on the open set. For general $b,c$ the degree of $\Psi_{b,c}$ on
+$\Delta\ne0$ is therefore given by \eqref{answer}.
+
+\section{Scalar degeneration and completeness}\label{scalar}
+
+\subsection{A product chart}
+Use the alternating matrix
+\[
+ J'=\begin{pmatrix}0&0&I_r\\0&J_{m-r}&0\\-I_r&0&0\end{pmatrix}
+\]
+in adapted bases. Independent symplectic row and column operations
+are used here for local coordinates. We carry the objective along
+under these operations.
+
+\begin{lemma}\label{slice}
+Near a rank $r$ point of $Z_{m,m}$ the family
+\begin{equation}\label{family}
+ Y\T JY=s^2J,\qquad YJY\T=s^2J
+\end{equation}
+has coordinates $(z,W,s)$ with $z$ in a smooth open chart of
+$S_{m,r}$ and $W$ in the same family of size $2(m-r)$.
+At $s=0$ the rank is $r+\rk W$. The derivative with respect to $W$
+at $W=s=0$ embeds the transverse matrix space independently of the
+$z$ directions.
+\end{lemma}
+
+\begin{proof}
+The group acting on both sides is transitive on $S_{m,r}$ by symplectic
+basis extension and change of basis in each isotropic plane. Arrange
+that the upper left $r$ by $r$ block $A$ is invertible. The first
+block column multiplied on the right by $A^{-1}$ is $[I\,;B\,;C]$
+in vertical stacking notation, with $C-C\T+B\T J_{m-r}B=0$.
+It is the first block column of the lower symplectic unipotent
+\[
+ L=\begin{pmatrix} I&0&0\\ B&I&0\\ C&-B\T J_{m-r}&I\end{pmatrix}.
+\]
+The transposed construction on the first row gives an upper symplectic
+unipotent $R$. Their parameters and $A$ are free coordinates $z$,
+using the symmetric part of $C$ and its row analogue. Multiplication
+by $L^{-1}$ on the left and $R^{-1}$ on the right kills the outer
+entries of that first column and row. Pairing with them in
+\eqref{family} forces the remaining last row and column. The result is
+\[
+                 Y=L\,\operatorname{diag}(A,W,s^2 A^{-\mathsf T})R.
+\]
+Substitution gives precisely the smaller equations, also at $s=0$.
+The inverse coordinate functions are regular on this chart. The
+first row and column recover $z$, proving the independence assertion.
+The proof includes the empty blocks for $r=0,m$.
+\end{proof}
+
+The stratum $S_{m,r}$ is a bundle of invertible tensors over two copies
+of $\IG(r,2m)$, the variety of isotropic $r$-planes in $\C^{2m}$.
+It is smooth, irreducible, and dense in $Z_{m,r}$ by the same chart
+or by extending both isotropic spaces. Its dimension is
+\begin{equation}\label{dims}
+ b_r=r(2m-r)-\binom r2,\qquad
+ \dim\IG(r,2m)=b_r,\qquad \dim S_{m,r}=2b_r+r^2=4mr-2r^2+r .
+\end{equation}
+Indeed the alternating restriction imposes $\binom r2$ independent
+conditions, as is also seen in the coordinates of Lemma~\ref{slice}.
+
+\subsection{A bound in the valuation ring}
+
+We make the generic data entries independent indeterminates and use
+the algebraic closure $K$ of $\C(U_{ij})$. For $s\ne0$ the points
+on $sG_m$ for the datum $U$ correspond to points on $G_m$ for $U/s$.
+Over $\overline{K((s))}$ this is the generic fiber and consists of
+$D_m$ distinct points. By Newton--Puiseux we can use $s=t^e$, $e\ge1$,
+for each of the finitely many branches, with entries in $K((t))$.
+Write $\mathcal O=K[[t]]$ and let $v$ be the minimum of the entry
+orders for a matrix.
+
+\begin{lemma}\label{rad}
+For $X\in G_m(K((t)))$ there is $H\in\mathfrak{sp}_{2m}(K((t)))$
+such that $X-XH$ has entries in $\mathcal O$.
+\end{lemma}
+\begin{proof}
+There are $L,R\in G_m(\mathcal O)$ with
+$X=L\operatorname{diag}(a_1,\ldots,a_m,a_1^{-1},\ldots,a_m^{-1})R$
+where $v(a_i)\le0$. Here is an elementary argument. A nonzero entry
+of least valuation has order at most zero since the symplectic products
+include $1$. Move it to the first diagonal position by signed symplectic
+permutations. The elimination in Lemma~\ref{slice} with $r=1$ and
+$s=1$ uses integral parameters since all entries divided by the pivot
+are integral. The remaining middle block is symplectic. Repeat in
+that block. Now take $H=R^{-1}\operatorname{diag}(I,-I)R$.
+Only the integral reciprocal half survives in $X-XH$.
+\end{proof}
+
+\begin{proposition}[No poles]\label{nopoles}
+Every critical branch $Y=sX$ on \eqref{family} for the generic datum
+has entries in $\mathcal O$.
+\end{proposition}
+
+\begin{proof}
+Put $f=q(Y-U)$, $\delta=t\,d/dt$ and let $\partial_{ij}$ differentiate
+the independent variable $U_{ij}$ in the coefficients. These derivations
+extend uniquely to the algebraic coefficient field in characteristic
+zero. They preserve the order filtration. Differentiating $X\T JX=J$
+shows that $\delta Y-eY$ and each $\partial_{ij}Y$ lie in
+$Y\mathfrak{sp}_{2m}$. By stationarity,
+\begin{equation}\label{envelope}
+ \delta f=2e\bp{Y-U}{Y-YH},\qquad
+ \partial_{ij} f=-2(Y-U)_{ij}
+\end{equation}
+for every $H$ in that Lie algebra. If $v(Y)=k<0$, Lemma~\ref{rad}
+gives $v(\delta f)\ge k+e\ge k+1$. Since $k+1\le0$,
+$v(f)\ge k+1$ as well. Indeed no nonzero negative power is killed
+by $\delta$. Then $v(\partial_{ij}f)\ge k+1$ for all $i,j$,
+contradicting the second identity at an entry of order $k$.
+\end{proof}
+
+It is important to differentiate in the data \emph{before} specializing
+them. A bound on the single scalar $q(Y-U)$ alone cannot control
+entries over a field containing isotropic vectors.
+
+\subsection{Transverse multiplicity}
+
+\begin{lemma}\label{linear}
+A general linear form $\ell_V$ on $G_a$ has $2^a$ simple critical
+points. Over a discrete valuation ring with algebraically closed
+residue field of characteristic zero, if $V$ reduces to a point of
+the open set in this statement, every such critical matrix is integral
+and specializes to one of the $2^a$ points.
+\end{lemma}
+\begin{proof}
+For $a=0$ use the single empty matrix. Otherwise, by the same normal
+calculation as in \eqref{normal},
+\[
+ V=JXK,\quad K\T=-K,\quad V\T JV=-KJK,\quad
+ (JK)^2=M:=-JV\T JV .
+\]
+For invertible $V$ and $K$ the displayed Gram equation suffices, with
+$X=-JVK^{-1}$. The matrix $M$ is self-adjoint for the alternating
+form, meaning $M\T J=JM$. Its characteristic polynomial is the
+square of a normalized Pfaffian of $\lambda J-V\T JV$.
+Require $a$ distinct nonzero roots of this Pfaffian, possible already
+for diagonal $V$. The generalized eigenspaces are mutually orthogonal
+symplectic planes. A self-adjoint endomorphism on a symplectic plane is
+scalar by the two by two equations, so $M$ is diagonalizable.
+A self-adjoint square root commutes with $M$, hence makes one sign
+choice on each plane. Conversely each choice gives $K=-J\sqrt M$
+skew and the asserted reconstruction. This proves simplicity as well.
+Locally after adjoining the distinct roots and square roots, the spectral
+idempotents are
+$\prod_{j\ne i}(M-\lambda_j I)/(\lambda_i-\lambda_j)$.
+Over these split coordinates the commutation equations force all
+off-block entries to vanish, even over dual numbers, and the remaining
+scalar square equations have unit derivatives. The same formulas use
+only integral elements and unit denominators in the valuation ring
+after splitting, which proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{transverse}
+Every point counted by $E_{m,r}$ is the limit of exactly $2^{m-r}$
+critical branches, each unramified in $s$. These are all the branches.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{nopoles} there is a finite limit $Y_0$ on the
+central cone. Use Lemma~\ref{slice} at its rank $r$ and write
+$F(z,W,s)=q(Y(z,W,s)-U)$, including any coordinate changes in $Y$.
+The $z$ derivatives vanish in the limit, so $Y_0$ is critical on
+$S_{m,r}$. At every such point the Hessian in $z$ is invertible
+for general data by the normal incidence argument of Section~\ref{eqs}.
+Also $F_W(z_0,0,0)$ is a general linear datum in the sense of
+Lemma~\ref{linear}. Indeed, over each fixed $Y_0$, the allowed
+$U-Y_0$ annihilate exactly the specified tangent directions as
+linear constraints. Their restriction to the independent $W$ directions
+ranges over the whole dual space. Failure of the open condition thus
+has smaller dimension in the incidence, and its image is generically
+avoided. A finite chart cover suffices.
+
+Write $W=sZ$, $Z\in G_{m-r}$. For $s\ne0$ the remaining equations,
+after division by $s$, say precisely that $Z$ is critical for the
+linear form $F_W(z,sZ,s)$ on this smaller group. Its coefficients
+are integral since $W$ is integral and tends to zero.
+Lemma~\ref{linear} now implies that $Z$ too is integral and has one
+of the $2^{m-r}$ indicated limits. Conversely use the undivided
+$z$ equations and the divided transverse equations as a regular
+system in $z,Z,s$. At $s=0$ the first set is independent of $Z$.
+The diagonal blocks of the Jacobian in local coordinates are the
+two nonsingular Hessians just obtained. The formal implicit function
+theorem gives a unique lift in $K[[s]]$ for each choice, still unique
+after ramification. This both supplies the branches and prevents any
+additional ones. The first equality in \eqref{answer} follows.
+\end{proof}
+
+\section{A cancellation of Euler obstructions}\label{eu}
+
+\begin{lemma}\label{ob}
+On $S_{m,k}$, $0\le k\le r$, one has
+\[
+            \Eu_{Z_{m,r}}=2^{r-k}\binom{m-k}{r-k}.
+\]
+For $k>0$ the same value holds on the corresponding projective stratum.
+\end{lemma}
+
+\begin{proof}
+Local product invariance of Euler obstruction and Lemma~\ref{slice}
+reduce to the value $u(a,h)$ at the vertex of $Z_{a,h}$ with
+$a=m-k$, $h=r-k$. Projectivizing removes a smooth factor. Clearly
+$u(a,0)=1$. For $h>0$ a general linear function has no critical
+point on the smooth locus of this cone. At a nonzero smooth point
+this follows by generic finiteness or emptiness of the conormal
+projection and scalar invariance of its fibers. The vertex is singular
+because rank one tensors span the ambient space. By the affine linear
+Euler obstruction formula \cite[Theorem~3.10]{MRWa}, the integral of
+$\Eu$ over the cone equals that over a general affine slice
+$\ell=1$. On the cone the integral is $u(a,h)$ since all other
+strata have a free scalar factor.
+
+To evaluate the slice, a general coefficient matrix can be reduced
+by symplectic transformations on both sides to diagonal form with
+each diagonal value repeated on a hyperbolic pair. Indeed the
+eigenspace decomposition of $-JV\T JV$ in Lemma~\ref{linear} gives
+a symplectic change of basis in the source. The images of the
+resulting hyperbolic pairs, divided by square roots of their
+eigenvalues, are a symplectic basis in the target. Transposes and
+inverses of symplectic matrices are symplectic, so this applies
+also to the dual action. We use it only for the linear slice.
+Conjugation by the diagonal symplectic torus now fixes $\ell$.
+Euler characteristic localizes to its fixed set, by the torus
+fixed-point formula for constructible sets or by decomposing the
+nonfixed part into orbits with Euler characteristic zero.
+A diagonal matrix of rank $j$ in this cone has one nonzero entry
+on each of $j$ chosen hyperbolic pairs. The slice is thus
+$2^j\binom aj$ copies of a sum of $j$ nonzero coordinates equal
+to one, after rescaling. Inclusion-exclusion gives $(-1)^{j-1}$
+for the latter characteristic. Consequently
+\[
+ u(a,h)=\sum_{j=1}^h(-1)^{j-1}2^j\binom aj\,u(a-j,h-j).
+\]
+Substitution of $2^h\binom ah$ reduces the recurrence to the binomial
+theorem. This proves the lemma by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+The projective theorem of Maxim, Rodriguez and Wang
+\cite[Theorem~1.3]{MRWp} for the \emph{specified} quadric gives
+\begin{equation}\label{mrw}
+ E_{m,r}=(-1)^{r-1}\sum_{k=1}^r
+       2^{r-k}\binom{m-k}{r-k}C_{m,k}\qquad(r>0).
+\end{equation}
+Indeed $\dim\PP Z_{m,r}\equiv r-1\bmod 2$ by \eqref{dims}.
+Any smooth points of smaller rank can be discarded by dimension
+in the smooth-locus incidence. For fixed $k$ the coefficient in
+$\sum_{r=1}^m 2^{m-r} E_{m,r}$ is
+$(-1)^{k-1}2^{m-k}\sum_{j=0}^{m-k}(-1)^j\binom{m-k}{j}$.
+Only $k=m$ survives. The vertex contributes $2^m$ by
+Proposition~\ref{transverse}.
+\end{proof}
+
+\section{From the quadric to vector bundles}\label{bundles}
+
+For fixed $m,r$ let $B=\IG(r,2m)^2$, with tautological planes
+$L,M$ from the two factors. Put $V=L\otimes M$ and identify tensors
+with matrices using $a\otimes b\mapsto ab\T$. Define $B_{m,r}$ to be
+the Euler characteristic in $\PP(V)$ of the complement of the
+pullbacks of $Q$ and a general $H$. The fiber over a matrix of rank
+$k$ consists of all ways of extending each of two isotropic $k$-planes.
+The choices on either side form $\IG(r-k,2(m-k))$, whose Euler
+characteristic is $2^{r-k}\binom{m-k}{r-k}$ by counting coordinate
+planes fixed by a maximal torus. Hence
+\begin{equation}\label{triangle}
+ B_{m,r}=\sum_{k=1}^r4^{r-k}\binom{m-k}{r-k}^2 C_{m,k}.
+\end{equation}
+Define integers $\gamma_n$ by
+\begin{equation}\label{inverse}
+ \gamma_0=1,\qquad
+ \gamma_n=-\sum_{j=1}^n 4^j\binom nj^2 \gamma_{n-j}\quad(n>0).
+\end{equation}
+Equivalently the two formal power series satisfy
+\[
+ \left(\sum_{n\ge0}\gamma_n t^n/(n!)^2\right)
+ \left(\sum_{j\ge0}4^j t^j/(j!)^2\right)=1.
+\]
+Then $C_{m,m}=\sum_{r=1}^m \gamma_{m-r} B_{m,r}$. Indeed the
+coefficient of $C_{m,k}$ after substitution of \eqref{triangle} is
+$\sum_{j=0}^{m-k}\gamma_{m-k-j}4^j\binom{m-k}j^2$.
+It equals one at $k=m$ and zero otherwise. In particular
+$C_{4,4}=B_{4,4}-4B_{4,3}+48B_{4,2}-1216B_{4,1}$.
+
+Here the quadratic form on $V$ is $g=g_L\otimes g_M$, with $g_L,g_M$
+the restrictions of the original symmetric form. Its rank changes
+over $B$. The next two sections give the intersection formula used
+to evaluate \eqref{triangle}. We provide details because treating
+$g$ as a general quadric gives a different problem.
+
+\subsection{Fiber integration}
+For a point of $B$ write $W=\operatorname{im}(g:V\to V^*)$
+and $n=\dim W$. On $W$ let $g^\vee$ denote the inverse of the
+induced nondegenerate form on $V/\radic g$. For $\lambda\in V^*$ set
+\[
+ \varphi(\lambda)=
+ \begin{cases}
+ (-1)^{n-1}&n>0,\ \lambda\in W,\ g^\vee(\lambda,\lambda)\ne0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+This is the fiber characteristic of $\{[x]:g(x,x)\ne0,\lambda(x)\ne0\}$.
+Indeed, use the slice $\lambda(x)=1$. If $\lambda$ is nonzero on
+the radical, the remaining complement has a scalar action on its
+nondegenerate coordinates with no fixed points. Otherwise the radical
+gives a free affine factor. In the nondegenerate quotient an isotropic
+nonzero $\lambda$ makes the sliced equation linear in one coordinate
+with constant nonzero coefficient, giving characteristic zero for the
+complement. In the remaining case the excluded set is a nonzero level
+of a nonsingular quadratic form in $n-1$ variables. Its complement
+has characteristic $(-1)^{n-1}$, by induction projecting off a square
+variable, starting with one point in dimension zero.
+
+The hyperplane comes from a general global section $\sigma$ of $V^*$
+in the subspace of ambient linear forms. These generate every fiber.
+With $i$ the zero section and Chern classes pulled back as needed,
+\begin{equation}\label{pull}
+ B_{m,r}=\int_B \frac{i^!\csm(\varphi)}{c(V^*)}.
+\end{equation}
+Here and below integration extracts the zero-dimensional component.
+Indeed $\sigma$ is transverse to strata adapted to $\varphi$ by
+generic smoothness of the evaluation family, which is a submersion.
+The noncharacteristic pullback theorem \cite{sch} gives the right side
+with $\sigma$ in place of $i$, and the two Gysin pullbacks coincide
+by vector bundle homotopy invariance. The Chern--Schwartz--MacPherson
+class is normalized to $c(TX)\cap[X]$ on a smooth $X$.
+
+\subsection{A logarithmic graph computation}\label{graph}
+We give the local rule for \eqref{pull}. Work equivariantly with
+the torus preserving both forms on each factor. We use equivariant
+CSM classes, their locality on invariant open sets and proper
+functoriality \cite{ohm,weber}. In a fixed-point calculation a
+proper modification, or a sum of proper maps, may be used whenever
+the direct image of the indicated constructible functions is the
+desired function. For a base change $f:\widetilde B\to B$ this
+operation commutes with \eqref{pull} by proper base change for the
+zero-section Gysin map. Thus a calculation may proceed locally over
+one fixed point at a time. Concretely, restrict the class to an
+invariant neighborhood and divide its restriction by the equivariant
+Euler class of the tangent space. For a proper pushforward this
+quotient is the sum of the corresponding quotients upstairs over
+the given point. This is the localized pushforward formula, applied
+before taking the ordinary degree. No integrals of ordinary CSM
+classes over noncompact charts are required.
+
+Suppose that on such a smooth base $T$, with simple normal crossings
+boundary $D$, the summand to compute is extended by zero from
+$T^\circ=T\setminus D$. Suppose $W\subset V^*$ extends as a subbundle
+of rank $n>0$ and, in a local frame of $W$, the matrix $A$ of $g^\vee$,
+up to a common rational factor, has blocks
+\begin{equation}\label{ordered}
+ A=\operatorname{diag}(a_1 A_1,\ldots,a_h A_h),
+ \qquad a_1=1,\quad a_j\mid a_{j+1}.
+\end{equation}
+The $A_j$ are regular and symmetric with invertible determinant,
+and successive ratios are monomials in the boundary parameters up to
+units. The rational factor has no zeros or poles in $T^\circ$.
+Let $\Gamma$ be the closure of $[z]\mapsto[Az]$ over $T^\circ$
+in $\PP(W)\times_T\PP(W^*)$. Write $H_z,H_y$ for the two
+hyperplane classes and $\pi$ for projection to $\PP(W)$.
+
+\begin{lemma}\label{graphlemma}
+On $\PP(W)$, the CSM class of
+$\{[z]\text{ over }T^\circ:z\T Az\ne0\}$ is
+\begin{equation}\label{graphclass}
+ c(T_T(-\log D))\,c(T_{\PP(W)/T})\cap
+ \pi_*\left(\frac{[\Gamma]}{1+H_z+H_y}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First describe the fibers of the graph. Replace the target variables
+by the inverse block transforms $A_j^{-1}$ and denote the resulting
+variables by $y'_i$ in an ordering compatible with \eqref{ordered}.
+Write $\alpha_i$ for the corresponding scalar $a_j$. The equations
+\[
+ z_i y'_j=(\alpha_j/\alpha_i)z_j y'_i\qquad(i<j)
+\]
+give a flat family. To see this, sort a monomial so the indices on
+$y'$ precede those on $z$. Each swap reduces inversions. For a given
+multiset of indices and bidegree there is one sorted monomial, and
+these are independent over the base since they are independent on
+the generic diagonal graph. This proves freeness in each bidegree
+and identifies the closure. At a boundary point group together
+successive blocks having unit ratio. The fiber has one component
+per resulting block, with $z$ zero before the block, $y'$ zero
+after it, and the two lists proportional within it. The same sorting
+argument, or taking the intersection of these component ideals, gives
+multiplicity one. More explicitly the initial ideal for the sorting
+order is generated by the square-free monomials $z_i y'_j$, $i<j$,
+so every fiber is reduced.
+
+The incidence divisor $y(z)=0$ on $\Gamma$ has class $H_z+H_y$.
+It contains no component of a fiber, since on the pivot block the
+quadratic form is nondegenerate. Flatness and the fiber dimensions
+therefore show that its cycle is the closure of the incidence
+over $T^\circ$, without an extra boundary divisor.
+
+On the open base the relative quadric is smooth as a hypersurface
+of the projective bundle (empty for $n=1$). Its conormal line in the
+logarithmic cotangent bundle extends over the incidence cycle as
+$\mathcal O(-1,-1)$. In a trivialization, the fiber part is
+$2y(dz)$ and the base part, with the same normalization, is
+\[
+ \sum_j y_j\T\left(A_j^{-1}dA_j+I\,d\log a_j\right)z_j ,
+\]
+where subscripts in this expression denote blocks. This follows by
+differentiating $z\T Az$ and replacing $Az$ by a proportional $y$.
+An overall scalar change in $A$ adds a multiple of $y(z)$.
+These forms are regular logarithmic forms, agree by density under
+coordinate changes, and the vertical covector is nonzero on incidence.
+They thus give the asserted line and determine $[y]$ from its
+vertical part. In particular the incidence maps with generic degree
+one onto the projectivized logarithmic conormal closure.
+
+For clarity, the logarithmic characteristic-cycle formula of
+Maxim, Rodriguez, Wang and Wu \cite[Theorem~1.1]{MRWW} gives the
+CSM class of the smooth open quadric, extended by zero, as the
+ambient logarithmic tangent Chern class times the pushforward
+of its logarithmic conormal incidence divided by $1+H_z+H_y$.
+In this specialization the signed cotangent formula becomes
+the tangent formula by alternating signs in codimension. The
+conormal line has first Chern class $-H_z-H_y$, so the divisor
+contributes $(H_z+H_y)/(1+H_z+H_y)$ on the graph. The use of
+$Rj_*$ in that theorem gives the same Euler function as extension
+by zero here, by Verdier duality for the smooth open hypersurface.
+Equivariantly the formula follows by applying the ordinary formula
+on smooth finite-dimensional approximations to the torus quotient,
+dividing by the tangent class of the auxiliary base as in \cite{ohm}.
+The logarithmic conormal calculation is unchanged in those local
+trivializations. Subtract from the class of the open ambient bundle,
+whose Chern class uses the log tangent bundle, to get
+\eqref{graphclass}.
+\end{proof}
+
+\subsection{The weight rule}
+At a fixed point assume every successive ratio between distinct
+blocks in \eqref{ordered} vanishes. Merge blocks if necessary.
+List the weights of $W$ as $w_1,\ldots,w_n$, in order of those blocks.
+Inside a block let the matrix of the limiting form pair coordinate
+$i$ with $\tau(i)$. Put $v_i=w_{\tau(i)}$. This description applies
+to the fixed points below, where each limiting block is a scalar,
+a hyperbolic pair or a tensor product of such blocks. There is no
+permutation of the blocks in $\tau$.
+
+\begin{proposition}\label{weightrule}
+Apart from the base factor $c(T_T(-\log D))$, the contribution to
+the normalized class in \eqref{pull} at this fixed point is
+\begin{equation}\label{R}
+ (-1)^{n-1}\prod_{w\text{ in } V^*/W}\frac{w}{1+w}
+ \sum_{i=1}^n
+ \frac{(-1)^{i-1}\prod_{j<i}w_j}{\prod_{j\le i}(1+v_j)} .
+\end{equation}
+Products indexed by weights use multiplicities. In particular
+an isotropic radical gives a factor for every missing coordinate.
+\end{proposition}
+
+\begin{proof}
+The subbundle inclusion contributes the top Chern class of $V^*/W$
+under zero-section pullback, and the normalization divides by
+$c(V^*/W)$. For the nonzero vectors of $W$, blow up the zero
+section to the total space of the tautological line
+$\mathcal L$ over $\PP(W)$. The punctured line contributes no
+relative Chern factor, since the vertical logarithmic tangent line
+is trivial. Equivalently subtract the zero section from the smooth
+pullback by the line bundle projection. Pulling back at zero gives
+the excess class $c_{n-1}(W/\mathcal L)$ by the excess intersection
+formula \cite[\S6.3]{fulton}. We must therefore integrate
+\eqref{graphclass} times this class over the projective fiber and
+divide by $c(W)$.
+
+By flatness we can use the graph fiber just described. Inside
+each tied block further degenerate the proportionality graph by
+distinct increasing powers of a parameter in the $y'$ coordinates.
+This is an equivariant rational equivalence of cycles by the same
+sorting proof. We do this only after using \eqref{graphclass}.
+The resulting sum has, for each $i$, the product of the projective
+spaces on $z_{\ge i}$ and $y'_{\le i}$, with respective weights
+$w_j$ and $-v_j$. Integration in $y'$ gives
+\[
+ \int_{\PP(y'_{\le i})}\frac{1}{1+H_z+H_y}
+   =\frac{(-1)^{i-1}}{\prod_{j\le i}(1+H_z+v_j)}
+\]
+by the projective bundle formula. The relative tangent class is
+$\prod_{j=1}^n(1+H_z+w_j)$. After cancellation its quotient by the
+denominator just displayed is a polynomial of degree $n-i$ in $H_z$.
+On $\PP(z_{\ge i})$ the excess class splits as
+$\prod_{j<i}w_j$ times the top class of $W_{\ge i}/\mathcal L$.
+For a polynomial $p$ of degree at most $n-i$,
+\[
+ \int_{\PP(W_{\ge i})}c_{n-i}(W_{\ge i}/\mathcal L)\,p(H_z)=p(0).
+\]
+Indeed the integral for $1$ equals one, and multiplication by $H_z$
+turns the top quotient class into $-c_{n-i+1}(W_{\ge i})$.
+All remaining powers have degree below the fiber dimension.
+Dividing by $c(W)$ and inserting the sign from fiber integration
+proves \eqref{R}.
+\end{proof}
+
+\section{Fixed points and local coordinates}\label{flags}
+
+We specify the resolutions used in Proposition~\ref{weightrule}.
+The description also defines a finite sum without reference to the
+implementation. Use independent maximal tori in the two copies of
+$\GL_m$ preserving the two forms. In one copy choose a basis
+$e_i,f_i$ with alternating pairings $J(e_i,f_i)=1$ and symmetric
+pairings $g(e_i,f_i)$ equal to a common nonzero constant, all
+other pairings determined by symmetry type or zero. This follows
+from the change of basis in Section~\ref{eqs}. The weights on
+$e_i,f_i$ are $\epsilon_i,-\epsilon_i$. Multiplying the symmetric
+form by a constant does not change the complement.
+
+\subsection{One Grassmannian}
+A fixed isotropic plane selects $r$ indices and one vector from each
+pair. Write $P$ for the list of dual weights $+\epsilon_i$ of the selected
+$f_i$ and $N'$ for the list $-\epsilon_i$ of the selected $e_i$.
+Let $O$ be the unused positive weights. An invariant graph chart has
+one symmetric matrix of free entries of weights $x+y$ for unordered
+pairs with repetition from $P\cup N'$, and free coordinates of weights
+$x\pm z$ for $x\in P\cup N'$, $z\in O$. In fact, with the plane first
+in an adapted basis, its graph is the first block column of $L$ in
+Lemma~\ref{slice}. The skew part of $C$ there is prescribed by $B$.
+
+For the restriction of the symmetric form, the two diagonal
+blocks indexed by $P,N'$ may be used as free symmetric coordinates
+$S,T$. Indeed they depend on the corresponding free symmetric entries
+by nonzero constant multiples plus quadratic translations. The
+$|P||N'|$ free entries with weights $x+y$, $x\in P,y\in N'$,
+do not occur in the restriction. To see the cross block explicitly,
+write a graph vector as $(p,q)$ in the $e,f$ halves. Isotropy says
+$p_i\T q_j=p_j\T q_i$. Thus the symmetric pairing is a constant
+multiple of either expression. If $i$ selects an $f$ and $j$ an $e$,
+then in $p_i\T q_j$ only unused indices contribute, since the selected
+rows of the graph are coordinate rows. This proves the assertions,
+including the signs of the weights in the following rules.
+
+We describe a list of records for the fixed plane. A record has ordinary
+tangent weights $L_0$, extra boundary weights $D_0$, and an ordered
+list of nodes $(h_i,P_i)$. A node gives one more boundary weight
+$h_i-h_{i-1}$, with $h_0=0$. A nonempty $P_i$ lists the indices
+of a block of the restricted form, identified by their dual weights.
+Its scale is the product of the successive boundary coordinates
+up to $i$, hence has weight $h_i$. An empty node records a scale
+without a block. Indices in no block give the radical.
+In the conventions of this section scales are ordered for $g$,
+so the order must be reversed for $g^\vee$ in \eqref{ordered}.
+
+\paragraph{Independent symmetric blocks.}
+For a list of free symmetric blocks with disjoint index sets, include
+the option of stopping, which sets every remaining entry to zero.
+Otherwise choose a block and a pivot $p$, either one index $x$ or two
+distinct indices $x,y$ in it. Put $s(x)=2x$, $s(x,y)=x+y$.
+Append the node $(h,p)$ with $h=s(p)$. For every entry $b$ of the
+chosen block meeting $p$, other than $p$ itself, add $s(b)-h$ to $L_0$.
+Delete $p$ and repeat on the remaining blocks.
+
+Here is the justification by local blowups. Separate the zero tuple
+of residual blocks from its complement, keeping the zero tuple as
+the stopping contribution. Blow up the origin in their joint entry
+space for the complementary contribution, deleting the exceptional
+divisor from the open locus. Pullback with extension by zero thus
+pushes to precisely the desired constructible function. At each
+coordinate fixed point of the exceptional projective space the chosen
+entry is a pivot. Its weight after division by the preceding scale
+is $h-h_{\rm prev}$. In its chart divide all entries by that pivot.
+The pivot is a unit scalar block, or a two by two block with off-diagonal
+ones and zero diagonal at the fixed point. Shrink to its invertibility
+open set and eliminate by congruence. The Schur complement is again
+a free symmetric block since its entries differ from the remaining
+entries by translations. The discarded row and column entries have
+exactly the ordinary weights just listed. Earlier boundary coordinates
+are independent of this operation. It follows inductively that all
+the recorded boundary parameters are ordinary coordinate divisors
+with normal crossings. When stopping, the image bundle of the
+restricted form extends as the span of the pivot covectors in the
+changed frame, even at zero values of earlier scale parameters.
+This argument works for an empty residual space by taking just the
+stopping option.
+
+If $P$ or $N'$ or $O$ is empty, the cross block is zero. Use this
+rule on $P,N'$ and put all the $x\pm z$ and the $|P||N'|$ unused
+symmetric weights into $L_0$. This covers the Lagrangian case $r=m$.
+
+\paragraph{A nonzero cross block.}
+For $r<m\le4$ and both signs present, one sign is a singleton $x$.
+Choose $P$ if tied. Write $G$ for the opposite list and let
+$Z=-O$ if $x\in P$, $Z=O$ otherwise. Up to rescaling the cross
+entries have the form $\sum_{z\in Z} U_z V_{yz}$, $y\in G$, of
+respective factor weights $x-z,y+z$. The unused ordinary weights
+are $x+y$, $x+z$, $y-z$ for their respective index ranges.
+If $U=0$, include the $y+z$ as ordinary weights and use the independent
+rule on $\{x\},G$. Here $U$ denotes just this row of chart variables.
+
+For $U\ne0$ blow up the zero row, with deleted exceptional divisor.
+Choose a pivot $z\in Z$ and put $u=x-z$. The ordinary weights added
+are $z-b$ and $y+b$ for $b\in Z\setminus\{z\}$ and $y\in G$,
+with the $z-b$ included once each. Indeed divide the other $U_b$
+by the pivot and replace the pivot column of $V$ by the corresponding
+dot products divided by the pivot. The remaining matrix, after
+removing a preceding scale of weight $h_0'$ (initially zero), has
+the form
+\[
+ \begin{pmatrix} S & a V\T\\ a V&T\end{pmatrix},\qquad
+ \operatorname{wt}(a)=u-h_0',\qquad
+ \operatorname{wt}(V_y)=x+y-u .
+\]
+Here $a\ne0$ is required on the open set, $S$ is scalar,
+and the entries of $S,T$ have weights $s(b)-h_0'$.
+If $G$ is empty, include $u-h_0'$ in $D_0$ and use the independent
+rule on $\{x\}$. Otherwise blow up $(a,S,T)$, the ideal of all
+these entries together. Its center is outside $a\ne0$.
+There are three kinds of fixed charts.
+\begin{enumerate}[label=(\roman*)]
+\item At $a$, append $(u,\varnothing)$. After division the matrix
+is freely symmetric on $\{x\}\cup G$. Use the independent rule there.
+\item At $S$, append $(2x,\{x\})$. Add $u-2x$ to $D_0$ for the
+nonzero ratio $a/S$ and all $x+y-u$ to $L_0$. The remaining
+Schur complement is free symmetric on $G$.
+\item At an entry $p$ of $T$, put $h=s(p)$ and append $(h,p)$.
+Add the ordinary weights for the pivot in $T$ as in the independent
+rule, and $x+y-u$ for $y\in p$. Recurse on $G\setminus p$
+with preceding weight $h$ and the same $u$.
+\end{enumerate}
+For (iii), after division by the pivot entry the off-diagonal
+column has the factor $a/\text{pivot}$. Schur elimination translates
+$S$ by a multiple of its square and translates the remaining $V$
+by a linear combination of the eliminated $V$ entries. These are
+invertible coordinate changes and keep the required factor.
+Both the pivot and the new ratio must be nonzero. This proves
+the recursion and accounts for the extra boundary weight even
+when no cross entries remain. In all cases the chart decompositions
+are applied by localized proper pushforward as in
+Section~\ref{graph}. Only neighborhoods of fixed points above
+the previous fixed point need be used. The alternatives correspond
+to a closed piece and its open complement, or to the fixed points
+of a blowup, never to adding overlapping affine charts.
+
+\subsection{A joint blowup recursion in every rank}\label{joint}
+
+We now give a second construction. It applies without a singleton
+assumption, and gives a different computation even in small ranks.
+The idea is to divide a whole rectangular factor at the same time as
+the independent entries of the symmetric matrix.
+
+Use disjoint lists $P_1,N_1,A,Z$ of signed coordinate weights with distinct
+underlying indices. The first three label the remaining rows.
+Write $h_0'$ for the last scale weight, initially zero.
+The residual symmetric matrix after removal of that scale has
+independent entries, except for the rectangle $P_1\times N_1$
+and its transpose. In that rectangle use
+\begin{equation}\label{jointmodel}
+  U V\T,\qquad
+  U=(U_{iz})_{i\in P_1,z\in Z},\qquad
+  V=(V_{jz})_{j\in N_1,z\in Z}.
+\end{equation}
+Rows in $A$ have all their entries free. The weights on a free
+entry, on $U_{iz}$ and on $V_{jz}$, respectively, are
+\[
+       i+j-h_0',\qquad i+z-h_0',\qquad j-z.
+\]
+Use each free entry once in the upper triangle. Initially take $A$
+empty, and either $(P_1,N_1,Z)=(P,N',O)$ or $(N',P,-O)$.
+The graph calculation at the start of this section gives
+\eqref{jointmodel}. Put into the ordinary list the unused weights
+$i+j,i-z,j+z$ for pairs in $P_1\times N_1,P_1\times Z,N_1\times Z$,
+respectively. If either side of the rectangle becomes empty, add
+all residual $U,V$ weights to the ordinary list and clear $Z$.
+
+\begin{proposition}\label{jointprop}
+The following terminating record recursion gives the class in
+Section~\ref{graph} with no extra boundary weights.
+\begin{enumerate}
+\item Include a stopping contribution with all the $V$ weights
+added to the ordinary list. For every free entry or entry of $U$
+also take a pivot contribution. Write $h$ for the sum of the two
+labels of the pivot. Append a node of scale weight $h$.
+\item At $U_{iz}$ the node is empty. Move $i$ from $P_1$ to $A$
+and delete $z$ from $Z$.
+\item At a free entry the node is the set of its distinct labels.
+Delete these from the row lists. For a pivot wholly in $P_1$ or
+wholly in $N_1$ leave $Z$ unchanged. For one wholly in $A$ append the
+distinct labels to $Z$. For a pivot $(a,p)$ with $a\in A,p\in P_1$
+append $p$ to $Z$. For $(a,q)$ with $a\in A,q\in N_1$ append $a$.
+\item For each pivot start with the weights on all free and $U$
+entries except the pivot, replacing $h_0'$ by $h$. Include the old
+$V$ weights unchanged. Subtract as a multiset the free, $U$ and $V$
+weights of the new state at scale $h$. Add the remaining weights to
+the ordinary list and recurse at this new state.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Blow up the joint coordinate ideal of the free entries and $U$,
+retaining the center separately and deleting the exceptional divisor
+for the complementary contribution. On the center the residual
+matrix vanishes and $V$ is arbitrary. At each fixed chart divide
+the generators by the pivot, leaving $V$ unchanged. The matrix has
+acquired one common factor, the new boundary coordinate of weight
+$h-h_0'$. We check that the surviving entries have the asserted
+independent coordinates. In the rest of this proof letters for
+matrix entries denote the divided entries when division applies.
+
+At a $U$ pivot, $U_{iz}=1$. Subtract $U_{kz}$ times row $i$ from
+each other row $k\in P_1$, also performing the transpose column
+operations. The free symmetric entries undergo invertible linear
+changes. The rectangle on the other rows now omits column $z$ of
+the factors. The entries of the rectangle in row $i$ can replace
+the column $V_{\bullet z}$ by translation, so the row becomes free.
+The remaining columns of $U$ outside row $i$ have likewise changed
+only by translations using the pivot row and column.
+
+At a symmetric pivot the pivot submatrix $M$ is invertible on
+a neighborhood of the fixed point. Use its Schur complement.
+The free entries on surviving rows change by translations.
+If the pivot lies inside $P_1$, the rectangle changes by replacing
+the remaining $U$ by $U_{\rm rem}-C M^{-1} U_{\rm piv}$, where
+$C$ is the free adjoining block. The case inside $N_1$ acts on
+$V$ in the same way. If it lies inside $A$, let $C,D$ denote
+the free blocks from $P_1,N_1$ to the pivot. The rectangle changes
+by $-C M^{-1}D\T$. Use $C$ and $-DM^{-1}$ as additional columns
+of the two factors. For a two-index pivot the column of $-DM^{-1}$
+indexed by the first label has the weight of the opposite original
+column of $D$, as required by $j-z$. For a one-index pivot
+$h=2z$ gives the same conclusion.
+
+For a mixed pivot in $A,P_1$, write
+$M=\bigl(\begin{smallmatrix}b&1\\1&c\end{smallmatrix}\bigr)$
+in that order. Put $l=1-bc$ and denote the two adjoining entries
+of a remaining $P_1$ row by $(s_i,t_i)$. The adjoining entries of
+an $N_1$ row are $(d_j,U_p V_j\T)$. The new rectangle entry is
+\[
+ \left(U_i-\frac{s_i-bt_i}{l}U_p\right)V_j\T
+       +\frac{cs_i-t_i}{l}\,d_j.
+\]
+The last product provides a new column with label $p$. Keeping
+$s_i$ gives an invertible change. For the pivot in $A,N_1$ use the
+same identity transposed. The new $U$ column is now the adjoining
+entry on the $A$ side and the new $V$ column is the displayed
+linear combination. Their weights correspond to label $a$.
+This proves the asserted coordinate substitutions, so multiset
+subtraction records exactly the unused directions. In particular
+the new factors are free variables, even when the old rectangle
+was zero because $Z$ was empty.
+
+Each symmetric pivot decreases the number of rows. Each $U$ pivot
+keeps that number and decreases $|P_1|$. This gives termination.
+All changes preserve the preceding normal crossing coordinates.
+The successive heights are nonzero and pairwise distinct as
+characters. Indeed each is the sum of two labels, allowing repetition,
+and the available labels have disjoint underlying indices. A $U$
+pivot consumes its column label permanently. A symmetric pivot
+permanently removes its row labels from the row lists, even if they
+remain available as column labels. A later height must use a row
+label. The same description proves that the weights of all ordinary
+directions are nonzero. Thus the fixed chart argument applies at
+each step.
+\end{proof}
+
+
+\subsection{Combining the two planes}\label{tensor}
+For each pair of records form a rectangular array of blocks. With
+node sequences $(h_i,P_i)$ and $(k_j,R_j)$, cell $(i,j)$ has
+weights $x+y$ for $x\in P_i,y\in R_j$. The partner involution reverses
+each of the two index lists simultaneously. This is precisely the
+pairing in a tensor of scalar and hyperbolic blocks. The weights of
+$V^*$ omitted from the array are the radical weights in \eqref{R}.
+In particular $n$ is the product of the two active ranks. Drop
+records with $n=0$.
+
+To order the block scales, use the positive orthant of valuations
+of the boundary coordinates. Write $\alpha_i,\beta_j$ for the
+cumulative valuations on the two chains. The scale in a cell has
+valuation $\alpha_i+\beta_j$. Subdivide by the weak orders of all
+these sums, and take a smooth toric refinement \cite{fulT}.
+This is a proper modification and is an isomorphism off the boundary.
+Monomials are now ordered by divisibility in each chart. Inverting
+the form reverses their order up to a common factor, as required
+in \eqref{ordered}. At a fixed point over the coordinate origin all ratios between
+distinct ordered cells vanish. Indeed each such ratio is regular
+and has nonzero character by distinctness of the heights and
+independence of the two tori. The logarithmic tangent bundle of
+the toric part is equivariantly trivial by the invariant logarithmic
+vector fields. The ordinary directions are unchanged. The modification
+is performed on the boundary coordinates in the local chart.
+
+A smaller calculation avoids producing an entire smooth fan.
+For one term of \eqref{R} let $(i,j)$ be its cell. That term
+depends only on which cells are earlier than $(i,j)$ in the
+order for $g$ and on the chosen position inside the tied cell.
+Compare the following two pairs of increasing lists independently,
+interleaving each pair in all possible ways:
+\begin{align}
+ &(\alpha_i-\alpha_{i-1},\ldots,\alpha_i-\alpha_1)
+     \quad\text{with}\quad
+   (\beta_{j+1}-\beta_j,\ldots,\beta_{\rm last}-\beta_j),\label{shuffle}\\
+ &(\beta_j-\beta_{j-1},\ldots,\beta_j-\beta_1)
+     \quad\text{with}\quad
+   (\alpha_{i+1}-\alpha_i,\ldots,\alpha_{\rm last}-\alpha_i).\notag
+\end{align}
+In particular the cell $(a,b)$ with $a<i$, $b>j$ is earlier if
+$\alpha_i-\alpha_a$ comes \emph{after} $\beta_b-\beta_j$ in the
+first list. The other incomparable quadrant uses the second list.
+Comparable cells are ordered componentwise. Empty nodes are kept
+in these lists. The cone of each choice is smooth. Its independent
+coordinates are $\alpha_1,\beta_1$ and the successive differences
+in each merged list starting at zero. Indeed the changes to partial
+sums, reordering, and taking successive differences are unimodular.
+Use $h_i,k_j$ instead of $\alpha_i,\beta_j$ in these differences
+to obtain the boundary weights, together with $h_1,k_1$ and the
+two $D_0$ lists. The weights of these
+coordinates are nonzero, since a comparison is either between
+distinct heights on one side or involves nonzero characters of
+two independent tori.
+
+Here are details justifying the use of only these smooth cones.
+Refine the full ordering fan and all the pivot comparison fans
+simultaneously, including the empty nodes, then take a smooth
+subdivision. Its fixed components over the origin need not be
+isolated. Each maps to a single fixed point on a given pivot fan,
+as the latter has only isolated fixed points. On each component
+the restricted graph is constant in the chart frames. In fact the
+frames and the nonscaled block matrices come from the original
+chart point, and all intervening ratios vanish there by the character
+argument above. Flatness gives this fiber cycle also for the refined
+pullback. Thus the projective integration of
+Proposition~\ref{weightrule} works unchanged over each fixed component,
+with constant weights. The term for the chosen pivot depends only
+on the fixed point in the pivot fan. This follows because every
+whole preceding or following cell enters by a symmetric product
+of its weights. The base log tangent factor also restricts to the
+same constant class, by the toric trivialization.
+
+Consequently we can sum the localization factors of the components
+mapping to that point before multiplying by the pivot term. By
+localized proper pushforward of the fundamental class under the
+birational refinement, the sum of their integrals of the inverse
+normal Euler class is the reciprocal tangent product at the point
+on the smooth pivot fan. This is precisely the interleaving rule.
+The argument uses no independence assumption on all the heights
+within a single chain.
+
+\subsection{Coefficient to be extracted}\label{coefficient}
+Let $L$ now denote the combined ordinary list, $D'$ the just computed boundary
+list, and $d=|L|+|D'|$. Use a formal parameter $t$ multiplying
+every weight. The log tangent numerator contributes only
+$\prod_{l\in L}(1+tl)$ since the logarithmic normal directions
+have weight zero. The tangent Euler denominator contributes
+$t^d\prod_{l\in L} l\prod_{b\in D'} b$.
+List the active weights $w_1,\ldots,w_n$ now in \emph{increasing}
+valuation order for $g$ and put $v_i=w_{\tau(i)}$. Denote the
+radical list by $F$. For pivot position $p$ in that order add
+\begin{equation}\label{sum}
+ \frac{(-1)^{p-1}}{\prod_{l\in L}l\prod_{b\in D'}b}
+ [t^d]\,
+ \frac{\displaystyle\prod_{l\in L}(1+tl)
+       \prod_{w\in F}(tw)\prod_{j>p}(tw_j)
+       \prod_{j<p}(1+tv_j)}
+      {\displaystyle\prod_{w\in V^*}(1+tw)} .
+\end{equation}
+This is \eqref{R} in reverse order. The factor $(-1)^{n-1}$
+has been included. The denominator ranges over all $r^2$ weights
+with multiplicity. For earlier whole cells the $v$ and $w$ lists
+are permutations of one another. Within a tied cell either fixed
+index order works, by the graph degeneration. Formula \eqref{sum},
+summed over the two fixed planes, records, pivot cells,
+interleavings and positions within the cell, is $B_{m,r}$.
+The constant term after equivariant integration gives the ordinary
+integral. This explains why extraction uses the dimension of the
+particular record, including the stopping convention.
+
+\begin{theorem}[Finite formula]\label{sumtheorem}
+Let $T_{m,r}$ be the sum in \eqref{sum} using
+Proposition~\ref{jointprop} on both factors. For all $m\ge1$,
+\[
+       D_m=2^m+(-1)^{m-1}\sum_{r=1}^m\gamma_{m-r} T_{m,r}.
+\]
+All inputs can be integers. For example use $1,10,\ldots,10^{m-1}$
+and $10^m,\ldots,10^{2m-1}$ as torus weights.
+\end{theorem}
+\begin{proof}
+The localized calculation just proved gives $T_{m,r}=B_{m,r}$.
+Every weight inverted is a nonzero signed sum of coordinate weights
+with individual coefficients of absolute value at most four.
+The leading power of ten in such a sum dominates all lower powers.
+The result follows by \eqref{inverse} and Theorem~\ref{all}.
+\end{proof}
+
+\section{Exact evaluation and the rank-four discrepancy}\label{exact}
+
+\begin{proposition}\label{values}
+The values of \eqref{sum}, written as signed representatives
+modulo each of $100000007$, $200000033$ and $90000049$, are as
+follows. The last two columns are obtained from \eqref{triangle}
+and \eqref{mrw} in that order.
+\begin{center}
+\upshape\begin{tabular}{ccrrrr}
+\toprule
+$m$&$r$&record pairs&$B_{m,r}$&$C_{m,r}$&$E_{m,r}$\\
+\midrule
+1&1&4&2&2&2\\
+2&1&16&4&4&4\\
+2&2&324&$-4$&$-20$&12\\
+3&1&36&6&6&6\\
+3&2&11664&$-44$&$-140$&116\\
+3&3&24336&72&536&280\\
+4&1&64&8&8&8\\
+4&2&104976&$-280$&$-568$&520\\
+4&3&3504384&1056&8992&6816\\
+4&4&2483776&$-3984$&$-31376$&15600\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}[Finite computation]
+The companion files \code{flags.py}, \code{localize.cpp} and
+\code{degree.py} implement Sections~\ref{flags} and \ref{coefficient}.
+For specificity, the first pair of four-character evaluations is
+\[
+ (825965,472141,132526,17855),\qquad
+ (105046,856203,620509,46622).
+\]
+Use initial segments in smaller ranks. Each prime uses its own
+weight lists, recorded in \code{logs/degree.txt}.
+The following algorithm suffices to repeat the computation.
+\begin{enumerate}
+\item For each signed subset of size $r$, generate the records of
+the first construction in Section~\ref{flags}, dropping the records
+with no active index. The table counts pairs for this construction.
+For each record pair put $d$ equal to the total number of ordinary,
+extra boundary and node weights.
+\item Form the power series through order $d$ given by the ordinary
+numerator divided by the full denominator in \eqref{sum}. For
+multiplication by $1+wt$, update descending coefficients by
+$f_i\gets f_i+w f_{i-1}$. For division update ascending coefficients by
+$f_i\gets f_i-w f_{i-1}$.
+\item For each nonempty cell and pair of interleavings in
+\eqref{shuffle}, mark all entries in earlier cells. For the current
+position also mark preceding entries of the tied cell. If $b$
+entries are marked, multiply the series by
+$\prod_{\rm marked}(1+tv_j)$. Take coefficient $d-r^2+1+b$,
+using zero for a negative index. Multiply by $(-1)^b$ and the
+weights of all unmarked entries except the pivot, including all
+radical weights. Divide by the tangent weight product in
+\eqref{sum} and add.
+\end{enumerate}
+All operations are modular integer operations. Each prime passes
+trial division. All inverted integers are checked nonzero with absolute
+value at most $8\,000\,000$, below each prime. The main evaluator uses
+signed 64-bit accumulators, with at most $34$ products of residues
+before reduction in a polynomial dot product, at most $16\cdot20^2$
+reduced terms per pair, and fewer than four million reduced pair
+values per total. These fit the indicated range. The second evaluator uses
+\code{joint.py} and \code{direct.cpp} with the joint construction
+of Proposition~\ref{jointprop}. It chooses the smaller sign block
+for $P_1$, choosing $N'$ in a tie. It enumerates shuffles as words,
+reverses the order in tied cells, and divides each term only by
+the factors left after prefix cancellation. It obtains the same
+representatives at a fourth prime $998244353$. The pair counts
+for $(3,2),(4,2),(4,3)$ change to $7056,51984,2214144$ respectively.
+The other counts are unchanged. The two programs have separate
+implementations of the chart recursion and use a common mathematical
+rule for combining the factors.
+
+This use of finite fields is confined to evaluating a rational
+identity for a characteristic-zero integer. After weight substitution
+and extraction all summands belong to the localization of $\ZZ$
+away from the chosen prime. Reducing that identity gives a congruence
+for the integer itself. No equation of the critical scheme is
+specialized to a positive-characteristic field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{all} and Proposition~\ref{values}. In rank four
+the resulting residue is
+\[
+ 16-(-3984-4\cdot1056+48\cdot(-280)-1216\cdot8)
+ =31\,392.
+\]
+The three pairwise coprime moduli have product
+$1\,800\,001\,403\,000\,251\,090\,011\,319>2^{64}$.
+Thus the nonnegative degree is uniquely determined by the affine
+B\'ezout bound of Section~\ref{eqs}. This works in all four ranks.
+As a further consequence all the entries in the table are the exact
+integers shown. Indeed $0\le E_{m,r}\le D_m$ by the first equality
+of \eqref{answer}, then \eqref{mrw} and \eqref{triangle} recover the
+other columns over $\ZZ$. In rank four this gives the branch count
+\[
+        16+8\cdot 8+4\cdot520+2\cdot6816+15600=31392 .
+\]
+The proposed expression is $2^{16}+2^7=65664$.
+\end{proof}
+
+\begin{corollary}
+With $D_0=1$, for $q\ge0$ and $0\le j<4$ one has
+$D_{4q+j}\ge31392^q D_j$.
+\end{corollary}
+\begin{proof}
+Apply supermultiplicativity from the predecessor to \cite{H2}.
+For clarity, the only issue for a block direct sum of critical
+points is simplicity in off-block directions. Conjugation by the
+sign change of the second summand separates these directions from
+the two diagonal tangent spaces in the Hessian. The off-block
+determinant, in translated tangent bases, is regular on the product
+of the two normal incidences. At both identity matrices with zero
+multipliers it is a nonzero real Gram determinant up to a power of two.
+Its vanishing is therefore avoided over general pairs of data.
+All product points persist under general full-data perturbation.
+Iteration gives the claim.
+\end{proof}
+
+\paragraph{Rational checks.}
+For initial segments of $(1,13,151,2039,23041)$ we checked
+two identities over $\mathbb Q$ using \code{check_flags.py}.
+We tested both constructions through rank four and the joint
+construction also in rank five, a total of $116$ and $358$
+coordinate planes respectively. At every such plane the sum of the base classes, including zero-rank
+records and divided by the tangent Euler classes, gives the
+corresponding quotient for the unmodified Grassmann chart.
+This follows from pushforward of the constant function. Secondly,
+using $L$ alone in place of $L\otimes M$ gives the characteristic
+of the complement in $\PP(L)$. Mapping to $\PP^{2m-1}$ instead,
+the fibers are $\IG(r-1,2m-2)$ and the base complement has
+characteristic $-1$ by the fiber calculation in Section~\ref{bundles}.
+Thus the answer must be $-2^{r-1}\binom{m-1}{r-1}$.
+The single-plane calculation agrees in each case. These checks
+test the individual flag rules independently of the tensor interleavings.
+In particular the new construction handles two indices of each
+sign and a nonempty complement when $(m,r)=(5,4)$.
+The unrestricted reference program \code{general.py} uses exact fractions
+and powers of ten in Theorem~\ref{sumtheorem}. Its two-plane sums
+were executed through rank three, giving $4,24,544$. We have not
+evaluated the full two-plane degree at rank five.
+
+\section{An independent lower-bound experiment}\label{experiment}
+
+We rechecked the four files supplied with \cite{H2} by a separate
+implementation using no solver for acceptance. The rank-four audit
+in \cite{audit} sampled 32 centers. Our rerun covers the entire file.
+We then tracked $1200$ triangular parameter loops at its datum and
+found three further certifiable centers. The ordinary data are exactly
+the stored dyadic entries, shared by all centers in each rank.
+No perturbation of a center or datum after verification enters the
+certified count.
+
+For clarity we spell out the certificate test of \cite{H2}.
+Let $F$ list the independent entries of \eqref{full}, $x$ be a
+proposed center and $B$ a numerical proposal for $F'(x)^{-1}$.
+Use the complex maximum norm and induced matrix norm, bounding
+each modulus by the sum of the absolute real and imaginary parts.
+With upper bounds $\eta,z,h$ for
+$\|BF(x)\|$, $\|I-BF'(x)\|$, $4N\|B\|$ respectively, require
+\begin{equation}\label{certificate}
+         \eta+zr+hr^2/2<r,\qquad z+hr<1.
+\end{equation}
+Each component contains at most $2N$ quadratic products counting
+multiplicity, hence $4N$ bounds the second derivative on pairs of
+unit vectors. Taylor expansion puts $y\mapsto y-BF(y)$ inside the
+closed ball of radius $r$ and gives a contraction. The same bound
+on $I-BF'(y)$ implies that $B$ and $F'(y)$ are invertible.
+The unique fixed point is therefore a unique simple zero. The
+full equations, including all symplectic constraints, were used
+throughout. The test uses a common power-of-two denominator for $U,x$
+and another for $B$, Gaussian integer matrix products and cleared
+integer inequalities. A sweep on the first real coordinate, followed
+by an exact separating real or imaginary coordinate for every overlap,
+checks disjointness. The choice of a coordinate can use floating point.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&archived and passed&new paths&failed tracks&additional passed\\
+\midrule
+1&4&0&0&0\\
+2&24&50&1&0\\
+3&543&200&36&0\\
+4&31183&1200&256&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new rank-four proposals came from zero-based loop indices
+$893,897,1140$ with radii $2^{-50},2^{-46},2^{-45}$.
+All $31\,186$ balls are disjoint. These roots persist under small
+perturbations by the implicit function theorem. Any such Euclidean
+neighborhood meets the generic Zariski open set, so independently
+$D_4\ge31\,186$. No continuation success rate or length of a list
+supplies the upper bound. The difference of $206$ from the generic
+count need not equal the number of missing simple roots for this
+particular datum.
+
+\section{Verification and scope}
+
+The file \code{lean/SP03/Equations.lean} treats characteristic-zero
+fields, defines the real and complex spaces, and encodes generic
+count by a nonempty principal open and a finite bijection.
+\code{Reduction.lean} proves the localized quartic and linear
+reconstruction identities. \code{Planes.lean} and
+\code{LinearCount.lean} prove the count $2^a$ of critical matrices
+for a linear form given an invertible datum in a supplied symplectic
+basis with distinct nonzero squared parameters. The existence of
+such bases for general data and the simplicity assertion are
+proved on paper. \code{Valuation.lean} proves the
+derivation identities and pole exclusion from order laws, tangent
+approximation and existence of the data derivations. \code{Radial.lean} obtains the approximation from a factorization
+with integral outer matrices and an integral second block.
+The construction of the Puiseux field and the existence of that
+factorization in
+Lemma~\ref{rad} are supplied in the written argument.
+\code{Cancellation.lean} checks the binomial solution of the vertex
+recurrence, the cancellation coefficients, and the rank-four
+table transformations. \code{Inversion.lean} proves the full
+sum cancellation and inverse triangular transform in every rank for
+arbitrary input integers. \code{Count.lean} proves uniqueness of
+generic counts, inversion, the modular reconstruction conditional
+on the bundle residues, identity and bound, and incompatibility
+of the rank-four count with the proposed universal formula.
+\code{Isolation.lean} verifies abstract contraction, separation and
+kernel implications under explicit norm and fixed-point hypotheses.
+\code{Persistence.lean} encodes the square system as the sum of
+the skew and symmetric left sides of \eqref{full}, with $J$
+subtracted in the first. Splitting these parts is an invertible
+linear recombination of the independent equations. Lean proves
+equivalence to criticality and the generic lower-bound implication
+given a generic count, separated roots and surjective strict
+derivatives of the map $(U,X)\mapsto (U,F_U(X))$ at those roots.
+The proof uses local openness and polynomial extensionality on
+products of infinite sets.
+
+The formal development does not prove the full statement of
+Theorem~\ref{main}. In particular the geometric specialization,
+Euler obstruction and logarithmic class arguments, enumeration of
+the finite flag sum and individual integer root tests are outside
+the Lean proof. Independent
+review of the graph calculation in Lemma~\ref{graphlemma} and of
+the joint recursion in Proposition~\ref{jointprop} would be
+especially useful.
+
+\paragraph{Reproduction.}
+The repository pins Lean 4.37.0-rc1 and the Mathlib commit in the
+Lake manifest. From the workspace root run
+\begin{verbatim}
+lake build SP03
+lake env lean symplectic-ed/lean/Dependencies.lean
+\end{verbatim}
+From the project directory run \code{python3 code/degree.py}
+and \code{sh code/recheck.sh}. The first run took about 48 seconds
+including compilation and the second about 31 seconds on the recorded
+arm64 system. The full archived rank-four root recheck took
+about 278 seconds. Inputs, version pins, hashes, memory measurements,
+discovery settings, and separate commands for the optional root
+experiments are in the accompanying README and logs.
+The exact degree calculation requires no numerical path tracking.
+
+\section*{Declaration of AI assistance}
+
+GPT 6.3 Astra, used through OpenAI Codex, generated the manuscript, the Lean
+formalization, and the computational experiments.
+
+The archived input matrices and initial centers are due to
+Sidney Holden. This draft has not undergone independent human review.
+
+\begin{thebibliography}{99}
+\bibitem{BD}
+J. A. Baaijens and J. Draisma,
+\href{https://doi.org/10.1016/j.laa.2014.11.012}{Euclidean distance degrees of real algebraic groups},
+\emph{Linear Algebra Appl.} \textbf{467} (2015), 174--187.
+\bibitem{brand}
+M. Brandt, D. J. Bruce, T. Brysiewicz, R. Krone and E. Robeva,
+\href{https://arxiv.org/abs/1701.03200}{The degree of $\mathrm{SO}(n)$},
+arXiv:1701.03200, Theorem 3.1.
+\bibitem{fulton} W. Fulton, \emph{Intersection Theory}, second ed.,
+Springer, 1998.
+\bibitem{fulT} W. Fulton, \emph{Introduction to Toric Varieties},
+Princeton University Press, 1993.
+\bibitem{hart} R. Hartshorne, \emph{Algebraic Geometry}, Springer, 1977.
+\bibitem{H1}
+S. Holden, \href{\baseurl/references/holden-spectral-2026-09-12/SP-03/proof.md}
+{A saturated skew-multiplier system for symplectic critical points},
+OpenProblemsInNLA, September 12, 2026.
+\bibitem{H2}
+S. Holden, \href{\baseurl/references/holden-sp-continuations-2026-09-14/SP-03/report.pdf}
+{Stein normal form and certified critical points},
+OpenProblemsInNLA, September 14, 2026, with accompanying
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/references/holden-sp-continuations-2026-09-14/SP-03/submitted/certificates}{data}.
+\bibitem{LLY}
+Z. Lai, L.-H. Lim and K. Ye,
+\href{https://doi.org/10.1137/25M1735032}{Euclidean distance degree in manifold optimization},
+\emph{SIAM J. Optim.} \textbf{35} (2025), 2402--2422.
+\bibitem{MRWa}
+L. G. Maxim, J. I. Rodriguez and B. Wang,
+\href{https://arxiv.org/abs/1812.05648}{Euclidean distance degree of the multiview variety},
+arXiv:1812.05648, Theorem 3.10.
+\bibitem{MRWp}
+L. G. Maxim, J. I. Rodriguez and B. Wang,
+\href{https://arxiv.org/abs/1901.05550}{Euclidean distance degree of projective varieties},
+arXiv:1901.05550, Theorem 1.3.
+\bibitem{MRWW}
+L. G. Maxim, J. I. Rodriguez, B. Wang and L. Wu,
+\href{https://arxiv.org/abs/2202.00554}{Logarithmic cotangent bundles, Chern--Mather classes, and the Huh--Sturmfels involution conjecture},
+arXiv:2202.00554, Theorem 1.1.
+\bibitem{ohm}
+T. Ohmoto, \href{https://arxiv.org/abs/math/0407348}{Equivariant Chern classes of singular algebraic varieties with group actions},
+arXiv:math/0407348.
+\bibitem{repo}
+OpenProblemsInNLA,
+\href{\baseurl/eigenvalues-and-inverse-problems/SP-03/README.md}{SP-03, The Euclidean distance degree of the real symplectic group}.
+\bibitem{audit}
+OpenProblemsInNLA, \href{\baseurl/references/holden-sp-continuations-2026-09-14/SP-03/independent-review.md}
+{Independent informal review of SP-03 Stein continuation},
+September 14, 2026.
+\bibitem{sch}
+J. Sch\"urmann, \href{https://arxiv.org/abs/1510.01986}{Chern classes and transversality for singular spaces},
+arXiv:1510.01986.
+\bibitem{weber}
+A. Weber, \href{https://arxiv.org/abs/1110.5515}{Equivariant Chern classes and localization theorem},
+arXiv:1110.5515.
+\end{thebibliography}
+\end{document}

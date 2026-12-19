@@ -1,0 +1,50 @@
+name: SP-03
+on:
+  push:
+    paths: ['symplectic-ed/**', 'lean-toolchain', 'lake*', 'Audit.lean', '.github/workflows/sp03.yml']
+  pull_request:
+    paths: ['symplectic-ed/**', 'lean-toolchain', 'lake*', 'Audit.lean', '.github/workflows/sp03.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof-and-sums:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - name: Install typesetting and exact algebra
+        run: |
+          python -m pip install sympy==1.14.0 mpmath==1.3.0
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-recommended texlive-latex-extra lmodern
+      - name: Set up pinned Lean workspace
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+      - name: Audit SP-03, evaluate both sums and compile the paper
+        run: sh symplectic-ed/check.sh
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - name: Replay archived and additional balls
+        working-directory: symplectic-ed
+        run: |
+          python -m pip install -r requirements.txt
+          python code/inputs.py build/data
+          python code/check_equations.py
+          python code/verify.py build/data/rank[1234].npz
+          python code/extend.py build/data/rank4.npz certificates/extra.npz

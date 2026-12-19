@@ -1,0 +1,16 @@
+Original ZIP SHA256 49d0fd71962ac6c13f738193b9e6d33823205963d4869cd65bf35a709eb30df1
+RE03_continuation 21 manifest entries verified
+RE03_partial_results 10 manifest entries verified
+continuation code/depth_family.py absent
+continuation code/joint_regression.py absent
+continuation code/verify.py absent
+continuation code/verify_two_stage.py absent
+Assembly smoke checks passed: 5 cases. Report: logs/holden-smoke.json
+These checks do not verify the mathematical proofs or replace missing suites.
+All checks passed.
+1500 local loss inequalities; 100 graph-projector identities;
+12 fixed-query Gaussian KL identities; 9 baseline/partition cases;
+4 hard-instance cases; exact proof-constant checks;
+4 adaptive-exposure configurations (6000 matrices, 24000 fresh queries).
+Numerical checks are not a formal or independent verification of the proof.
+Report: logs/holden-prior.json

@@ -1,0 +1,21 @@
+validated 6512 records on 44 matrices
+method | median q | median ratio on nonexact | failures / runs
+rsvd 94.0 2.24612 640 / 704
+gn 191.0 1.36923 504 / 704
+perforated 301.0 1.24912 420 / 704
+holden 347.0 1.14642 316 / 704
+shared 170.5 1.16442 323 / 704
+adaptive 315.0 1.00001 75 / 704
+global 53.0 2.99344 659 / 704
+pilot 434.0 1.39565 585 / 704
+refine 630.0 1.30028 564 / 704
+holden_cap 56.0 1.0 0 / 88
+exact 56.0 1.0 0 / 88
+rational mass and cap cases 3888 harmonic identities 2700
+split covariance matrices 312 max normalized leading trace 0.189426
+truncation checks 1200, largest observed quotient 1.14836
+strip width 2 mean scaled squared operator error 0.821042
+strip width 4 mean scaled squared operator error 0.695737
+strip width 8 mean scaled squared operator error 0.830867
+strip width 16 mean scaled squared operator error 0.754824
+strip width 32 mean scaled squared operator error 0.666506

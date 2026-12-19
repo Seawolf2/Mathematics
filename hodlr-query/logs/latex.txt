@@ -1,0 +1,3 @@
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+Latexmk, John Collins, 8 November 2026. Version 4.89
+Output written on hodlr.pdf (15 pages, 452482 bytes).

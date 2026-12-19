@@ -1,0 +1,208 @@
+{
+  "seed": 6032026,
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "formal_proof_verification": false,
+  "local_loss_lemma": {
+    "cases": 1500,
+    "minimum_margin": 4.1144690396344723e-07,
+    "passed": true
+  },
+  "graph_projector_identity": {
+    "cases": 100,
+    "maximum_identity_error": 2.4424906541753444e-15,
+    "passed": true
+  },
+  "fixed_query_KL": {
+    "cases": 12,
+    "maximum_kl_formula_error": 3.552713678800501e-15,
+    "passed": true,
+    "scope": "Nonadaptive fixed-query Gaussian covariance checks only."
+  },
+  "baseline_and_partition": {
+    "cases": 9,
+    "passed": true,
+    "records": [
+      {
+        "n": 4,
+        "k": 1,
+        "L": 2,
+        "queries": 4,
+        "optimum_squared": 0.4486148827051677,
+        "absolute_objective_error": 1.1102230246251565e-16
+      },
+      {
+        "n": 8,
+        "k": 1,
+        "L": 3,
+        "queries": 8,
+        "optimum_squared": 10.095516327560192,
+        "absolute_objective_error": 3.552713678800501e-15
+      },
+      {
+        "n": 16,
+        "k": 1,
+        "L": 4,
+        "queries": 16,
+        "optimum_squared": 96.72380311067182,
+        "absolute_objective_error": 2.842170943040401e-14
+      },
+      {
+        "n": 8,
+        "k": 2,
+        "L": 2,
+        "queries": 8,
+        "optimum_squared": 1.8050281547352336,
+        "absolute_objective_error": 2.220446049250313e-16
+      },
+      {
+        "n": 16,
+        "k": 2,
+        "L": 3,
+        "queries": 16,
+        "optimum_squared": 35.12245083960895,
+        "absolute_objective_error": 0.0
+      },
+      {
+        "n": 32,
+        "k": 2,
+        "L": 4,
+        "queries": 32,
+        "optimum_squared": 432.0752933204313,
+        "absolute_objective_error": 1.1368683772161603e-13
+      },
+      {
+        "n": 12,
+        "k": 3,
+        "L": 2,
+        "queries": 12,
+        "optimum_squared": 4.878544074606771,
+        "absolute_objective_error": 8.881784197001252e-16
+      },
+      {
+        "n": 24,
+        "k": 3,
+        "L": 3,
+        "queries": 24,
+        "optimum_squared": 105.25782662558942,
+        "absolute_objective_error": 1.4210854715202004e-14
+      },
+      {
+        "n": 48,
+        "k": 3,
+        "L": 4,
+        "queries": 48,
+        "optimum_squared": 901.7520315364885,
+        "absolute_objective_error": 1.1368683772161603e-13
+      }
+    ]
+  },
+  "hard_instance_reduction": {
+    "cases": 4,
+    "passed": true,
+    "records": [
+      {
+        "n": 16,
+        "k": 1,
+        "delta": 0.05,
+        "clean_optimum_squared": 7.219999999999999,
+        "projector_distance_squared": 2.6996061769936537,
+        "target_noise_squared": 0.8193148219913383
+      },
+      {
+        "n": 32,
+        "k": 2,
+        "delta": 0.2,
+        "clean_optimum_squared": 10.240000000000002,
+        "projector_distance_squared": 0.8370685423021461,
+        "target_noise_squared": 1.7156529765366892
+      },
+      {
+        "n": 64,
+        "k": 2,
+        "delta": 0.1,
+        "clean_optimum_squared": 25.92,
+        "projector_distance_squared": 11.51942699795623,
+        "target_noise_squared": 2.1529955299395285
+      },
+      {
+        "n": 96,
+        "k": 3,
+        "delta": 0.5,
+        "clean_optimum_squared": 12.000000000000002,
+        "projector_distance_squared": 0.9263227923147557,
+        "target_noise_squared": 3.002685814526158
+      }
+    ],
+    "scope": "Finite examples; not asymptotic lower-bound experiments."
+  },
+  "constants": {
+    "D": 16777216,
+    "epsilon_0_exact": "1/33554432",
+    "c0_exact": "1/1801439850948198400",
+    "combined_lower_constant_exact": "1/3602879701896396800",
+    "decoder_radius_bound_exact": "440401935/140737488355328",
+    "decoder_radius_bound": 3.129243957289418e-06,
+    "decoding_threshold": 3.90625e-05,
+    "passed": true,
+    "scope": "Rational constants are exact; logarithm spot checks use floating point."
+  },
+  "adaptive_exposure": {
+    "configurations": 4,
+    "matrices_sampled": 6000,
+    "fresh_query_exposures": 24000,
+    "passed": true,
+    "records": [
+      {
+        "n": 8,
+        "delta": 0.1,
+        "queries_per_draw": 4,
+        "draws": 1500,
+        "mean_log_likelihood_ratio": 0.11414927954347466,
+        "mean_predictable_drift": 0.11163582398080613,
+        "martingale_mean": 0.002513455562668502,
+        "martingale_standard_error": 0.012378494477831879,
+        "normalized_innovation_mean": -0.024248038595400923,
+        "normalized_innovation_second_moment": 0.9976534446191575
+      },
+      {
+        "n": 8,
+        "delta": 0.7,
+        "queries_per_draw": 4,
+        "draws": 1500,
+        "mean_log_likelihood_ratio": 5.087848199816048,
+        "mean_predictable_drift": 5.10237513316011,
+        "martingale_mean": -0.01452693334406147,
+        "martingale_standard_error": 0.08271306925919614,
+        "normalized_innovation_mean": -0.00202304365058434,
+        "normalized_innovation_second_moment": 1.0199397372437697
+      },
+      {
+        "n": 12,
+        "delta": 0.1,
+        "queries_per_draw": 4,
+        "draws": 1500,
+        "mean_log_likelihood_ratio": 0.19182981397841853,
+        "mean_predictable_drift": 0.1911041079720812,
+        "martingale_mean": 0.0007257060063373662,
+        "martingale_standard_error": 0.0161033440569486,
+        "normalized_innovation_mean": -0.0113866449710252,
+        "normalized_innovation_second_moment": 0.984678605974567
+      },
+      {
+        "n": 12,
+        "delta": 0.7,
+        "queries_per_draw": 4,
+        "draws": 1500,
+        "mean_log_likelihood_ratio": 8.510077905119598,
+        "mean_predictable_drift": 8.429027076445548,
+        "martingale_mean": 0.08105082867404884,
+        "martingale_standard_error": 0.103086851829996,
+        "normalized_innovation_mean": 0.01718510072496062,
+        "normalized_innovation_second_moment": 0.9539970946134659
+      }
+    ],
+    "scope": "Monte Carlo sanity check for one specified adaptive policy only; not a proof of the adaptive KL lemma."
+  },
+  "all_checks_passed": true
+}

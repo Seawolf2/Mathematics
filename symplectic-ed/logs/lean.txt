@@ -1,0 +1,3 @@
+✔ [5197/5201] Built SP03.Persistence (679ms)
+✔ [5199/5201] Built SP03 (550ms)
+Build completed successfully (5201 jobs).

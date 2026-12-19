@@ -1,0 +1,5 @@
+new candidates 3
+contracted 0 radius 1/1125899906842624
+contracted 1 radius 1/70368744177664
+contracted 2 radius 1/35184372088832
+separated 31186 seconds 0.3108949160014163 maxrss 126550016

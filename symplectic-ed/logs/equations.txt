@@ -1,0 +1,7 @@
+rank 1 symbolic equations 4 Jacobian entries 16 passed
+rank 2 symbolic equations 16 Jacobian entries 256 passed
+rank 3 symbolic equations 36 Jacobian entries 1296 passed
+rank 4 symbolic equations 64 Jacobian entries 4096 passed
+duplicate rejected
+perturbed center rejected
+seconds 1.07747308400576 maxrss 100909056

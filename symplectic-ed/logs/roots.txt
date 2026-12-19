@@ -1,0 +1,20 @@
+rank1.npz f11c9eae46a9bda451c6008ed54964b7acd7cd50b7f4bcfd385ecfe4b42c7e2a 4 candidates
+distinct simple 4 seconds 0.035 maxrss 42270720
+rank2.npz 9ba6cca852e3d22a2e4c2755972649d11324905b621cfd00ee31f6755e34e4d5 24 candidates
+distinct simple 24 seconds 0.019 maxrss 42532864
+rank3.npz c3ca3ab27df838772c699bd07b57694cfa5f46fe7d999e985dc6d3e816c32a22 543 candidates
+distinct simple 543 seconds 1.353 maxrss 44646400
+rank4.npz 2126da41dabc9e2bf92993dba888bc855c45ab9178177feb3e65a79d383c7768 31183 candidates
+contracted 2500
+contracted 5000
+contracted 7500
+contracted 10000
+contracted 12500
+contracted 15000
+contracted 17500
+contracted 20000
+contracted 22500
+contracted 25000
+contracted 27500
+contracted 30000
+distinct simple 31183 seconds 277.795 maxrss 111083520

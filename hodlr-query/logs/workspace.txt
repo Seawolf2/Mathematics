@@ -1,0 +1,4 @@
+lake build
+Build completed successfully (18457 jobs).
+lake env lean Audit.lean
+Checked 1381 declarations in 77 project modules.

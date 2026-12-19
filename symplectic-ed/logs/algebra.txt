@@ -1,0 +1,12 @@
+m=1 t**4 - 8*t**2 - 13*t - 5 discriminant -16075 saturated basis GroebnerBasis([13*t**3/25 - 6*t**2/25 - 104*t/25 + z - 23/5, t**4 - 8*t**2 - 13*t - 5], z, t, domain='QQ', order='lex') length 4
+m 1 Stein factors, metric constant and leading determinant OK symbolic regular signs 2
+m 2 Stein factors, metric constant and leading determinant OK symbolic regular signs 4
+m 3 Stein factors, metric constant and leading determinant OK Matrix([[0, 3, 0], [8, -3, -1], [4, 5, 0]]) regular signs 8
+m 4 Stein factors, metric constant and leading determinant OK Matrix([[8, -1, 2, 4], [-4, 3, -6, -2], [-6, -3, -7, -4], [-3, 7, 2, -2]]) regular signs 16
+rank 1 ordered Bell signed -1 prior bound 4 prediction 4
+rank 2 ordered Bell signed 3 prior bound 96 prediction 24
+rank 3 ordered Bell signed -13 prior bound 13952 prediction 544
+rank 4 ordered Bell signed 75 prior bound 12310528 prediction 65664
+rank 5 ordered Bell signed -541 prior bound 66017550336 prediction 33554944
+rank 6 ordered Bell signed 4683 prior bound 2152899920461824 prediction 68719478784
+seed 2309 exact SymPy 1.14.0 seconds 0.07820204099698458 maxrss 73400320

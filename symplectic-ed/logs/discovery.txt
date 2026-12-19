@@ -1,0 +1,6 @@
+seed 301291 binary64 paths 50 failed 1 new proposals 0 seconds 0.5505379169990192 maxrss 45154304
+seed 301291 binary64 paths 200 failed 36 new proposals 0 seconds 7.260031792000518 maxrss 45580288
+proposal 893 norm 6.528964559146961
+proposal 897 norm 78.91876887255575
+proposal 1140 norm 153.25045644811232
+seed 301291 binary64 paths 1200 failed 256 new proposals 3 seconds 97.41799741699651 maxrss 179650560

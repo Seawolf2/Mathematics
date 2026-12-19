@@ -1,0 +1,10 @@
+m 1 r 1 pairs 4 B 2 C 2 E 2
+degree 1 4
+m 2 r 1 pairs 16 B 4 C 4 E 4
+m 2 r 2 pairs 324 B -4 C -20 E 12
+degree 2 24
+m 3 r 1 pairs 36 B 6 C 6 E 6
+m 3 r 2 pairs 7056 B -44 C -140 E 116
+m 3 r 3 pairs 24336 B 72 C 536 E 280
+degree 3 544
+seconds 3.3500646669999696 maxrss 16384000
